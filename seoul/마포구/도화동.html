@@ -15,39 +15,49 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="마포구" data-dong="도화동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
 <section class="hero"><div class="wrap">
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">마포구</a> › 도화동</p>
   <h1>도화동 새로 생긴 가게, 문 닫은 가게</h1>
-  <p class="lead">최근 30일 동안 도화동에서 3곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 메이크업이 1곳으로 가장 많고, 호프·치킨 1곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 48곳, 폐업 12곳으로 가게 수가 36곳 늘었습니다.</li><li>카페만 보면 1년 동안 5곳이 생기고 1곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 1년 7개월입니다.</li></ul>
+  <p class="lead">최근 30일 동안 도화동에서 3곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 메이크업이 1곳으로 가장 많고, 호프·치킨 1곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 46곳, 폐업 12곳으로 가게 수가 34곳 늘었습니다.</li><li>카페만 보면 1년 동안 4곳이 생기고 1곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 1년 7개월입니다.</li></ul>
   <div class="figs">
   <div><span>최근 30일 개업</span><b class="o">3</b></div>
   <div><span>최근 30일 폐업</span><b class="c">0</b></div>
-  <div><span>1년 순증감</span><b>+36</b></div>
+  <div><span>1년 순증감</span><b>+34</b></div>
 </div>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.539552,126.947397,"o","휘(HWI)","메이크업","12.9"],[37.539634,126.947404,"o","구도로통닭 마포도화점","호프·치킨","11.20"],[37.540343,126.94773,"o","미미뷰티","피부관리","11.20"],[37.541668,126.95283,"o","서온재","미용실","11.3"],[37.537945,126.947637,"o","파네트 도화점","기타 음식점","10.16"],[37.541726,126.95251,"o","흐어흐어 공덕점","일식","9.17"],[37.539105,126.947139,"o","스테이션","분식","9.16"],[37.539105,126.947139,"o","스탠브루 마포역점","기타 휴게음식점","9.16"],[37.541336,126.94899,"o","리우왁싱","피부미용업, 네일미용업","9.14"],[37.539105,126.947139,"c","스테이션","분식","9.19"],[37.539022,126.946526,"c","모퉁이고기집","한식","9.19"],[37.539105,126.947139,"c","코끼리분식","기타 음식점","9.19"],[37.539105,126.947139,"c","스탠브루 마포역점","기타 휴게음식점","9.19"]],"center":null}</script>
-<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[3,1,4,5,6,2,6,1,13,1,5,1],"c":[0,0,1,0,0,0,1,0,9,0,1,0]}</script></div></section>
+<script type="application/json" id="mapdata">{"pts":[[37.539552,126.947397,"o","휘(HWI)","메이크업","12.9","beauty","마포구","도화동"],[37.539634,126.947404,"o","구도로통닭 마포도화점","호프·치킨","11.20","restaurant","마포구","도화동"],[37.540343,126.94773,"o","미미뷰티","피부관리","11.20","beauty","마포구","도화동"],[37.541668,126.95283,"o","서온재","미용실","11.3","beauty","마포구","도화동"],[37.537945,126.947637,"o","파네트 도화점","기타 음식점","10.16","restaurant","마포구","도화동"],[37.541726,126.95251,"o","흐어흐어 공덕점","일식","9.17","restaurant","마포구","도화동"],[37.539105,126.947139,"o","스테이션","분식","9.16","restaurant","마포구","도화동"],[37.541336,126.94899,"o","리우왁싱","피부미용업, 네일미용업","9.14","beauty","마포구","도화동"],[37.539105,126.947139,"c","스테이션","분식","9.19","restaurant","마포구","도화동"],[37.539022,126.946526,"c","모퉁이고기집","한식","9.19","restaurant","마포구","도화동"],[37.539105,126.947139,"c","코끼리분식","기타 음식점","9.19","restaurant","마포구","도화동"],[37.539105,126.947139,"c","스탠브루 마포역점","기타 휴게음식점","9.19","cafe","마포구","도화동"]],"center":null}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[3,1,4,5,6,2,6,1,11,1,5,1],"c":[0,0,1,0,0,0,1,0,9,0,1,0]}</script></div></section>
 <section class="band"><div class="wrap two">
-  <div><h2>도화동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.9</time><div><b>휘(HWI)</b> <span class="tag t-beauty">메이크업</span><small>삼개로 10, 3층 (도화동)</small></div></li><li><time>11.20</time><div><b>구도로통닭 마포도화점</b> <span class="tag t-restaurant">호프·치킨</span><small>삼개로 8, 1층 (도화동)</small></div></li><li><time>11.20</time><div><b>미미뷰티</b> <span class="tag t-beauty">피부관리</span><small>마포대로 52, 고려아카데미텔 지하1층 4호,5호,23호,24호,56-2호 (도화동)</small></div></li><li><time>11.9</time><div><b>호호당</b> <span class="tag t-restaurant">한식</span><small>새창로 52, 상가12동 153호 (도화동, 도화동현대아파트)</small></div></li><li><time>11.9</time><div><b>브레댄코 마포역점</b> <span class="tag t-bakery">빵집</span><small>마포대로 지하 33, 마포역 지하1층 1004호 (도화동)</small></div></li><li><time>11.3</time><div><b>서온재</b> <span class="tag t-beauty">미용실</span><small>새창로 26-1, 3층 (도화동)</small></div></li><li><time>10.16</time><div><b>파네트 도화점</b> <span class="tag t-restaurant">기타 음식점</span><small>삼개로 27, 1층 (도화동)</small></div></li><li><time>9.17</time><div><b>흐어흐어 공덕점</b> <span class="tag t-restaurant">일식</span><small>새창로6길 4, 1층 (도화동)</small></div></li><li><time>9.16</time><div><b>스테이션</b> <span class="tag t-restaurant">분식</span><small>삼개로 16, 근신빌딩 주차장 (도화동)</small></div></li><li><time>9.16</time><div><b>스탠브루 마포역점</b> <span class="tag t-cafe">기타 휴게음식점</span><small>삼개로 16, 근신빌딩 주차장 (도화동)</small></div></li><li><time>9.14</time><div><b>리우왁싱</b> <span class="tag t-beauty">피부미용업, 네일미용업</span><small>마포대로 68, 709호 일부호 (도화동, 마포아크로타워)</small></div></li></ol></div>
+  <div><h2>도화동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.9</time><div><b>휘(HWI)</b> <span class="tag t-beauty">메이크업</span><small>삼개로 10, 3층 (도화동)</small></div></li><li><time>11.20</time><div><b>구도로통닭 마포도화점</b> <span class="tag t-restaurant">호프·치킨</span><small>삼개로 8, 1층 (도화동)</small></div></li><li><time>11.20</time><div><b>미미뷰티</b> <span class="tag t-beauty">피부관리</span><small>마포대로 52, 고려아카데미텔 지하1층 4호,5호,23호,24호,56-2호 (도화동)</small></div></li><li><time>11.9</time><div><b>호호당</b> <span class="tag t-restaurant">한식</span><small>새창로 52, 상가12동 153호 (도화동, 도화동현대아파트)</small></div></li><li><time>11.9</time><div><b>브레댄코 마포역점</b> <span class="tag t-bakery">빵집</span><small>마포대로 지하 33, 마포역 지하1층 1004호 (도화동)</small></div></li><li><time>11.3</time><div><b>서온재</b> <span class="tag t-beauty">미용실</span><small>새창로 26-1, 3층 (도화동)</small></div></li><li><time>10.16</time><div><b>파네트 도화점</b> <span class="tag t-restaurant">기타 음식점</span><small>삼개로 27, 1층 (도화동)</small></div></li><li><time>9.17</time><div><b>흐어흐어 공덕점</b> <span class="tag t-restaurant">일식</span><small>새창로6길 4, 1층 (도화동)</small></div></li><li><time>9.16</time><div><b>스테이션</b> <span class="tag t-restaurant">분식</span><small>삼개로 16, 근신빌딩 주차장 (도화동)</small></div></li><li><time>9.14</time><div><b>리우왁싱</b> <span class="tag t-beauty">피부미용업, 네일미용업</span><small>마포대로 68, 709호 일부호 (도화동, 마포아크로타워)</small></div></li></ol></div>
   <div><h2>도화동 문 닫은 가게</h2><p class="muted small">최근 90일, 폐업일 기준</p><ol class="shops c"><li><time>11.9</time><div><b>브레댄코(bread&amp;co)마포역점</b> <span class="tag t-bakery">빵집</span><span class="life">10년 4개월 영업</span><small>마포대로 지하 33 (도화동, 마포역(5호선)지1층 1004호)</small></div></li><li><time>9.19</time><div><b>스테이션</b> <span class="tag t-restaurant">분식</span><span class="life">0개월 영업</span><small>삼개로 16, 근신빌딩 주차장 (도화동)</small></div></li><li><time>9.19</time><div><b>모퉁이고기집</b> <span class="tag t-restaurant">한식</span><span class="life">0개월 영업</span><small>마포대로4길 11-1, 복사꽃어린이공원 및 근신빌딩 주차장 (도화동)</small></div></li><li><time>9.19</time><div><b>코끼리분식</b> <span class="tag t-restaurant">기타 음식점</span><span class="life">0개월 영업</span><small>삼개로 16, 근신빌딩 주차장 (도화동)</small></div></li><li><time>9.19</time><div><b>스탠브루 마포역점</b> <span class="tag t-cafe">기타 휴게음식점</span><span class="life">0개월 영업</span><small>삼개로 16, 근신빌딩 주차장 (도화동)</small></div></li></ol></div>
 </div></section>
 <section class="band"><div class="wrap"><h2>업종별 1년 개업·폐업</h2><div class="scroll"><table><thead><tr><th>업종</th><th>개업</th><th>폐업</th></tr></thead>
-<tbody><tr><td>기타 음식점</td><td class="o">11</td><td class="c">3</td></tr><tr><td>한식</td><td class="o">9</td><td class="c">3</td></tr><tr><td>미용실</td><td class="o">6</td><td class="c">1</td></tr><tr><td>카페</td><td class="o">5</td><td class="c">1</td></tr><tr><td>기타 휴게음식점</td><td class="o">3</td><td class="c">1</td></tr><tr><td>분식</td><td class="o">2</td><td class="c">1</td></tr><tr><td>빵집</td><td class="o">2</td><td class="c">1</td></tr><tr><td>중식</td><td class="o">2</td><td class="c">0</td></tr></tbody></table></div>
+<tbody><tr><td>기타 음식점</td><td class="o">11</td><td class="c">3</td></tr><tr><td>한식</td><td class="o">9</td><td class="c">3</td></tr><tr><td>미용실</td><td class="o">6</td><td class="c">1</td></tr><tr><td>카페</td><td class="o">4</td><td class="c">1</td></tr><tr><td>분식</td><td class="o">2</td><td class="c">1</td></tr><tr><td>기타 휴게음식점</td><td class="o">2</td><td class="c">1</td></tr><tr><td>빵집</td><td class="o">2</td><td class="c">1</td></tr><tr><td>중식</td><td class="o">2</td><td class="c">0</td></tr></tbody></table></div>
   <div class="ad" id="ad-2"></div>
   <h2>마포구의 다른 동네</h2><p class="sibs"><a href="%EA%B3%B5%EB%8D%95%EB%8F%99.html">공덕동</a><a href="%EA%B5%AC%EC%88%98%EB%8F%99.html">구수동</a><a href="%EB%85%B8%EA%B3%A0%EC%82%B0%EB%8F%99.html">노고산동</a><a href="%EB%8B%B9%EC%9D%B8%EB%8F%99.html">당인동</a><a href="%EB%8C%80%ED%9D%A5%EB%8F%99.html">대흥동</a><a href="%EB%8F%99%EA%B5%90%EB%8F%99.html">동교동</a><a href="%EB%A7%88%ED%8F%AC%EB%8F%99.html">마포동</a><a href="%EB%A7%9D%EC%9B%90%EB%8F%99.html">망원동</a><a href="%EC%83%81%EC%88%98%EB%8F%99.html">상수동</a><a href="%EC%83%81%EC%95%94%EB%8F%99.html">상암동</a><a href="%EC%84%9C%EA%B5%90%EB%8F%99.html">서교동</a><a href="%EC%84%B1%EC%82%B0%EB%8F%99.html">성산동</a><a href="%EC%8B%A0%EA%B3%B5%EB%8D%95%EB%8F%99.html">신공덕동</a><a href="%EC%8B%A0%EC%88%98%EB%8F%99.html">신수동</a><a href="%EC%95%84%ED%98%84%EB%8F%99.html">아현동</a><a href="%EC%97%B0%EB%82%A8%EB%8F%99.html">연남동</a><a href="%EC%97%BC%EB%A6%AC%EB%8F%99.html">염리동</a><a href="%EC%9A%A9%EA%B0%95%EB%8F%99.html">용강동</a><a href="%EC%A4%91%EB%8F%99.html">중동</a><a href="%EC%B0%BD%EC%A0%84%EB%8F%99.html">창전동</a><a href="%ED%95%A9%EC%A0%95%EB%8F%99.html">합정동</a><a href="%ED%98%84%EC%84%9D%EB%8F%99.html">현석동</a></p>
 </div></section>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>

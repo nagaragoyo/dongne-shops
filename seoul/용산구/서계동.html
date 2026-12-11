@@ -15,18 +15,24 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="용산구" data-dong="서계동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
 <section class="hero"><div class="wrap">
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">용산구</a> › 서계동</p>
   <h1>서계동 새로 생긴 가게, 문 닫은 가게</h1>
-  <p class="lead">최근 30일 동안 서계동에서 1곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 2곳으로 가장 많고, 기타 휴게음식점 1곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 10곳, 폐업 3곳으로 가게 수가 7곳 늘었습니다.</li><li>카페만 보면 1년 동안 1곳이 생기고 1곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 2년 9개월입니다.</li></ul>
+  <p class="lead">최근 30일 동안 서계동에서 1곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 2곳으로 가장 많고, 기타 휴게음식점 1곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 9곳, 폐업 2곳으로 가게 수가 7곳 늘었습니다.</li><li>카페만 보면 1년 동안 1곳이 생기고 1곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 11개월입니다.</li></ul>
   <div class="figs">
   <div><span>최근 30일 개업</span><b class="o">1</b></div>
   <div><span>최근 30일 폐업</span><b class="c">0</b></div>
@@ -35,19 +41,23 @@
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.552532,126.96397,"o","링거","기타 휴게음식점","12.8"],[37.550445,126.963775,"c","응옥환카페(Ngochoan cafe)","카페","10.8"]],"center":null}</script>
-<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[0,1,0,0,0,4,1,1,0,0,2,1],"c":[0,0,0,0,0,0,0,2,0,1,0,0]}</script></div></section>
+<script type="application/json" id="mapdata">{"pts":[[37.552532,126.96397,"o","링거","기타 휴게음식점","12.8","cafe","용산구","서계동"],[37.550445,126.963775,"c","응옥환카페(Ngochoan cafe)","카페","10.8","cafe","용산구","서계동"]],"center":null}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[0,1,0,0,0,4,1,0,0,0,2,1],"c":[0,0,0,0,0,0,0,1,0,1,0,0]}</script></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>서계동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.8</time><div><b>링거</b> <span class="tag t-cafe">기타 휴게음식점</span><small>만리재로 152-1, 2층 (서계동)</small></div></li><li><time>11.6</time><div><b>너가 찾던 곱도리탕 용산점</b> <span class="tag t-restaurant">한식</span><small>청파로89길 43, 1층 (서계동)</small></div></li><li><time>11.6</time><div><b>오늘 찜닭 어때 용산점</b> <span class="tag t-restaurant">한식</span><small>청파로89길 43, 1층 (서계동)</small></div></li></ol></div>
   <div><h2>서계동 문 닫은 가게</h2><p class="muted small">최근 90일, 폐업일 기준</p><ol class="shops c"><li><time>10.8</time><div><b>응옥환카페(Ngochoan cafe)</b> <span class="tag t-cafe">카페</span><span class="life">1년 영업</span><small>효창원로 260, 1층 (서계동)</small></div></li></ol></div>
 </div></section>
 <section class="band"><div class="wrap"><h2>업종별 1년 개업·폐업</h2><div class="scroll"><table><thead><tr><th>업종</th><th>개업</th><th>폐업</th></tr></thead>
-<tbody><tr><td>한식</td><td class="o">6</td><td class="c">0</td></tr><tr><td>카페</td><td class="o">1</td><td class="c">1</td></tr><tr><td>기타 음식점</td><td class="o">1</td><td class="c">0</td></tr><tr><td>외국음식전문점(인도,태국등)</td><td class="o">1</td><td class="c">0</td></tr><tr><td>기타 휴게음식점</td><td class="o">1</td><td class="c">0</td></tr><tr><td>빵집</td><td class="o">0</td><td class="c">1</td></tr><tr><td>미용실</td><td class="o">0</td><td class="c">1</td></tr></tbody></table></div>
+<tbody><tr><td>한식</td><td class="o">6</td><td class="c">0</td></tr><tr><td>카페</td><td class="o">1</td><td class="c">1</td></tr><tr><td>외국음식전문점(인도,태국등)</td><td class="o">1</td><td class="c">0</td></tr><tr><td>기타 휴게음식점</td><td class="o">1</td><td class="c">0</td></tr><tr><td>미용실</td><td class="o">0</td><td class="c">1</td></tr></tbody></table></div>
   <div class="ad" id="ad-2"></div>
   <h2>용산구의 다른 동네</h2><p class="sibs"><a href="%EA%B0%88%EC%9B%94%EB%8F%99.html">갈월동</a><a href="%EB%82%A8%EC%98%81%EB%8F%99.html">남영동</a><a href="%EB%8F%84%EC%9B%90%EB%8F%99.html">도원동</a><a href="%EB%8F%99%EB%B9%99%EA%B3%A0%EB%8F%99.html">동빙고동</a><a href="%EB%8F%99%EC%9E%90%EB%8F%99.html">동자동</a><a href="%EB%AC%B8%EB%B0%B0%EB%8F%99.html">문배동</a><a href="%EB%B3%B4%EA%B4%91%EB%8F%99.html">보광동</a><a href="%EC%82%B0%EC%B2%9C%EB%8F%99.html">산천동</a><a href="%EC%84%9C%EB%B9%99%EA%B3%A0%EB%8F%99.html">서빙고동</a><a href="%EC%8B%A0%EA%B3%84%EB%8F%99.html">신계동</a><a href="%EC%8B%A0%EC%B0%BD%EB%8F%99.html">신창동</a><a href="%EC%9A%A9%EB%AC%B8%EB%8F%99.html">용문동</a><a href="%EC%9A%A9%EC%82%B0%EB%8F%991%EA%B0%80.html">용산동1가</a><a href="%EC%9A%A9%EC%82%B0%EB%8F%992%EA%B0%80.html">용산동2가</a><a href="%EC%9A%A9%EC%82%B0%EB%8F%993%EA%B0%80.html">용산동3가</a><a href="%EC%9A%A9%EC%82%B0%EB%8F%995%EA%B0%80.html">용산동5가</a><a href="%EC%9A%A9%EC%82%B0%EB%8F%996%EA%B0%80.html">용산동6가</a><a href="%EC%9B%90%ED%9A%A8%EB%A1%9C1%EA%B0%80.html">원효로1가</a><a href="%EC%9B%90%ED%9A%A8%EB%A1%9C2%EA%B0%80.html">원효로2가</a><a href="%EC%9B%90%ED%9A%A8%EB%A1%9C3%EA%B0%80.html">원효로3가</a><a href="%EC%9B%90%ED%9A%A8%EB%A1%9C4%EA%B0%80.html">원효로4가</a><a href="%EC%9D%B4%EC%B4%8C%EB%8F%99.html">이촌동</a><a href="%EC%9D%B4%ED%83%9C%EC%9B%90%EB%8F%99.html">이태원동</a><a href="%EC%B2%AD%ED%8C%8C%EB%8F%991%EA%B0%80.html">청파동1가</a><a href="%EC%B2%AD%ED%8C%8C%EB%8F%992%EA%B0%80.html">청파동2가</a><a href="%EC%B2%AD%ED%8C%8C%EB%8F%993%EA%B0%80.html">청파동3가</a><a href="%ED%95%9C%EA%B0%95%EB%A1%9C1%EA%B0%80.html">한강로1가</a><a href="%ED%95%9C%EA%B0%95%EB%A1%9C2%EA%B0%80.html">한강로2가</a><a href="%ED%95%9C%EA%B0%95%EB%A1%9C3%EA%B0%80.html">한강로3가</a><a href="%ED%95%9C%EB%82%A8%EB%8F%99.html">한남동</a><a href="%ED%9A%A8%EC%B0%BD%EB%8F%99.html">효창동</a><a href="%ED%9B%84%EC%95%94%EB%8F%99.html">후암동</a></p>
 </div></section>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>

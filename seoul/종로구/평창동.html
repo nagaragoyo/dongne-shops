@@ -15,11 +15,17 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="종로구" data-dong="평창동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
@@ -35,12 +41,16 @@
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.611188,126.977952,"o","스타벅스 종로평창북악","카페","12.2"],[37.605827,126.966496,"o","미미살롱","한식","11.30"],[37.605784,126.966205,"o","평창동 비빔밥","한식","9.23"],[37.611188,126.977952,"c","투썸플레이스 종로평창동점","기타 휴게음식점","10.29"]],"center":null}</script>
+<script type="application/json" id="mapdata">{"pts":[[37.611188,126.977952,"o","스타벅스 종로평창북악","카페","12.2","cafe","종로구","평창동"],[37.605827,126.966496,"o","미미살롱","한식","11.30","restaurant","종로구","평창동"],[37.605784,126.966205,"o","평창동 비빔밥","한식","9.23","restaurant","종로구","평창동"],[37.611188,126.977952,"c","투썸플레이스 종로평창동점","기타 휴게음식점","10.29","cafe","종로구","평창동"]],"center":null}</script>
 <script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[0,1,0,0,1,4,0,0,3,0,1,1],"c":[0,0,0,0,0,0,0,0,0,1,0,0]}</script></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>평창동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.2</time><div><b>스타벅스 종로평창북악</b> <span class="tag t-cafe">카페</span><small>평창문화로 169, 2층 (평창동)</small></div></li><li><time>11.30</time><div><b>미미살롱</b> <span class="tag t-restaurant">한식</span><small>평창11길 3-4, 1층 (평창동)</small></div></li><li><time>9.23</time><div><b>평창동 비빔밥</b> <span class="tag t-restaurant">한식</span><small>평창11길 3-7, 지하1층 (평창동)</small></div></li></ol></div>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>

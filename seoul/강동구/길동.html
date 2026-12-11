@@ -15,11 +15,17 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="강동구" data-dong="길동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
@@ -35,12 +41,16 @@
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.535133,127.141956,"o","코이파이(Coeify)","양식","12.8"],[37.537257,127.140459,"o","나인에일즈","호프·치킨","11.20"],[37.538111,127.142557,"o","오늘탕수지","한식","11.16"],[37.536828,127.136751,"o","돈파민","한식","11.11"],[37.537646,127.138614,"o","체리펍","분식","11.11"],[37.535582,127.137297,"o","길동 서대장 제주흑돼지 두루치기","한식","10.23"],[37.535582,127.137297,"o","가마솥에푹끓인묵은지김치찜강동길동점","한식","10.20"],[37.536828,127.136751,"o","디저트39 피터캣강동점","카페","10.20"],[37.538426,127.14237,"o","스토리 맨","종합미용","10.12"],[37.536857,127.139295,"o","리안헤어 길동점","종합미용","9.28"],[37.535589,127.140085,"o","득이네 밥상","한식","9.22"],[37.537064,127.138517,"o","진미오뎅","정종/대포집/소주방","9.16"],[37.539626,127.146516,"o","케이더블유푸드","한식","9.15"],[37.536828,127.136751,"o","아쿠아밸리 강동점","카페","9.15"],[37.536828,127.136751,"o","면24&33떡볶이 강동점","한식","9.14"],[37.539626,127.146516,"c","케이더블유푸드","한식","11.30"],[37.538111,127.142557,"c","스토리맨","미용실","11.16"],[37.542612,127.143643,"c","포베오(Foveo)","카페","11.5"],[37.536857,127.139295,"c","리안헤어(길동점)","미용실","9.28"]],"center":null}</script>
+<script type="application/json" id="mapdata">{"pts":[[37.535133,127.141956,"o","코이파이(Coeify)","양식","12.8","restaurant","강동구","길동"],[37.537257,127.140459,"o","나인에일즈","호프·치킨","11.20","restaurant","강동구","길동"],[37.538111,127.142557,"o","오늘탕수지","한식","11.16","restaurant","강동구","길동"],[37.536828,127.136751,"o","돈파민","한식","11.11","restaurant","강동구","길동"],[37.537646,127.138614,"o","체리펍","분식","11.11","restaurant","강동구","길동"],[37.535582,127.137297,"o","길동 서대장 제주흑돼지 두루치기","한식","10.23","restaurant","강동구","길동"],[37.535582,127.137297,"o","가마솥에푹끓인묵은지김치찜강동길동점","한식","10.20","restaurant","강동구","길동"],[37.536828,127.136751,"o","디저트39 피터캣강동점","카페","10.20","cafe","강동구","길동"],[37.538426,127.14237,"o","스토리 맨","종합미용","10.12","beauty","강동구","길동"],[37.536857,127.139295,"o","리안헤어 길동점","종합미용","9.28","beauty","강동구","길동"],[37.535589,127.140085,"o","득이네 밥상","한식","9.22","restaurant","강동구","길동"],[37.537064,127.138517,"o","진미오뎅","정종/대포집/소주방","9.16","restaurant","강동구","길동"],[37.539626,127.146516,"o","케이더블유푸드","한식","9.15","restaurant","강동구","길동"],[37.536828,127.136751,"o","아쿠아밸리 강동점","카페","9.15","cafe","강동구","길동"],[37.536828,127.136751,"o","면24&33떡볶이 강동점","한식","9.14","restaurant","강동구","길동"],[37.539626,127.146516,"c","케이더블유푸드","한식","11.30","restaurant","강동구","길동"],[37.538111,127.142557,"c","스토리맨","미용실","11.16","beauty","강동구","길동"],[37.542612,127.143643,"c","포베오(Foveo)","카페","11.5","cafe","강동구","길동"],[37.536857,127.139295,"c","리안헤어(길동점)","미용실","9.28","beauty","강동구","길동"]],"center":null}</script>
 <script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[1,2,7,8,6,6,12,7,12,4,5,2],"c":[2,0,1,0,2,2,2,2,5,0,6,0]}</script></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>길동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.8</time><div><b>코이파이(Coeify)</b> <span class="tag t-restaurant">양식</span><small>양재대로110길 47, 1층 (길동)</small></div></li><li><time>12.4</time><div><b>죽이야기 강동성심병원점</b> <span class="tag t-restaurant">한식</span><small>성안로 150, 강동성심병원 1층 (길동)</small></div></li><li><time>11.20</time><div><b>나인에일즈</b> <span class="tag t-restaurant">호프·치킨</span><small>진황도로47길 57, 1층 (길동)</small></div></li><li><time>11.16</time><div><b>오늘탕수지</b> <span class="tag t-restaurant">한식</span><small>양재대로116길 40, 1층 좌측기준101호 (길동)</small></div></li><li><time>11.11</time><div><b>돈파민</b> <span class="tag t-restaurant">한식</span><small>천호대로175길 39, 강동역SK리더스뷰아트리움 지하1층 B104호 (길동)</small></div></li><li><time>11.11</time><div><b>체리펍</b> <span class="tag t-restaurant">분식</span><small>천중로42길 77, 201호 (길동, 에스아이팰리스 강동센텀1)</small></div></li><li><time>11.9</time><div><b>더예쁜스킨앤바디</b> <span class="tag t-beauty">피부관리</span><small>천중로51길 25, 1층 101호 (길동, 그레이스빌)</small></div></li><li><time>10.23</time><div><b>길동 서대장 제주흑돼지 두루치기</b> <span class="tag t-restaurant">한식</span><small>진황도로 100, 1층 101호 (길동, 하이브)</small></div></li><li><time>10.20</time><div><b>가마솥에푹끓인묵은지김치찜강동길동점</b> <span class="tag t-restaurant">한식</span><small>진황도로 100, 제2층 제211호 (길동, 하이브)</small></div></li><li><time>10.20</time><div><b>디저트39 피터캣강동점</b> <span class="tag t-cafe">카페</span><small>천호대로175길 39, B120,B121호 (길동)</small></div></li><li><time>10.12</time><div><b>스토리 맨</b> <span class="tag t-beauty">종합미용</span><small>양재대로116길 35, 1층 (길동)</small></div></li><li><time>9.28</time><div><b>리안헤어 길동점</b> <span class="tag t-beauty">종합미용</span><small>양재대로 1465, 마루홈타운 2층 202호 (길동)</small></div></li><li><time>9.22</time><div><b>득이네 밥상</b> <span class="tag t-restaurant">한식</span><small>양재대로110길 13, 1층 102호 (길동)</small></div></li><li><time>9.16</time><div><b>진미오뎅</b> <span class="tag t-restaurant">정종/대포집/소주방</span><small>양재대로111길 15, 탑스위트 1층 103호 (길동)</small></div></li><li><time>9.15</time><div><b>케이더블유푸드</b> <span class="tag t-restaurant">한식</span><small>명일로 233, 1층 102호 (길동)</small></div></li><li><time>9.15</time><div><b>아쿠아밸리 강동점</b> <span class="tag t-cafe">카페</span><small>천호대로175길 39, 지하1층 B133호 (길동)</small></div></li><li><time>9.14</time><div><b>면24&amp;33떡볶이 강동점</b> <span class="tag t-restaurant">한식</span><small>천호대로175길 39, 지하1층 B106,B107호 (길동)</small></div></li></ol></div>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>

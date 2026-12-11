@@ -86,3 +86,16 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sign);outline-offs
 .foot{background:var(--ink);color:var(--bg);padding:24px 0 36px;font-size:14px}
 .foot a{margin-right:16px}
 @media (max-width:600px){table{font-size:14px}th,td{padding:8px 5px}}
+
+/* 동네 찾기 바 */
+.finder{background:var(--paper);border-bottom:1px solid var(--rule)}
+.finder .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-block:8px}
+.finder label{font-weight:800;font-size:14px;margin-right:4px}
+.finder select,.mapbar select{font:inherit;font-size:16px;min-height:42px;padding:0 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+.finder button{font:inherit;font-weight:800;min-height:42px;padding:0 18px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);cursor:pointer}
+.finder select:focus-visible,.finder button:focus-visible,.mapbar input:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+/* 지도 필터 */
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 8px;font-size:14px}
+.mapbar label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+.mapbar input{width:18px;height:18px;accent-color:var(--ink)}
+.leaflet-popup-content a{display:inline-block;margin-top:6px;font-weight:700}

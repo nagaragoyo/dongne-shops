@@ -15,11 +15,17 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="동대문구" data-dong="제기동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
@@ -35,12 +41,16 @@
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.580208,127.0372,"o","한방장수왕족발","한식","11.27"],[37.580504,127.042448,"o","한양한방왕족발","한식","11.25"],[37.581846,127.039012,"o","우미식당","식육(숯불구이)","11.5"],[37.588801,127.035519,"o","티그라운드(T-Ground)","카페","11.4"],[37.582539,127.043602,"o","준이네집","한식","10.28"],[37.588925,127.039155,"o","at534","카페","10.20"],[37.582783,127.043519,"o","88부대찌개","한식","10.19"],[37.580047,127.039389,"o","한솔소머리국밥","한식","10.16"],[37.585621,127.038276,"o","새로나헤어","종합미용","10.13"],[37.585883,127.036575,"o","리아(LeeA) 커피&과일","카페","10.2"],[37.57895,127.040074,"o","의성당","한식","9.30"],[37.579163,127.039313,"o","차곡","한식","9.22"],[37.585538,127.033806,"o","치스면샹","한식","9.17"],[37.579163,127.039313,"o","청산다방","카페","9.14"]],"center":null}</script>
+<script type="application/json" id="mapdata">{"pts":[[37.580208,127.0372,"o","한방장수왕족발","한식","11.27","restaurant","동대문구","제기동"],[37.580504,127.042448,"o","한양한방왕족발","한식","11.25","restaurant","동대문구","제기동"],[37.581846,127.039012,"o","우미식당","식육(숯불구이)","11.5","restaurant","동대문구","제기동"],[37.588801,127.035519,"o","티그라운드(T-Ground)","카페","11.4","cafe","동대문구","제기동"],[37.582539,127.043602,"o","준이네집","한식","10.28","restaurant","동대문구","제기동"],[37.588925,127.039155,"o","at534","카페","10.20","cafe","동대문구","제기동"],[37.582783,127.043519,"o","88부대찌개","한식","10.19","restaurant","동대문구","제기동"],[37.580047,127.039389,"o","한솔소머리국밥","한식","10.16","restaurant","동대문구","제기동"],[37.585621,127.038276,"o","새로나헤어","종합미용","10.13","beauty","동대문구","제기동"],[37.585883,127.036575,"o","리아(LeeA) 커피&과일","카페","10.2","cafe","동대문구","제기동"],[37.57895,127.040074,"o","의성당","한식","9.30","restaurant","동대문구","제기동"],[37.579163,127.039313,"o","차곡","한식","9.22","restaurant","동대문구","제기동"],[37.585538,127.033806,"o","치스면샹","한식","9.17","restaurant","동대문구","제기동"],[37.579163,127.039313,"o","청산다방","카페","9.14","cafe","동대문구","제기동"]],"center":null}</script>
 <script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[0,1,2,8,4,5,3,4,10,6,5,1],"c":[0,0,0,0,1,0,0,0,1,0,0,0]}</script></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>제기동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.4</time><div><b>참조은 오리</b> <span class="tag t-restaurant">한식</span><small>왕산로33길 18 (제기동)</small></div></li><li><time>11.27</time><div><b>한방장수왕족발</b> <span class="tag t-restaurant">한식</span><small>약령중앙로 22, 1층 (제기동)</small></div></li><li><time>11.25</time><div><b>한양한방왕족발</b> <span class="tag t-restaurant">한식</span><small>홍릉로1길 44, 1층 (제기동)</small></div></li><li><time>11.9</time><div><b>종구네 두번째 이야기</b> <span class="tag t-restaurant">한식</span><small>홍릉로1가길 3, 1층 (제기동)</small></div></li><li><time>11.5</time><div><b>우미식당</b> <span class="tag t-restaurant">식육(숯불구이)</span><small>약령시로14길 24, 1층 (제기동)</small></div></li><li><time>11.4</time><div><b>티그라운드(T-Ground)</b> <span class="tag t-cafe">카페</span><small>안암로 160-1, 1층 (제기동)</small></div></li><li><time>10.28</time><div><b>준이네집</b> <span class="tag t-restaurant">한식</span><small>홍릉로5길 13, 1층 (제기동)</small></div></li><li><time>10.20</time><div><b>at534</b> <span class="tag t-cafe">카페</span><small>고산자로 534, 상가동 102호 (제기동, 한신아파트)</small></div></li><li><time>10.19</time><div><b>88부대찌개</b> <span class="tag t-restaurant">한식</span><small>왕산로37길 63 (제기동)</small></div></li><li><time>10.16</time><div><b>한솔소머리국밥</b> <span class="tag t-restaurant">한식</span><small>고산자로38길 13 (제기동)</small></div></li><li><time>10.13</time><div><b>새로나헤어</b> <span class="tag t-beauty">종합미용</span><small>고산자로 513-1, 1층 (제기동)</small></div></li><li><time>10.2</time><div><b>리아(LeeA) 커피&amp;과일</b> <span class="tag t-cafe">카페</span><small>약령시로11길 68, 1층 2호 (제기동)</small></div></li><li><time>9.30</time><div><b>의성당</b> <span class="tag t-restaurant">한식</span><small>왕산로29길 4, 1층 (제기동)</small></div></li><li><time>9.22</time><div><b>차곡</b> <span class="tag t-restaurant">한식</span><small>고산자로36길 3, 경동시장 신관3층 70121호 (제기동)</small></div></li><li><time>9.17</time><div><b>치스면샹</b> <span class="tag t-restaurant">한식</span><small>제기로4길 17, 1층 (제기동)</small></div></li><li><time>9.14</time><div><b>청산다방</b> <span class="tag t-cafe">카페</span><small>고산자로36길 3, 경동시장 신관3층 70016호 (제기동)</small></div></li></ol></div>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>

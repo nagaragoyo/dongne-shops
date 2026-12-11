@@ -15,33 +15,43 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="영등포구" data-dong="문래동3가">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
 <section class="hero"><div class="wrap">
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">영등포구</a> › 문래동3가</p>
   <h1>문래동3가 새로 생긴 가게, 문 닫은 가게</h1>
-  <p class="lead">최근 30일 동안 문래동3가에서 6곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 5곳으로 가장 많고, 카페 3곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 41곳, 폐업 5곳으로 가게 수가 36곳 늘었습니다.</li><li>카페만 보면 1년 동안 7곳이 생기고 0곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 1년 3개월입니다.</li></ul>
+  <p class="lead">최근 30일 동안 문래동3가에서 6곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 5곳으로 가장 많고, 카페 3곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 41곳, 폐업 4곳으로 가게 수가 37곳 늘었습니다.</li><li>카페만 보면 1년 동안 7곳이 생기고 0곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 8개월입니다.</li></ul>
   <div class="figs">
   <div><span>최근 30일 개업</span><b class="o">6</b></div>
   <div><span>최근 30일 폐업</span><b class="c">0</b></div>
-  <div><span>1년 순증감</span><b>+36</b></div>
+  <div><span>1년 순증감</span><b>+37</b></div>
 </div>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.514755,126.898947,"o","박가부대 문래에이스점","한식","12.1"],[37.518912,126.899061,"o","퍼스커피","카페","11.27"],[37.518843,126.899045,"o","퍼스커피","카페","11.27"],[37.515267,126.894441,"o","신선비","한식","11.26"],[37.514755,126.898947,"o","더 화끈한 낙지(THE 화끈한 낙지)","한식","11.25"],[37.514891,126.894617,"o","문지기","한식","11.17"],[37.519923,126.89134,"o","문래 헤어스투디오 문래역점","미용실","11.5"],[37.517304,126.889503,"o","슈프림(SUPREME)PC CAFE3","일반조리판매","10.29"],[37.518483,126.88935,"o","동동국밥 문래점","한식","10.16"],[37.518271,126.89458,"o","지에스25 에스문래메트로점","편의점","10.15"],[37.520229,126.890132,"o","큐알맨즈헤어 문래 2호점","미용실","9.18"],[37.514755,126.898947,"o","로스터리 락온 문래하이테크시티점","카페","9.16"],[37.519923,126.89134,"c","제오헤어 문래점","미용실","11.5"],[37.516465,126.89402,"c","베어 바이트 브레드","기타 휴게음식점","9.12"]],"center":null}</script>
-<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[1,1,0,6,4,3,7,5,4,3,6,1],"c":[0,0,0,0,1,0,0,2,1,0,1,0]}</script></div></section>
+<script type="application/json" id="mapdata">{"pts":[[37.514755,126.898947,"o","박가부대 문래에이스점","한식","12.1","restaurant","영등포구","문래동3가"],[37.518912,126.899061,"o","퍼스커피","카페","11.27","cafe","영등포구","문래동3가"],[37.518843,126.899045,"o","퍼스커피","카페","11.27","cafe","영등포구","문래동3가"],[37.515267,126.894441,"o","신선비","한식","11.26","restaurant","영등포구","문래동3가"],[37.514755,126.898947,"o","더 화끈한 낙지(THE 화끈한 낙지)","한식","11.25","restaurant","영등포구","문래동3가"],[37.514891,126.894617,"o","문지기","한식","11.17","restaurant","영등포구","문래동3가"],[37.519923,126.89134,"o","문래 헤어스투디오 문래역점","미용실","11.5","beauty","영등포구","문래동3가"],[37.517304,126.889503,"o","슈프림(SUPREME)PC CAFE3","일반조리판매","10.29","cafe","영등포구","문래동3가"],[37.518483,126.88935,"o","동동국밥 문래점","한식","10.16","restaurant","영등포구","문래동3가"],[37.518271,126.89458,"o","지에스25 에스문래메트로점","편의점","10.15","cafe","영등포구","문래동3가"],[37.520229,126.890132,"o","큐알맨즈헤어 문래 2호점","미용실","9.18","beauty","영등포구","문래동3가"],[37.514755,126.898947,"o","로스터리 락온 문래하이테크시티점","카페","9.16","cafe","영등포구","문래동3가"],[37.519923,126.89134,"c","제오헤어 문래점","미용실","11.5","beauty","영등포구","문래동3가"],[37.516465,126.89402,"c","베어 바이트 브레드","기타 휴게음식점","9.12","cafe","영등포구","문래동3가"]],"center":null}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[1,1,0,6,4,3,7,5,4,3,6,1],"c":[0,0,0,0,1,0,0,1,1,0,1,0]}</script></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>문래동3가 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.1</time><div><b>박가부대 문래에이스점</b> <span class="tag t-restaurant">한식</span><small>경인로 775, 에이스하이테크시티 지1층 B126호 (문래동3가)</small></div></li><li><time>11.27</time><div><b>퍼스커피</b> <span class="tag t-cafe">카페</span><small>문래로 151-6 (문래동3가)</small></div></li><li><time>11.27</time><div><b>퍼스커피</b> <span class="tag t-cafe">카페</span><small>문래로 151-4 (문래동3가)</small></div></li><li><time>11.26</time><div><b>신선비</b> <span class="tag t-restaurant">한식</span><small>당산로 8-6, 1층 (문래동3가)</small></div></li><li><time>11.25</time><div><b>더 화끈한 낙지(THE 화끈한 낙지)</b> <span class="tag t-restaurant">한식</span><small>경인로 775, 에이스하이테크시티 지하1층 B139호 (문래동3가)</small></div></li><li><time>11.17</time><div><b>문지기</b> <span class="tag t-restaurant">한식</span><small>도림로 438-7, 1층 (문래동3가)</small></div></li><li><time>11.5</time><div><b>문래 헤어스투디오 문래역점</b> <span class="tag t-beauty">미용실</span><small>문래로 83, 아라비즈타워 101호, 102호 (문래동3가)</small></div></li><li><time>10.29</time><div><b>슈프림(SUPREME)PC CAFE3</b> <span class="tag t-cafe">일반조리판매</span><small>문래로20길 60, 메가벤처타워 지하1층 B101호 (문래동3가)</small></div></li><li><time>10.16</time><div><b>동동국밥 문래점</b> <span class="tag t-restaurant">한식</span><small>선유로 52, 1층 (문래동3가)</small></div></li><li><time>10.15</time><div><b>지에스25 에스문래메트로점</b> <span class="tag t-cafe">편의점</span><small>당산로 지하 28, 문래역 지하1층 235-101호 (문래동3가)</small></div></li><li><time>9.18</time><div><b>큐알맨즈헤어 문래 2호점</b> <span class="tag t-beauty">미용실</span><small>선유로 70, 우리벤처타운2 제지하1층 제107호 (문래동3가)</small></div></li><li><time>9.16</time><div><b>로스터리 락온 문래하이테크시티점</b> <span class="tag t-cafe">카페</span><small>경인로 775, 에이스하이테크시티 지하1층 B183호 (문래동3가)</small></div></li></ol></div>
   <div><h2>문래동3가 문 닫은 가게</h2><p class="muted small">최근 90일, 폐업일 기준</p><ol class="shops c"><li><time>11.5</time><div><b>제오헤어 문래점</b> <span class="tag t-beauty">미용실</span><span class="life">2년 5개월 영업</span><small>문래로 83, 아라비즈타워 1층 101~2호 (문래동3가)</small></div></li><li><time>9.12</time><div><b>베어 바이트 브레드</b> <span class="tag t-cafe">기타 휴게음식점</span><span class="life">0개월 영업</span><small>경인로 755 (문래동3가)</small></div></li></ol></div>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>

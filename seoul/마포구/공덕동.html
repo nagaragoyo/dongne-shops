@@ -15,11 +15,17 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="마포구" data-dong="공덕동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
@@ -35,12 +41,16 @@
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.546745,126.949975,"o","삼육관","중식","12.8"],[37.550945,126.955806,"o","가마솥순대국","한식","12.1"],[37.546238,126.959821,"o","HACO","일반미용업, 네일미용업","11.26"],[37.54993,126.950004,"o","제리나(JERINA)","네일미용업, 화장ㆍ분장 미용업","11.20"],[37.547808,126.954294,"o","반주","감성주점","11.17"],[37.548574,126.953041,"o","토핑몬스터피자 공덕점","기타 음식점","11.13"],[37.547712,126.958798,"o","호호솥밥 마포점","한식","11.12"],[37.544872,126.947965,"o","도우클럽 마포공덕점","양식","11.5"],[37.547548,126.958645,"o","병천청년순대","한식","10.2"],[37.548158,126.953092,"o","인생제육","한식","10.1"],[37.544872,126.947965,"c","사과당 마포공덕점","카페","11.13"],[37.544931,126.950596,"c","베이커리팩토리 롯데슈퍼 공덕점","빵집","10.7"]],"center":null}</script>
+<script type="application/json" id="mapdata">{"pts":[[37.546745,126.949975,"o","삼육관","중식","12.8","restaurant","마포구","공덕동"],[37.550945,126.955806,"o","가마솥순대국","한식","12.1","restaurant","마포구","공덕동"],[37.546238,126.959821,"o","HACO","일반미용업, 네일미용업","11.26","beauty","마포구","공덕동"],[37.54993,126.950004,"o","제리나(JERINA)","네일미용업, 화장ㆍ분장 미용업","11.20","beauty","마포구","공덕동"],[37.547808,126.954294,"o","반주","감성주점","11.17","restaurant","마포구","공덕동"],[37.548574,126.953041,"o","토핑몬스터피자 공덕점","기타 음식점","11.13","restaurant","마포구","공덕동"],[37.547712,126.958798,"o","호호솥밥 마포점","한식","11.12","restaurant","마포구","공덕동"],[37.544872,126.947965,"o","도우클럽 마포공덕점","양식","11.5","restaurant","마포구","공덕동"],[37.547548,126.958645,"o","병천청년순대","한식","10.2","restaurant","마포구","공덕동"],[37.548158,126.953092,"o","인생제육","한식","10.1","restaurant","마포구","공덕동"],[37.544872,126.947965,"c","사과당 마포공덕점","카페","11.13","cafe","마포구","공덕동"],[37.544931,126.950596,"c","베이커리팩토리 롯데슈퍼 공덕점","빵집","10.7","bakery","마포구","공덕동"]],"center":null}</script>
 <script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[0,2,4,3,5,4,4,7,2,2,6,2],"c":[0,0,0,1,0,0,0,0,0,1,1,0]}</script></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>공덕동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.8</time><div><b>삼육관</b> <span class="tag t-restaurant">중식</span><small>백범로31길 21, 서울창업허브 본관3층 개별주방2호 (공덕동)</small></div></li><li><time>12.1</time><div><b>가마솥순대국</b> <span class="tag t-restaurant">한식</span><small>마포대로 190, 1층 우측호 (공덕동)</small></div></li><li><time>11.26</time><div><b>HACO</b> <span class="tag t-beauty">일반미용업, 네일미용업</span><small>임정로 81, 2층 (공덕동)</small></div></li><li><time>11.20</time><div><b>제리나(JERINA)</b> <span class="tag t-beauty">네일미용업, 화장ㆍ분장 미용업</span><small>마포대로11길 84, 6동 103호 (공덕동, 현대상가)</small></div></li><li><time>11.17</time><div><b>반주</b> <span class="tag t-restaurant">감성주점</span><small>마포대로 156, 공덕푸르지오시티 1층 113호 (공덕동)</small></div></li><li><time>11.13</time><div><b>토핑몬스터피자 공덕점</b> <span class="tag t-restaurant">기타 음식점</span><small>마포대로11길 25-13, 원탑하우징 1층 101호 (공덕동)</small></div></li><li><time>11.12</time><div><b>호호솥밥 마포점</b> <span class="tag t-restaurant">한식</span><small>만리재로 80-4, 지층 (공덕동)</small></div></li><li><time>11.5</time><div><b>도우클럽 마포공덕점</b> <span class="tag t-restaurant">양식</span><small>백범로 152, 201동 1층 5호 (공덕동, 공덕파크자이)</small></div></li><li><time>10.2</time><div><b>병천청년순대</b> <span class="tag t-restaurant">한식</span><small>만리재로 78-2, 1층 (공덕동)</small></div></li><li><time>10.1</time><div><b>인생제육</b> <span class="tag t-restaurant">한식</span><small>마포대로11길 7-18, 1층 (공덕동)</small></div></li></ol></div>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>

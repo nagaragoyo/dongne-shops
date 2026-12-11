@@ -82,14 +82,58 @@ for ind in IND:
         shops.append(r)
 
 
+# ------------------------------------------------------------------ 재등록 걸러내기
+# 같은 주소, 같은 이름의 가게가 예전 기록 뒤에 다시 인허가를 받은 경우(주인·명의 변경, 업종 전환, 재신고 등)는
+# 새로 생긴 가게로 세지 않고, 그 직전 폐업도 실제 폐업으로 세지 않습니다.
+import re as _re
+RELIC_DAYS = 180
+
+
+def _norm_name(n):
+    n = _re.sub(r"\(.*?\)|\[.*?\]", "", n or "")
+    return _re.sub(r"[\s·.,\-_'\"]", "", n).lower()
+
+
+def _norm_addr(a):
+    a = (a or "").split(",")[0]
+    return _re.sub(r"\(.*?\)", "", a).strip()
+
+
+def mark_relics(rs):
+    groups = defaultdict(list)
+    for r in rs:
+        if r["od"]:
+            groups[(_norm_addr(r["addr"]), _norm_name(r["n"]))].append(r)
+    relic = handover = 0
+    for g in groups.values():
+        if len(g) < 2:
+            continue
+        g.sort(key=lambda r: r["od"])
+        for i, r in enumerate(g[1:], 1):
+            for e in g[:i]:
+                if e is r or e["od"] >= r["od"]:
+                    continue
+                if e["cd"] is None or (r["od"] - e["cd"]).days <= RELIC_DAYS:
+                    r["relic"] = True
+                    relic += 1
+                    if e["cd"] is not None:
+                        e["handover"] = True
+                        handover += 1
+                    break
+    return relic, handover
+
+
+RELIC, HANDOVER = mark_relics(shops)
+
+
 def window(days):
     return TODAY - dt.timedelta(days=days)
 
 
 def stats(rs):
     w30, w90, w365 = window(30), window(90), window(365)
-    opens = [r for r in rs if r["od"] and r["od"] >= window(730)]
-    closes = [r for r in rs if r["cd"]]
+    opens = [r for r in rs if r["od"] and r["od"] >= window(730) and not r.get("relic")]
+    closes = [r for r in rs if r["cd"] and not r.get("handover")]
     o30 = [r for r in opens if r["od"] >= w30]
     c30 = [r for r in closes if r["cd"] >= w30]
     o365 = [r for r in opens if r["od"] >= w365]
@@ -163,10 +207,10 @@ def mapdata(rs_open, rs_close, cap=2500):
     pts = []
     for r in rs_open[:cap]:
         if r.get("lat"):
-            pts.append([r["lat"], r["lng"], "o", r["n"], r["lab"], sd(r["od"])])
+            pts.append([r["lat"], r["lng"], "o", r["n"], r["lab"], sd(r["od"]), r["ind"], r["gu"], r["dong"]])
     for r in rs_close[:cap // 2]:
         if r.get("lat"):
-            pts.append([r["lat"], r["lng"], "c", r["n"], r["lab"], sd(r["cd"])])
+            pts.append([r["lat"], r["lng"], "c", r["n"], r["lab"], sd(r["cd"]), r["ind"], r["gu"], r["dong"]])
     return pts
 
 
@@ -209,7 +253,7 @@ def ind_table(s):
 <tbody>{"".join(rows)}</tbody></table></div>'''
 
 
-def page(path_parts, title, desc, h1, body, depth, crumbs=""):
+def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong=""):
     canon = SITE_URL + "/" + "/".join(urllib.parse.quote(p) for p in path_parts)
     a = "../" * depth
     upd = TODAY
@@ -230,11 +274,17 @@ def page(path_parts, title, desc, h1, body, depth, crumbs=""):
 <link rel="stylesheet" href="{a}assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="{a}" data-gu="{E(gu)}" data-dong="{E(dong)}">
 <header class="top"><div class="wrap">
   <a class="logo" href="{a}index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="{a}index.html">서울 전체</a><a href="{a}index.html#gu">구별 보기</a><a href="{a}about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 {'<div class="notice"><div class="wrap">미리보기용 샘플 데이터입니다. 실제 가게가 아니며, 가게 이름은 모두 "샘플"로 시작합니다.</div></div>' if SAMPLE else ''}
 {'<div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>' if BACKFILL else ''}
 <main>
@@ -248,6 +298,7 @@ def page(path_parts, title, desc, h1, body, depth, crumbs=""):
   <p><a href="{a}about.html">소개</a><a href="{a}privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="{a}assets/places.js"></script>
 <script src="{a}assets/app.js"></script>
 </body>
 </html>
@@ -267,7 +318,11 @@ def lead_block(place, s):
 def viz(s, rs_open, rs_close, center=None):
     md = {"pts": mapdata(rs_open, rs_close), "center": center}
     return f'''<div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
@@ -279,7 +334,7 @@ def viz(s, rs_open, rs_close, center=None):
 FAQ = [
     ("개업일과 폐업일은 어떻게 정하나요?", "구청에 영업 인허가를 받은 날짜와 폐업 신고를 한 날짜를 씁니다. 실제로 문을 연 날이나 마지막 영업일과는 며칠에서 몇 주 차이가 날 수 있습니다."),
     ("데이터는 얼마나 자주 바뀌나요?", "공공데이터포털이 매일 갱신하며, 보통 이틀 전 기준입니다. 이 사이트도 매일 자동으로 다시 만들어집니다."),
-    ("가게 이름이 바뀌었는데 새로 생긴 가게로 나와요.", "주인이 바뀌거나 가게를 옮기면 새로 인허가를 받는 경우가 있어, 같은 가게가 폐업과 개업으로 함께 잡힐 수 있습니다."),
+    ("오래된 가게가 새로 생긴 가게로 나와요.", "주인이 바뀌거나 업종을 바꾸면 구청에 인허가를 새로 받기 때문에 서류상 새 가게가 됩니다. 같은 주소, 같은 이름으로 예전 기록이 있으면 새로 생긴 가게로 세지 않도록 걸러내지만, 이름이 조금 바뀌었거나 예전 기록이 공개 데이터에 없으면 걸러지지 않을 수 있습니다."),
     ("어떤 업종을 다루나요?", "음식점, 카페와 간편식(휴게음식점), 빵집, 미용실·네일 같은 미용업을 다룹니다. 손님이 찾아가는 매장 위주로 고른 업종입니다."),
 ]
 
@@ -376,7 +431,7 @@ def main():
 <section class="band"><div class="wrap">{ind_table(s)}</div></section>'''
         urls.append(page(["seoul", gu, "index.html"], f"{gu} 새로 생긴 가게·문 닫은 가게 | {SITE}",
                          f"{gu} 동네별 신규 개업과 폐업 가게, 업종별 추이를 매일 업데이트합니다.",
-                         f"{gu}, 최근 30일 개업 {len(s['o30'])}곳 · 폐업 {len(s['c30'])}곳", body, 2, crumbs))
+                         f"{gu}, 최근 30일 개업 {len(s['o30'])}곳 · 폐업 {len(s['c30'])}곳", body, 2, crumbs, gu=gu))
 
         # 동 페이지
         for dong in dongs:
@@ -398,7 +453,7 @@ def main():
 </div></section>'''
             urls.append(page(["seoul", gu, f"{dong}.html"], f"{dong} 새로 생긴 가게·문 닫은 가게 ({gu}) | {SITE}",
                              f"{gu} {dong}에 새로 문 연 가게와 문 닫은 가게 목록, 지도, 월별 추이를 매일 업데이트합니다.",
-                             f"{dong} 새로 생긴 가게, 문 닫은 가게", body, 2, crumbs))
+                             f"{dong} 새로 생긴 가게, 문 닫은 가게", body, 2, crumbs, gu=gu, dong=dong))
 
     # 소개, 개인정보처리방침
     about = '''<p class="lead">구청 인허가 공공데이터로 서울 동네의 가게 변화를 매일 보여줍니다.</p>
@@ -425,12 +480,17 @@ def main():
 </div></div></section>'''
     urls.append(page(["privacy.html"], f"개인정보처리방침 | {SITE}", "개인정보처리방침", "개인정보처리방침", privacy, 0))
 
+    # 동네 찾기용 구·동 목록
+    places = {gu: sorted({r["dong"] for r in by_gu[gu]}) for gu in sorted(by_gu, key=lambda g: GU_ORDER.index(g) if g in GU_ORDER else 99)}
+    os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+    open(os.path.join(OUT, "assets", "places.js"), "w", encoding="utf-8").write("window.PLACES=" + jsdata(places) + ";\n")
+
     # sitemap, robots
     sm = "".join(f"  <url><loc>{SITE_URL}/{'/'.join(urllib.parse.quote(p) for p in u.split('/'))}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls)
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
-    print(f"가게 {len(shops):,}곳, 페이지 {len(urls)}개 생성{' (샘플)' if SAMPLE else ''}")
+    print(f"가게 {len(shops):,}곳 (재등록으로 제외: 개업 {RELIC}건, 폐업 {HANDOVER}건), 페이지 {len(urls)}개 생성{' (샘플)' if SAMPLE else ''}")
 
 
 if __name__ == "__main__":

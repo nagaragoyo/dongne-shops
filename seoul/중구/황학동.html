@@ -15,11 +15,17 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="중구" data-dong="황학동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
@@ -35,12 +41,16 @@
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.566172,127.021909,"o","헨키(HENKI)","종합미용","11.2"],[37.566533,127.019798,"o","신 덴뿌라","기타 음식점","10.30"],[37.570978,127.021434,"o","김선희 에스테틱","피부관리","10.29"],[37.566321,127.020507,"o","풍성한뷔페","한식","10.19"],[37.570978,127.021434,"o","벨모르 카페라운지","기타 음식점","10.15"],[37.566686,127.020226,"o","화미웍스타","기타 음식점","10.8"],[37.568471,127.020353,"o","아에프 헤어(AEF HAIR)","미용실","9.29"],[37.56597,127.02305,"o","색담 신당점","종합미용","9.22"],[37.566172,127.021909,"c","주헤어스튜디오(JUU HAIR STUDIO)","미용실","10.30"],[37.570978,127.021434,"c","에이치에스마켓","기타 휴게음식점","9.16"]],"center":null}</script>
+<script type="application/json" id="mapdata">{"pts":[[37.566172,127.021909,"o","헨키(HENKI)","종합미용","11.2","beauty","중구","황학동"],[37.566533,127.019798,"o","신 덴뿌라","기타 음식점","10.30","restaurant","중구","황학동"],[37.570978,127.021434,"o","김선희 에스테틱","피부관리","10.29","beauty","중구","황학동"],[37.566321,127.020507,"o","풍성한뷔페","한식","10.19","restaurant","중구","황학동"],[37.570978,127.021434,"o","벨모르 카페라운지","기타 음식점","10.15","restaurant","중구","황학동"],[37.566686,127.020226,"o","화미웍스타","기타 음식점","10.8","restaurant","중구","황학동"],[37.568471,127.020353,"o","아에프 헤어(AEF HAIR)","미용실","9.29","beauty","중구","황학동"],[37.56597,127.02305,"o","색담 신당점","종합미용","9.22","beauty","중구","황학동"],[37.566172,127.021909,"c","주헤어스튜디오(JUU HAIR STUDIO)","미용실","10.30","beauty","중구","황학동"],[37.570978,127.021434,"c","에이치에스마켓","기타 휴게음식점","9.16","cafe","중구","황학동"]],"center":null}</script>
 <script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[2,2,0,2,4,2,2,6,4,5,1,0],"c":[0,0,0,0,0,0,0,1,1,1,0,0]}</script></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>황학동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>11.2</time><div><b>헨키(HENKI)</b> <span class="tag t-beauty">종합미용</span><small>퇴계로 447, 2층 223호 (황학동, 황학 아크로타워)</small></div></li><li><time>10.30</time><div><b>신 덴뿌라</b> <span class="tag t-restaurant">기타 음식점</span><small>퇴계로85길 18, 1층 (황학동)</small></div></li><li><time>10.29</time><div><b>김선희 에스테틱</b> <span class="tag t-beauty">피부관리</span><small>청계천로 400, 2층 2039호 (황학동, 롯데캐슬베네치아)</small></div></li><li><time>10.19</time><div><b>풍성한뷔페</b> <span class="tag t-restaurant">한식</span><small>퇴계로87길 15-16, 1층 (황학동)</small></div></li><li><time>10.15</time><div><b>벨모르 카페라운지</b> <span class="tag t-restaurant">기타 음식점</span><small>청계천로 400, 메가몰동 1층 1228호 (황학동, 롯데캐슬베네치아)</small></div></li><li><time>10.8</time><div><b>화미웍스타</b> <span class="tag t-restaurant">기타 음식점</span><small>퇴계로87길 23-18, 1층 (황학동)</small></div></li><li><time>9.29</time><div><b>아에프 헤어(AEF HAIR)</b> <span class="tag t-beauty">미용실</span><small>마장로 95, 힐스테이트 청계 센트럴 117호 (황학동)</small></div></li><li><time>9.22</time><div><b>색담 신당점</b> <span class="tag t-beauty">종합미용</span><small>난계로11길 8, 2층 (황학동)</small></div></li></ol></div>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>

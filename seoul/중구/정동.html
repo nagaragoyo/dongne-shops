@@ -15,11 +15,17 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="중구" data-dong="정동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
@@ -35,12 +41,16 @@
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.567596,126.970963,"o","콘시드서울 정동","기타 휴게음식점","11.19"],[37.567278,126.974725,"o","사금(사계절금호)","기타 휴게음식점","11.12"],[37.567278,126.974725,"o","페어트레이드 카페","기타 음식점","11.11"],[37.563215,126.971884,"o","세븐포케앤샐러드 시청점","한식","11.10"],[37.563215,126.971884,"o","후덕가 시청점","한식","11.10"],[37.563215,126.971884,"o","시흥집 시청점","한식","11.10"],[37.563215,126.971884,"o","세끼보약 시청점","한식","11.10"],[37.563215,126.971884,"o","구복만두 시청점","한식","11.10"],[37.563215,126.971884,"o","콤마익스프레스 시청점","카페","11.10"],[37.56817,126.969992,"o","다도레(dadore)","기타 음식점","10.13"],[37.56817,126.969992,"o","브링유어볼(팜폼)","기타 음식점","10.8"],[37.56817,126.969992,"o","구(Gu)","기타 음식점","10.8"],[37.567278,126.974725,"c","페어트레이드 카페","기타 음식점","11.14"],[37.567278,126.974725,"c","사금(사계절금호)","기타 휴게음식점","11.14"],[37.56817,126.969992,"c","다도레(dadore)","기타 음식점","10.17"],[37.56817,126.969992,"c","브링유어볼(팜폼)","기타 음식점","10.17"],[37.56817,126.969992,"c","구(Gu)","기타 음식점","10.17"]],"center":null}</script>
+<script type="application/json" id="mapdata">{"pts":[[37.567596,126.970963,"o","콘시드서울 정동","기타 휴게음식점","11.19","cafe","중구","정동"],[37.567278,126.974725,"o","사금(사계절금호)","기타 휴게음식점","11.12","cafe","중구","정동"],[37.567278,126.974725,"o","페어트레이드 카페","기타 음식점","11.11","restaurant","중구","정동"],[37.563215,126.971884,"o","세븐포케앤샐러드 시청점","한식","11.10","restaurant","중구","정동"],[37.563215,126.971884,"o","후덕가 시청점","한식","11.10","restaurant","중구","정동"],[37.563215,126.971884,"o","시흥집 시청점","한식","11.10","restaurant","중구","정동"],[37.563215,126.971884,"o","세끼보약 시청점","한식","11.10","restaurant","중구","정동"],[37.563215,126.971884,"o","구복만두 시청점","한식","11.10","restaurant","중구","정동"],[37.563215,126.971884,"o","콤마익스프레스 시청점","카페","11.10","cafe","중구","정동"],[37.56817,126.969992,"o","다도레(dadore)","기타 음식점","10.13","restaurant","중구","정동"],[37.56817,126.969992,"o","브링유어볼(팜폼)","기타 음식점","10.8","restaurant","중구","정동"],[37.56817,126.969992,"o","구(Gu)","기타 음식점","10.8","restaurant","중구","정동"],[37.567278,126.974725,"c","페어트레이드 카페","기타 음식점","11.14","restaurant","중구","정동"],[37.567278,126.974725,"c","사금(사계절금호)","기타 휴게음식점","11.14","cafe","중구","정동"],[37.56817,126.969992,"c","다도레(dadore)","기타 음식점","10.17","restaurant","중구","정동"],[37.56817,126.969992,"c","브링유어볼(팜폼)","기타 음식점","10.17","restaurant","중구","정동"],[37.56817,126.969992,"c","구(Gu)","기타 음식점","10.17","restaurant","중구","정동"]],"center":null}</script>
 <script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[0,0,0,0,1,0,0,2,0,5,9,0],"c":[0,0,0,0,0,0,0,0,0,5,2,0]}</script></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>정동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>11.19</time><div><b>콘시드서울 정동</b> <span class="tag t-cafe">기타 휴게음식점</span><small>정동길 21-15, 정동빌딩 1층 (정동)</small></div></li><li><time>11.12</time><div><b>사금(사계절금호)</b> <span class="tag t-cafe">기타 휴게음식점</span><small>세종대로19길 24, 영국대사관 (정동)</small></div></li><li><time>11.11</time><div><b>페어트레이드 카페</b> <span class="tag t-restaurant">기타 음식점</span><small>세종대로19길 24, 영국대사관 (정동)</small></div></li><li><time>11.10</time><div><b>세븐포케앤샐러드 시청점</b> <span class="tag t-restaurant">한식</span><small>서소문로 89-20, 삼정 아트테라스 정동 지하2층 17호 (정동)</small></div></li><li><time>11.10</time><div><b>후덕가 시청점</b> <span class="tag t-restaurant">한식</span><small>서소문로 89-20, 삼정 아트테라스 정동 지하2층 13호 (정동)</small></div></li><li><time>11.10</time><div><b>시흥집 시청점</b> <span class="tag t-restaurant">한식</span><small>서소문로 89-20, 삼정 아트테라스 정동 지하2층 14호 (정동)</small></div></li><li><time>11.10</time><div><b>세끼보약 시청점</b> <span class="tag t-restaurant">한식</span><small>서소문로 89-20, 삼정 아트테라스 정동 지하2층 4호 (정동)</small></div></li><li><time>11.10</time><div><b>구복만두 시청점</b> <span class="tag t-restaurant">한식</span><small>서소문로 89-20, 삼정 아트테라스 정동 지하2층 2호 (정동)</small></div></li><li><time>11.10</time><div><b>콤마익스프레스 시청점</b> <span class="tag t-cafe">카페</span><small>서소문로 89-20, 삼정 아트테라스 정동 지하2층 16호 (정동)</small></div></li><li><time>10.28</time><div><b>을지로 와이너리</b> <span class="tag t-restaurant">기타 음식점</span><small>정동길 21-18 (정동)</small></div></li><li><time>10.26</time><div><b>스탬파</b> <span class="tag t-restaurant">기타 음식점</span><small>정동길 21-18 (정동)</small></div></li><li><time>10.13</time><div><b>다도레(dadore)</b> <span class="tag t-restaurant">기타 음식점</span><small>정동길 3, 경향신문사 (정동)</small></div></li><li><time>10.8</time><div><b>브링유어볼(팜폼)</b> <span class="tag t-restaurant">기타 음식점</span><small>정동길 3, 경향신문사 (정동)</small></div></li><li><time>10.8</time><div><b>구(Gu)</b> <span class="tag t-restaurant">기타 음식점</span><small>정동길 3, 경향신문사 (정동)</small></div></li></ol></div>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>

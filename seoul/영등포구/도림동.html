@@ -15,11 +15,17 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="영등포구" data-dong="도림동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
@@ -35,12 +41,16 @@
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.511487,126.900532,"o","노모어피자 영등포역점 NO MORE PIZZA","기타 음식점","12.9"],[37.511487,126.900532,"o","커피 바 디 COFFEE BAR D","기타 음식점","12.9"],[37.508731,126.898964,"o","족발 부심","한식","10.13"],[37.506668,126.897413,"o","흙향기 쭈꾸미","기타 음식점","10.7"],[37.506666,126.899656,"o","주식회사 이스트우드카페","기타 음식점","10.1"],[37.506668,126.897413,"c","흙향기 쭈꾸미","기타 음식점","10.17"]],"center":null}</script>
+<script type="application/json" id="mapdata">{"pts":[[37.511487,126.900532,"o","노모어피자 영등포역점 NO MORE PIZZA","기타 음식점","12.9","restaurant","영등포구","도림동"],[37.511487,126.900532,"o","커피 바 디 COFFEE BAR D","기타 음식점","12.9","restaurant","영등포구","도림동"],[37.508731,126.898964,"o","족발 부심","한식","10.13","restaurant","영등포구","도림동"],[37.506668,126.897413,"o","흙향기 쭈꾸미","기타 음식점","10.7","restaurant","영등포구","도림동"],[37.506666,126.899656,"o","주식회사 이스트우드카페","기타 음식점","10.1","restaurant","영등포구","도림동"],[37.506668,126.897413,"c","흙향기 쭈꾸미","기타 음식점","10.17","restaurant","영등포구","도림동"]],"center":null}</script>
 <script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[0,0,2,3,1,1,2,2,1,3,1,2],"c":[0,0,0,0,0,0,1,0,0,1,0,0]}</script></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>도림동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.9</time><div><b>노모어피자 영등포역점 NO MORE PIZZA</b> <span class="tag t-restaurant">기타 음식점</span><small>도영로 80, 대우미래사랑 101동 1층 108호,109일부호 (도림동)</small></div></li><li><time>12.9</time><div><b>커피 바 디 COFFEE BAR D</b> <span class="tag t-restaurant">기타 음식점</span><small>도영로 80, 대우미래사랑 101동 1층 109호 (도림동)</small></div></li><li><time>11.9</time><div><b>도림 분식당</b> <span class="tag t-restaurant">분식</span><small>도림로112길 28, 1층 (도림동)</small></div></li><li><time>10.13</time><div><b>족발 부심</b> <span class="tag t-restaurant">한식</span><small>도림로113길 8, 1층 (도림동)</small></div></li><li><time>10.7</time><div><b>흙향기 쭈꾸미</b> <span class="tag t-restaurant">기타 음식점</span><small>대방천로 29-18, 한라아파트 앞 도림유수지 (도림동)</small></div></li><li><time>10.1</time><div><b>주식회사 이스트우드카페</b> <span class="tag t-restaurant">기타 음식점</span><small>도신로17길 6, 1층 (도림동)</small></div></li></ol></div>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>

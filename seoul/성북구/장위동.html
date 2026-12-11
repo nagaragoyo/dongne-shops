@@ -15,11 +15,17 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body>
+<body data-root="../../" data-gu="성북구" data-dong="장위동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
 </div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <label for="f-gu">동네 찾기</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
 
 <div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
 <main>
@@ -35,12 +41,16 @@
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
-  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+  </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.617915,127.056145,"o","나이스가이 장위지웰점","종합미용","12.7"],[37.619154,127.048653,"o","NANI AESTHETIC","피부관리","12.2"],[37.619154,127.048653,"o","A.rin hair","종합미용","12.1"],[37.620075,127.05153,"o","피자스쿨 (장위뉴타운점)","패스트푸드","11.25"],[37.614528,127.052581,"o","갈비찜 앤 김치찜","한식","11.20"],[37.610234,127.051591,"o","동네분식","기타 음식점","11.2"],[37.613775,127.04587,"o","육감갈비찜","한식","10.19"],[37.621373,127.050738,"o","그녀의 해물찜","한식","9.29"],[37.613224,127.060048,"o","파삼, 솥뚜껑삼겹살 장위점","한식","9.29"],[37.613621,127.04756,"c","달하","빵집","9.17"]],"center":null}</script>
+<script type="application/json" id="mapdata">{"pts":[[37.617915,127.056145,"o","나이스가이 장위지웰점","종합미용","12.7","beauty","성북구","장위동"],[37.619154,127.048653,"o","NANI AESTHETIC","피부관리","12.2","beauty","성북구","장위동"],[37.619154,127.048653,"o","A.rin hair","종합미용","12.1","beauty","성북구","장위동"],[37.620075,127.05153,"o","피자스쿨 (장위뉴타운점)","패스트푸드","11.25","cafe","성북구","장위동"],[37.614528,127.052581,"o","갈비찜 앤 김치찜","한식","11.20","restaurant","성북구","장위동"],[37.610234,127.051591,"o","동네분식","기타 음식점","11.2","restaurant","성북구","장위동"],[37.613775,127.04587,"o","육감갈비찜","한식","10.19","restaurant","성북구","장위동"],[37.621373,127.050738,"o","그녀의 해물찜","한식","9.29","restaurant","성북구","장위동"],[37.613224,127.060048,"o","파삼, 솥뚜껑삼겹살 장위점","한식","9.29","restaurant","성북구","장위동"],[37.613621,127.04756,"c","달하","빵집","9.17","bakery","성북구","장위동"]],"center":null}</script>
 <script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[1,1,1,2,7,4,4,4,2,1,4,3],"c":[0,0,1,0,0,0,1,0,1,0,1,0]}</script></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>장위동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.7</time><div><b>나이스가이 장위지웰점</b> <span class="tag t-beauty">종합미용</span><small>한천로 660-16, 상가2동 101호 (장위동, 장위 지웰 에스테이트)</small></div></li><li><time>12.2</time><div><b>NANI AESTHETIC</b> <span class="tag t-beauty">피부관리</span><small>돌곶이로40길 46, 상가3동 2층 16호 (장위동, 꿈의숲 아이파크)</small></div></li><li><time>12.1</time><div><b>A.rin hair</b> <span class="tag t-beauty">종합미용</span><small>돌곶이로40길 46, 상가4동 1층 14호 (장위동, 꿈의숲 아이파크)</small></div></li><li><time>11.25</time><div><b>피자스쿨 (장위뉴타운점)</b> <span class="tag t-cafe">패스트푸드</span><small>한천로 713, 제상가516동 1층 103호 (장위동, 래미안장위퍼스트하이)</small></div></li><li><time>11.20</time><div><b>갈비찜 앤 김치찜</b> <span class="tag t-restaurant">한식</span><small>돌곶이로 141, 1층 (장위동)</small></div></li><li><time>11.2</time><div><b>동네분식</b> <span class="tag t-restaurant">기타 음식점</span><small>장위로38길 73, 1층 (장위동)</small></div></li><li><time>11.2</time><div><b>별콩다방</b> <span class="tag t-cafe">기타 휴게음식점</span><small>장월로 136, 2층 (장위동)</small></div></li><li><time>10.19</time><div><b>육감갈비찜</b> <span class="tag t-restaurant">한식</span><small>장위로 84, 1층 (장위동)</small></div></li><li><time>9.29</time><div><b>그녀의 해물찜</b> <span class="tag t-restaurant">한식</span><small>장월로41길 61, 1층 (장위동)</small></div></li><li><time>9.29</time><div><b>파삼, 솥뚜껑삼겹살 장위점</b> <span class="tag t-restaurant">한식</span><small>한천로 609, 1층 (장위동)</small></div></li></ol></div>
@@ -57,6 +67,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js"></script>
 <script src="../../assets/app.js"></script>
 </body>
 </html>
