@@ -137,14 +137,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sign);outline-offs
 .indchips button:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
 .figind{font-style:normal;font-weight:700;color:var(--ink)}
 
-/* 지도 시인성: 바탕은 무채색으로 차분하게, 점과 이름표는 또렷하게 */
-.map .leaflet-tile-pane{filter:grayscale(1) contrast(.82) brightness(1.08)}
-.map{background:#eceae4}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]) .map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(1) brightness(.78) contrast(.9)}
-  :root:not([data-theme=light]) .map{background:#1b1a17}
-}
-:root[data-theme=dark] .map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(1) brightness(.78) contrast(.9)}
-:root[data-theme=dark] .map{background:#1b1a17}
+/* 지도: 원래 색 유지, 점과 이름표만 또렷하게 */
 .map .leaflet-control-zoom a{width:36px;height:36px;line-height:36px;font-size:20px}
 .leaflet-marker-icon.area{box-shadow:0 2px 6px rgba(0,0,0,.35)}
