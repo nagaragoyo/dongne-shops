@@ -622,8 +622,8 @@ def main():
   <p>인허가일은 실제 문을 연 날과 다를 수 있고, 주인이 바뀌거나 가게를 옮기면 같은 가게가 폐업과 개업으로 함께 잡힐 수 있습니다. 데이터는 보통 이틀 전 기준입니다. 이 사이트의 정보는 참고용입니다.</p>
   <p>개인의 집 주소가 드러날 수 있는 업종(통신판매업 등)은 다루지 않으며, 방문자의 위치 정보를 수집하지 않습니다.</p>
   <h2>문의</h2>
-  <!-- 실제 연락처로 바꾸세요 -->
-  <p>오류 제보, 가게 정보 수정 요청: <b>contact@example.com</b></p>
+  
+  <p>오류 제보, 가게 정보 수정 요청: <b>rlatmdqja0504@gmail.com</b></p>
 </div></div></section>'''
     urls.append(page(["about.html"], f"소개 | {SITE}", f"{SITE}이 보여주는 데이터와 주의할 점을 안내합니다.", "동네 가게 소식 소개", about, 0))
     privacy = f'''<p class="muted">시행일: {kd(TODAY)}</p>
@@ -633,7 +633,7 @@ def main():
   <h2>2. 쿠키와 광고</h2><p>이 사이트는 Google 애드센스 광고를 게재할 수 있습니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 이용자의 방문 기록을 바탕으로 광고를 표시할 수 있습니다. <a href="https://adssettings.google.com" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다.</p>
   <h2>3. 방문 통계</h2><p>서비스 개선을 위해 익명 방문 통계를 수집할 수 있습니다.</p>
   <h2>4. 공개 데이터의 가게 정보</h2><p>가게 이름과 주소는 행정안전부가 공개한 인허가 데이터입니다. 정보 수정이나 삭제를 원하는 사업자는 아래 연락처로 알려 주세요.</p>
-  <h2>5. 문의</h2><p><b>contact@example.com</b></p>
+  <h2>5. 문의</h2><p><b>rlatmdqja0504@gmail.com</b></p>
 </div></div></section>'''
     urls.append(page(["privacy.html"], f"개인정보처리방침 | {SITE}", "개인정보처리방침", "개인정보처리방침", privacy, 0))
 
