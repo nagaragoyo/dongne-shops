@@ -253,6 +253,18 @@ def ind_table(s):
 <tbody>{"".join(rows)}</tbody></table></div>'''
 
 
+ASSET_V = {}
+
+
+def set_versions():
+    import hashlib
+    for f in ("style.css", "app.js", "places.js"):
+        try:
+            ASSET_V[f] = hashlib.md5(open(os.path.join(OUT, "assets", f), "rb").read()).hexdigest()[:8]
+        except FileNotFoundError:
+            ASSET_V[f] = "0"
+
+
 def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong=""):
     canon = SITE_URL + "/" + "/".join(urllib.parse.quote(p) for p in path_parts)
     a = "../" * depth
@@ -271,7 +283,7 @@ def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="{a}assets/style.css">
+<link rel="stylesheet" href="{a}assets/style.css?v={ASSET_V.get('style.css', '0')}">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="{a}" data-gu="{E(gu)}" data-dong="{E(dong)}">
@@ -298,8 +310,8 @@ def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong=""):
   <p><a href="{a}about.html">소개</a><a href="{a}privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="{a}assets/places.js"></script>
-<script src="{a}assets/app.js"></script>
+<script src="{a}assets/places.js?v={ASSET_V.get('places.js', '0')}"></script>
+<script src="{a}assets/app.js?v={ASSET_V.get('app.js', '0')}"></script>
 </body>
 </html>
 '''
@@ -352,6 +364,12 @@ def main():
     for r in shops:
         by_gu[r["gu"]].append(r)
     all_s = stats(shops)
+    # 동네 찾기용 구·동 목록
+    places = {gu: sorted({r["dong"] for r in by_gu[gu]}) for gu in sorted(by_gu, key=lambda g: GU_ORDER.index(g) if g in GU_ORDER else 99)}
+    os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+    open(os.path.join(OUT, "assets", "places.js"), "w", encoding="utf-8").write("window.PLACES=" + jsdata(places) + ";\n")
+
+    set_versions()
 
     # 구별 표
     gu_rows, gu_stats = [], {}
@@ -479,11 +497,6 @@ def main():
   <h2>5. 문의</h2><p><b>contact@example.com</b></p>
 </div></div></section>'''
     urls.append(page(["privacy.html"], f"개인정보처리방침 | {SITE}", "개인정보처리방침", "개인정보처리방침", privacy, 0))
-
-    # 동네 찾기용 구·동 목록
-    places = {gu: sorted({r["dong"] for r in by_gu[gu]}) for gu in sorted(by_gu, key=lambda g: GU_ORDER.index(g) if g in GU_ORDER else 99)}
-    os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-    open(os.path.join(OUT, "assets", "places.js"), "w", encoding="utf-8").write("window.PLACES=" + jsdata(places) + ";\n")
 
     # sitemap, robots
     sm = "".join(f"  <url><loc>{SITE_URL}/{'/'.join(urllib.parse.quote(p) for p in u.split('/'))}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls)
