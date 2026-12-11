@@ -39,7 +39,7 @@ def kd(d):
 
 
 def sd(d):
-    return f"{d.month}.{d.day}"
+    return f"{d.year % 100:02d}.{d.month}.{d.day}"
 
 
 def label(ind, sub):
@@ -130,6 +130,11 @@ def mark_relics(rs):
 
 
 RELIC, HANDOVER = mark_relics(shops)
+POPUP_DAYS = 62
+for _r in shops:
+    if _r["od"] and _r["cd"] and 0 <= (_r["cd"] - _r["od"]).days <= POPUP_DAYS:
+        _r["popup"] = True
+POPUP = sum(1 for _r in shops if _r.get("popup"))
 
 
 def window(days):
@@ -138,8 +143,8 @@ def window(days):
 
 def stats(rs):
     w30, w90, w365 = window(90), window(90), window(365)
-    opens = [r for r in rs if r["od"] and r["od"] >= window(730) and not r.get("relic")]
-    closes = [r for r in rs if r["cd"] and not r.get("handover")]
+    opens = [r for r in rs if r["od"] and r["od"] >= window(730) and not r.get("relic") and not r.get("popup")]
+    closes = [r for r in rs if r["cd"] and not r.get("handover") and not r.get("popup")]
     o30 = [r for r in opens if r["od"] >= w30]
     c30 = [r for r in closes if r["cd"] >= w30]
     o365 = [r for r in opens if r["od"] >= w365]
@@ -307,7 +312,7 @@ def set_versions():
             ASSET_V[f] = "0"
 
 
-def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong=""):
+def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong="", noindex=False):
     canon = SITE_URL + "/" + "/".join(urllib.parse.quote(p) for p in path_parts)
     a = "../" * depth
     upd = TODAY
@@ -321,7 +326,7 @@ def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong=""):
 <meta name="description" content="{E(desc)}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<link rel="canonical" href="{canon}">
+<link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex,follow">' if noindex else ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -362,7 +367,7 @@ def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong=""):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(html_)
-    return "/".join(path_parts)
+    return None if noindex else "/".join(path_parts)
 
 
 def lead_block(place, s):
@@ -410,7 +415,8 @@ FAQ = [
     ("개업일과 폐업일은 어떻게 정하나요?", "구청에 영업 인허가를 받은 날짜와 폐업 신고를 한 날짜를 씁니다. 실제로 문을 연 날이나 마지막 영업일과는 며칠에서 몇 주 차이가 날 수 있습니다."),
     ("데이터는 얼마나 자주 바뀌나요?", "공공데이터포털이 매일 갱신하며, 보통 이틀 전 기준입니다. 이 사이트도 매일 자동으로 다시 만들어집니다."),
     ("오래된 가게가 새로 생긴 가게로 나와요.", "주인이 바뀌거나 업종을 바꾸면 구청에 인허가를 새로 받기 때문에 서류상 새 가게가 됩니다. 같은 주소, 같은 이름으로 예전 기록이 있으면 새로 생긴 가게로 세지 않도록 걸러내지만, 이름이 조금 바뀌었거나 예전 기록이 공개 데이터에 없으면 걸러지지 않을 수 있습니다."),
-    ("어떤 업종을 다루나요?", "음식점, 카페와 간편식, 빵집, 미용실·네일, 반찬가게·떡집 같은 즉석식품, 정육점, 세탁소, 이발소, 약국, 안경점, 헬스장, 동물병원, 반려동물 미용, PC방을 다룹니다. 꽃집이나 옷가게처럼 구청 인허가가 필요 없는 업종은 공공데이터에 없어 다루지 못합니다."),
+    ("팝업 매장도 개업·폐업에 들어가나요?", "문을 연 뒤 2개월 안에 닫은 팝업·단기 매장은 동네 상권 변화와 거리가 멀어 개업·폐업 숫자와 목록에서 뺍니다."),
+    ("어떤 업종을 다루나요?", "음식점, 카페와 간편식, 빵집, 미용실·뷰티, 반찬가게·떡집 같은 즉석식품, 정육점, 세탁소, 이발소, 약국, 안경점, 헬스장, 동물병원, 반려동물 미용, PC방을 다룹니다. 꽃집이나 옷가게처럼 구청 인허가가 필요 없는 업종은 공공데이터에 없어 다루지 못합니다."),
 ]
 
 
@@ -540,7 +546,8 @@ def main():
 </div></section>'''
             urls.append(page(["seoul", gu, f"{dong}.html"], f"{dong} 새로 생긴 가게·문 닫은 가게 ({gu}) | {SITE}",
                              f"{gu} {dong}에 새로 문 연 가게와 문 닫은 가게 목록, 지도, 월별 추이를 매일 업데이트합니다.",
-                             f"{dong} 새로 생긴 가게, 문 닫은 가게", body, 2, crumbs, gu=gu, dong=dong))
+                             f"{dong} 새로 생긴 가게, 문 닫은 가게", body, 2, crumbs, gu=gu, dong=dong,
+                             noindex=len(by_dong[(gu, dong)]) < 20))
 
     # 소개, 개인정보처리방침
     about = '''<p class="lead">구청 인허가 공공데이터로 서울 동네의 가게 변화를 매일 보여줍니다.</p>
@@ -568,11 +575,11 @@ def main():
     urls.append(page(["privacy.html"], f"개인정보처리방침 | {SITE}", "개인정보처리방침", "개인정보처리방침", privacy, 0))
 
     # sitemap, robots
-    sm = "".join(f"  <url><loc>{SITE_URL}/{'/'.join(urllib.parse.quote(p) for p in u.split('/'))}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls)
+    sm = "".join(f"  <url><loc>{SITE_URL}/{'/'.join(urllib.parse.quote(p) for p in u.split('/'))}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls if u)
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
-    print(f"가게 {len(shops):,}곳 (재등록으로 제외: 개업 {RELIC}건, 폐업 {HANDOVER}건), 페이지 {len(urls)}개 생성{' (샘플)' if SAMPLE else ''}")
+    print(f"가게 {len(shops):,}곳 (재등록으로 제외: 개업 {RELIC}건, 폐업 {HANDOVER}건, 팝업·단기 {POPUP}건), 페이지 {sum(1 for u in urls if u)}개 색인·전체 {len(urls)}개 생성{' (샘플)' if SAMPLE else ''}")
 
 
 if __name__ == "__main__":
