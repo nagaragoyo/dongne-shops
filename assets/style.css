@@ -99,3 +99,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sign);outline-offs
 .mapbar label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
 .mapbar input{width:18px;height:18px;accent-color:var(--ink)}
 .leaflet-popup-content a{display:inline-block;margin-top:6px;font-weight:700}
+.map{position:relative}
+.map-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:500;background:rgba(29,27,22,.82);color:#fff;font-size:13px;padding:6px 12px;border-radius:16px;pointer-events:none;white-space:nowrap}
+@media (hover:none){.map-hint{display:none}}

@@ -34,7 +34,13 @@
     if (!window.L) {
       mapEl.innerHTML = '<p class="map-note" style="padding:16px">지도를 불러오지 못했습니다.</p>';
     } else {
-      const map = L.map(mapEl, { scrollWheelZoom: true });
+      const map = L.map(mapEl, { scrollWheelZoom: false });
+      // 페이지 스크롤과 겹치지 않게: 지도를 클릭하면 휠 확대 켜기, 지도 밖으로 나가면 끄기
+      const hint = document.createElement('div');
+      hint.className = 'map-hint'; hint.textContent = '지도를 클릭하면 마우스 휠로 확대·축소할 수 있어요';
+      mapEl.appendChild(hint);
+      map.on('click focus', () => { map.scrollWheelZoom.enable(); hint.style.display = 'none'; });
+      mapEl.addEventListener('mouseleave', () => { map.scrollWheelZoom.disable(); hint.style.display = ''; });
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
       }).addTo(map);
