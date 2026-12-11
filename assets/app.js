@@ -135,7 +135,7 @@
       const mkArea = (arr, cls) => {
         const g = L.layerGroup();
         for (const [lat, lng, name, path, o, c] of arr) {
-          const html = `<span class="nm"></span><span class="ct"><i class="o">+${o}</i> <i class="c">−${c}</i></span>`;
+          const html = `<span class="nm"></span> <i class="o">+${o}</i>`;
           const icon = L.divIcon({ className: 'area ' + cls, html, iconSize: null });
           const m = L.marker([lat, lng], { icon, title: name, keyboard: true });
           m.on('add', () => { const el = m.getElement(); if (el) el.querySelector('.nm').textContent = name; });
@@ -148,16 +148,17 @@
       const hasGu = (md.gu || []).length, hasDong = (md.dong || []).length;
       const zoomView = () => {
         const z = map.getZoom();
-        const showGu = hasGu && z <= 12, showDong = hasDong && !showGu && z <= 14, showPts = !(showGu || showDong);
+        const showGu = hasGu && z <= 11, showDong = hasDong && !showGu && z <= 14, showPts = !(showGu || showDong);
         showGu ? guL.addTo(map) : guL.remove();
         showDong ? dongL.addTo(map) : dongL.remove();
         showPts ? layer.addTo(map) : layer.remove();
         const note = document.getElementById('map-mode');
-        if (note) note.textContent = showGu ? '구를 누르면 구 페이지로 가요. 확대하면 동네별로 보여요.' : showDong ? '동네를 누르면 동네 페이지로 가요. 더 확대하면 가게가 보여요.' : '점을 누르면 가게 정보가 보여요.';
+        if (note) note.textContent = showGu ? '구 이름 옆 숫자는 최근 90일 개업 수예요. 구를 누르면 구 페이지로, 확대하면 동네별로 보여요.' : showDong ? '동네를 누르면 동네 페이지로 가요. 더 확대하면 가게가 보여요.' : '점을 누르면 가게 정보가 보여요.';
       };
       map.on('zoomend', zoomView);
       const bounds = pts.map(p => [p[0], p[1]]);
-      if (bounds.length) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16 });
+      if ((md.gu || []).length && md.center) map.setView([md.center[0], md.center[1]], md.center[2]);
+      else if (bounds.length) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16 });
       else map.setView(md.center ? [md.center[0], md.center[1]] : [37.5665, 126.978], md.center ? md.center[2] : 12);
       mapEl.insertAdjacentHTML('afterend', '<p class="map-note" id="map-mode"></p>');
       zoomView();

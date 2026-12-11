@@ -442,7 +442,7 @@ def main():
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap">
-  {viz(all_s, all_s["o90"], all_s["c90"], [37.5665, 126.978, 11],
+  {viz(all_s, all_s["o90"], all_s["c90"], [37.5550, 126.990, 11],
        gu_areas=areas([(g, f"seoul/{g}/index.html", by_gu[g], gu_stats[g]) for g in gu_stats]),
        dong_areas=areas([(d, f"seoul/{g}/{d}.html", by_dong[(g, d)], dong_stats[(g, d)]) for (g, d) in dong_stats]))}
 </div></section>
