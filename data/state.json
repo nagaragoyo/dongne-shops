@@ -1,1 +1,1 @@
-{"sample": true, "updatedAt": "2026-12-11T03:11:26+00:00"}
+{"restaurant":{"page":{"open":95}},"cafe":{"page":{"open":111}},"bakery":{"page":{},"phase_done":{"open":true,"close":true},"last_sync":"20261208041129"},"beauty":{"page":{"close":79},"phase_done":{"open":true}},"errors":[],"updatedAt":"2026-12-11T04:16:30+00:00"}
