@@ -139,8 +139,9 @@ def mark_relics(rs):
 RELIC, HANDOVER = mark_relics(shops)
 POPUP_DAYS = 62
 for _r in shops:
-    if _r["od"] and _r["cd"] and 0 <= (_r["cd"] - _r["od"]).days <= POPUP_DAYS:
+    if (_r["od"] and _r["cd"] and 0 <= (_r["cd"] - _r["od"]).days <= POPUP_DAYS) or "한시적" in (_r.get("n") or ""):
         _r["popup"] = True
+shops = [r for r in shops if r["gu"] in GU_ORDER]  # 주소 해석이 어긋난 소수 기록 제외
 POPUP = sum(1 for _r in shops if _r.get("popup"))
 
 
@@ -465,7 +466,8 @@ def main():
     urls = []
     by_gu = defaultdict(list)
     for r in shops:
-        by_gu[r["gu"]].append(r)
+        if r["gu"] in GU_ORDER:  # 주소 해석이 어긋난 기록(도로명이 구로 잡힌 경우)은 제외
+            by_gu[r["gu"]].append(r)
     all_s = stats(shops)
     # 동네 찾기용 구·동 목록
     places = {gu: sorted({r["dong"] for r in by_gu[gu]}) for gu in sorted(by_gu, key=lambda g: GU_ORDER.index(g) if g in GU_ORDER else 99)}
