@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>합정동 새로 생긴 가게·문 닫은 가게 (마포구) | 동네 가게 소식</title>
+<meta name="claude:search" content="서울 동네별로 새로 문 연 가게와 문 닫은 가게를 인허가 공공데이터로 보여주는 동네 소식 페이지입니다. 자동 작성된 요약 문장, 개업과 폐업 위치를 점으로 찍은 지도, 월별 개업·폐업 막대 그래프, 최근 개업·폐업 목록이 있습니다. 동네 소식지나 상권 정보 사이트와 비슷합니다.">
+<meta name="description" content="마포구 합정동에 새로 문 연 가게와 문 닫은 가게 목록, 지도, 월별 추이를 매일 업데이트합니다.">
+<meta property="og:title" content="합정동 새로 생긴 가게·문 닫은 가게 (마포구) | 동네 가게 소식">
+<meta property="og:description" content="마포구 합정동에 새로 문 연 가게와 문 닫은 가게 목록, 지도, 월별 추이를 매일 업데이트합니다.">
+<link rel="canonical" href="https://example.com/seoul/%EB%A7%88%ED%8F%AC%EA%B5%AC/%ED%95%A9%EC%A0%95%EB%8F%99.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
+  <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
+</div></header>
+<div class="notice"><div class="wrap">미리보기용 샘플 데이터입니다. 실제 가게가 아니며, 가게 이름은 모두 "샘플"로 시작합니다.</div></div>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">마포구</a> › 합정동</p>
+  <h1>합정동 새로 생긴 가게, 문 닫은 가게</h1>
+  <p class="lead">최근 30일 동안 합정동에서 7곳이 새로 문을 열고 2곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 아이스크림이 4곳으로 가장 많고, 카페 4곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 63곳, 폐업 21곳으로 가게 수가 42곳 늘었습니다.</li><li>카페만 보면 1년 동안 9곳이 생기고 3곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 2년 6개월입니다.</li></ul>
+  <div class="figs">
+  <div><span>최근 30일 개업</span><b class="o">7</b></div>
+  <div><span>최근 30일 폐업</span><b class="c">2</b></div>
+  <div><span>1년 순증감</span><b>+42</b></div>
+</div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="viz">
+  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
+  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
+</div>
+<script type="application/json" id="mapdata">{"pts":[[37.550465,126.917648,"o","샘플가게 1344","편의점","12.9"],[37.550299,126.917338,"o","샘플가게 1355","아이스크림","12.2"],[37.551566,126.91441,"o","샘플가게 1351","아이스크림","11.30"],[37.552594,126.920694,"o","샘플식당 0080","한식","11.29"],[37.548564,126.91458,"o","샘플가게 2628","피부관리","11.18"],[37.551423,126.914522,"o","샘플식당 0083","양식","11.16"],[37.550552,126.913842,"o","샘플가게 1353","카페","11.12"],[37.55265,126.917248,"o","샘플가게 1323","아이스크림","11.4"],[37.55285,126.915424,"o","샘플식당 0071","양식","11.1"],[37.553757,126.915668,"o","샘플가게 1343","카페","10.31"],[37.553331,126.913817,"o","샘플가게 2375","빵집","10.31"],[37.550316,126.915546,"o","샘플가게 1328","카페","10.19"],[37.554086,126.916747,"o","샘플가게 2642","미용실","10.12"],[37.554745,126.914694,"o","샘플가게 2636","피부관리","9.26"],[37.555261,126.912617,"o","샘플가게 1354","카페","9.24"],[37.55177,126.91173,"o","샘플가게 1345","패스트푸드","9.22"],[37.552174,126.91452,"o","샘플가게 2632","미용실","9.16"],[37.550036,126.912921,"o","샘플가게 2639","피부관리","9.15"],[37.550703,126.913227,"o","샘플식당 0076","양식","9.14"],[37.552029,126.912689,"o","샘플가게 1332","아이스크림","9.14"],[37.554514,126.913626,"o","샘플식당 0100","분식","9.12"],[37.550963,126.913277,"c","샘플식당 0072","한식","12.2"],[37.551211,126.915163,"c","샘플식당 0093","한식","11.12"],[37.551327,126.915741,"c","샘플가게 2629","미용실","11.1"],[37.553621,126.913649,"c","샘플식당 0091","일식","10.13"],[37.553221,126.91214,"c","샘플가게 1350","아이스크림","10.10"]],"center":null}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[6,5,4,3,4,7,3,5,8,4,7,2],"c":[1,1,2,2,2,0,3,2,2,2,2,1]}</script></div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>합정동 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p><ol class="shops o"><li><time>12.9</time><div><b>샘플가게 1344</b> <span class="tag t-cafe">편의점</span><small>샘플로 80 (합정동)</small></div></li><li><time>12.2</time><div><b>샘플가게 1355</b> <span class="tag t-cafe">아이스크림</span><small>샘플로 197 (합정동)</small></div></li><li><time>11.30</time><div><b>샘플가게 1351</b> <span class="tag t-cafe">아이스크림</span><small>샘플로 39 (합정동)</small></div></li><li><time>11.29</time><div><b>샘플식당 0080</b> <span class="tag t-restaurant">한식</span><small>샘플로 160 (합정동)</small></div></li><li><time>11.18</time><div><b>샘플가게 2628</b> <span class="tag t-beauty">피부관리</span><small>샘플로 92 (합정동)</small></div></li><li><time>11.16</time><div><b>샘플식당 0083</b> <span class="tag t-restaurant">양식</span><small>샘플로 66 (합정동)</small></div></li><li><time>11.12</time><div><b>샘플가게 1353</b> <span class="tag t-cafe">카페</span><small>샘플로 27 (합정동)</small></div></li><li><time>11.4</time><div><b>샘플가게 1323</b> <span class="tag t-cafe">아이스크림</span><small>샘플로 99 (합정동)</small></div></li><li><time>11.1</time><div><b>샘플식당 0071</b> <span class="tag t-restaurant">양식</span><small>샘플로 146 (합정동)</small></div></li><li><time>10.31</time><div><b>샘플가게 1343</b> <span class="tag t-cafe">카페</span><small>샘플로 185 (합정동)</small></div></li><li><time>10.31</time><div><b>샘플가게 2375</b> <span class="tag t-bakery">빵집</span><small>샘플로 166 (합정동)</small></div></li><li><time>10.19</time><div><b>샘플가게 1328</b> <span class="tag t-cafe">카페</span><small>샘플로 90 (합정동)</small></div></li><li><time>10.12</time><div><b>샘플가게 2642</b> <span class="tag t-beauty">미용실</span><small>샘플로 113 (합정동)</small></div></li><li><time>9.26</time><div><b>샘플가게 2636</b> <span class="tag t-beauty">피부관리</span><small>샘플로 131 (합정동)</small></div></li><li><time>9.24</time><div><b>샘플가게 1354</b> <span class="tag t-cafe">카페</span><small>샘플로 41 (합정동)</small></div></li><li><time>9.22</time><div><b>샘플가게 1345</b> <span class="tag t-cafe">패스트푸드</span><small>샘플로 11 (합정동)</small></div></li><li><time>9.16</time><div><b>샘플가게 2632</b> <span class="tag t-beauty">미용실</span><small>샘플로 99 (합정동)</small></div></li><li><time>9.15</time><div><b>샘플가게 2639</b> <span class="tag t-beauty">피부관리</span><small>샘플로 106 (합정동)</small></div></li><li><time>9.14</time><div><b>샘플식당 0076</b> <span class="tag t-restaurant">양식</span><small>샘플로 162 (합정동)</small></div></li><li><time>9.14</time><div><b>샘플가게 1332</b> <span class="tag t-cafe">아이스크림</span><small>샘플로 120 (합정동)</small></div></li><li><time>9.12</time><div><b>샘플식당 0100</b> <span class="tag t-restaurant">분식</span><small>샘플로 61 (합정동)</small></div></li></ol></div>
+  <div><h2>합정동 문 닫은 가게</h2><p class="muted small">최근 90일, 폐업일 기준</p><ol class="shops c"><li><time>12.2</time><div><b>샘플식당 0072</b> <span class="tag t-restaurant">한식</span><span class="life">7개월 영업</span><small>샘플로 173 (합정동)</small></div></li><li><time>11.12</time><div><b>샘플식당 0093</b> <span class="tag t-restaurant">한식</span><span class="life">3개월 영업</span><small>샘플로 40 (합정동)</small></div></li><li><time>11.1</time><div><b>샘플가게 2629</b> <span class="tag t-beauty">미용실</span><span class="life">1년 영업</span><small>샘플로 54 (합정동)</small></div></li><li><time>10.13</time><div><b>샘플식당 0091</b> <span class="tag t-restaurant">일식</span><span class="life">9개월 영업</span><small>샘플로 123 (합정동)</small></div></li><li><time>10.10</time><div><b>샘플가게 1350</b> <span class="tag t-cafe">아이스크림</span><span class="life">5년 7개월 영업</span><small>샘플로 21 (합정동)</small></div></li></ol></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>업종별 1년 개업·폐업</h2><div class="scroll"><table><thead><tr><th>업종</th><th>개업</th><th>폐업</th></tr></thead>
+<tbody><tr><td>카페</td><td class="o">9</td><td class="c">3</td></tr><tr><td>미용실</td><td class="o">6</td><td class="c">2</td></tr><tr><td>한식</td><td class="o">3</td><td class="c">4</td></tr><tr><td>빵집</td><td class="o">7</td><td class="c">0</td></tr><tr><td>네일</td><td class="o">5</td><td class="c">2</td></tr><tr><td>피부관리</td><td class="o">6</td><td class="c">1</td></tr><tr><td>아이스크림</td><td class="o">5</td><td class="c">1</td></tr><tr><td>패스트푸드</td><td class="o">3</td><td class="c">3</td></tr></tbody></table></div>
+  <div class="ad" id="ad-2"></div>
+  <h2>마포구의 다른 동네</h2><p class="sibs"><a href="%EB%A7%9D%EC%9B%90%EB%8F%99.html">망원동</a><a href="%EC%83%81%EC%88%98%EB%8F%99.html">상수동</a><a href="%EC%84%9C%EA%B5%90%EB%8F%99.html">서교동</a><a href="%EC%97%B0%EB%82%A8%EB%8F%99.html">연남동</a></p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>출처: 행정안전부 지방행정 인허가 데이터(공공데이터포털). 인허가·폐업 신고 기준이라 실제 개업·폐업 날짜와 다를 수 있습니다. 데이터 기준 2026년 12월 11일.</p>
+  <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

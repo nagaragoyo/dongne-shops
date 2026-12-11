@@ -1,0 +1,88 @@
+/*
+VOICE  : 동네 소식지. 다정하지만 숫자는 정확하게.
+IDEA   : 골목 간판과 전단지. 굵은 간판 글씨 제목, 종이 바탕, 개업은 초록 점, 폐업은 벽돌색 점.
+PICTURE: 동네 지도 위 개업·폐업 점과 월별 막대.
+COLOUR : 종이 #fbf6ec, 먹 #1d1b16, 개업 초록 #1f8a4c, 폐업 벽돌 #b4432f, 간판 노랑 #f2c230 / 밤 #15130f.
+TYPE   : Black Han Sans(제목) + Noto Sans KR(본문).
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf6ec,#15130f);--paper:light-dark(#fffdf7,#1f1c17);--ink:light-dark(#1d1b16,#f1ebe0);
+  --mute:light-dark(#6d665a,#aaa293);--rule:light-dark(#e6dccb,#3a352c);
+  --o:light-dark(#1f8a4c,#5fd08f);--c:light-dark(#b4432f,#f08670);--sign:#f2c230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+a{color:inherit}
+h1,h2,.h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(30px,5vw,50px)}h2{font-size:clamp(22px,2.6vw,28px)}.h3{font-size:20px}
+p{max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(24px,4vw,48px) 0;border-top:1px solid var(--rule)}
+.muted{color:var(--mute)}.small{font-size:13px}
+.o{color:var(--o)}.c{color:var(--c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 간판 머리글 */
+.top{background:var(--ink);color:var(--bg)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-block:10px}
+.logo{font-family:"Black Han Sans",sans-serif;font-size:22px;text-decoration:none;margin-right:auto;color:var(--bg)}
+.logo span{background:var(--sign);color:#1d1b16;padding:0 8px;margin-right:4px;border-radius:3px}
+.nav{display:flex;flex-wrap:wrap;gap:0 18px}
+.nav a{text-decoration:none;font-weight:600;padding:10px 0}
+.notice{background:var(--sign);color:#1d1b16;font-size:14px;padding:8px 0;font-weight:600}
+
+/* 첫 화면 */
+.hero{padding:clamp(22px,3.5vw,44px) 0 18px}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 8px}.crumbs a{color:var(--mute)}
+.lead{font-size:clamp(18px,2vw,21px);font-weight:600;max-width:58ch;margin:.2em 0 .5em}
+.points{padding-left:1.2em;margin:0 0 14px;max-width:70ch}.points li{margin:3px 0}
+.figs{display:flex;flex-wrap:wrap;gap:10px 36px;margin:18px 0 4px;border-top:3px solid var(--ink);padding-top:12px}
+.figs div{display:grid}.figs span{font-size:13px;color:var(--mute)}
+.figs b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.1}
+
+/* 지도와 막대 */
+.viz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 32px;align-items:start}
+.map{height:clamp(320px,46vw,480px);border:2px solid var(--ink);background:var(--paper);border-radius:4px}
+.fig{position:relative;height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:14px;margin:6px 0 8px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:-8px;vertical-align:-1px}
+.dot.o{background:var(--o)}.dot.c{background:var(--c)}
+.axis{font-size:12px;fill:var(--mute)}.grid{stroke:var(--rule)}
+.leaflet-popup-content{font:14px/1.5 "Noto Sans KR",sans-serif}
+.map-note{font-size:13px;color:var(--mute)}
+@media (max-width:820px){.viz{grid-template-columns:minmax(0,1fr)}}
+
+/* 목록 */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 40px}
+.shops{list-style:none;padding:0;margin:0}
+.shops li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.shops time{font-weight:800;color:var(--o)}.shops.c time{color:var(--c)}
+.shops small{display:block;color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:0 7px;border-radius:10px;background:var(--rule);margin-left:4px;white-space:nowrap}
+.life{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.rank{padding:0;margin:0;list-style:none;counter-reset:r}
+.rank li{counter-increment:r;display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.rank li::before{content:counter(r);font-family:"Black Han Sans",sans-serif;font-size:20px;width:1.4em;color:var(--mute)}
+.rank a{flex:1;text-decoration:none;font-weight:700}.rank small{color:var(--mute);font-weight:400;margin-left:4px}
+.rank b{color:var(--o);font-size:18px}
+
+/* 표 */
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{text-align:left}
+td a{font-weight:700;text-decoration-color:var(--sign);text-decoration-thickness:3px}
+.scroll{overflow-x:auto}
+.sibs{display:flex;flex-wrap:wrap;gap:8px}
+.sibs a{border:1.5px solid var(--ink);padding:6px 12px;border-radius:18px;text-decoration:none;font-size:14px;min-height:36px}
+
+/* 글 */
+.prose{max-width:780px}
+.faq details{border-bottom:1px solid var(--rule);padding:12px 0}.faq summary{font-weight:700;cursor:pointer}
+.ad:empty{display:none}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+
+.foot{background:var(--ink);color:var(--bg);padding:24px 0 36px;font-size:14px}
+.foot a{margin-right:16px}
+@media (max-width:600px){table{font-size:14px}th,td{padding:8px 5px}}

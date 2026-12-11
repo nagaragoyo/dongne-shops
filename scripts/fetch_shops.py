@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""
+서울 동네 가게 개업·폐업 데이터 수집 (공공데이터포털, 행정안전부 인허가 데이터)
+
+- 환경변수 DATA_GO_KR_KEY: 공공데이터포털 일반 인증키 (Decoding 키 권장, Encoding 키도 자동 처리)
+- 결과: data/shops/<업종>.json (가게별 누적 저장), data/state.json (진행 상태)
+- 개발계정은 API마다 하루 500회 제한 → 실행 1회당 업종별 MAX_CALLS회만 호출하고, 못 끝낸 건 다음 실행에서 이어서 받음
+
+단계
+  1) open   : SINCE 이후 인허가(개업)된 서울 가게 전부
+  2) close  : SINCE 이후 갱신된 서울 폐업 가게 전부
+  3) 증분   : 마지막 동기화 이후 갱신된 서울 가게만 (매일)
+"""
+import datetime as dt
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+SINCE = "20250101"                       # 이 날짜 이후의 개업·폐업만 다룸
+MAX_CALLS = int(os.environ.get("MAX_CALLS", "220"))   # 업종별 1회 실행 호출 한도 (하루 2회 실행 → 440 < 500)
+ROWS = 100                               # API 최대값
+BASE = "https://apis.data.go.kr/1741000"
+
+INDUSTRIES = {
+    "restaurant": ("general_restaurants", "음식점"),
+    "cafe": ("rest_cafes", "카페·간편식"),
+    "bakery": ("bakeries", "빵집"),
+    "beauty": ("beauty_salons", "미용실·뷰티"),
+}
+
+try:
+    from pyproj import Transformer
+    _TF = Transformer.from_crs("EPSG:5174", "EPSG:4326", always_xy=True)
+except Exception:  # pyproj가 없으면 좌표 없이 진행
+    _TF = None
+
+
+# ------------------------------------------------------------------ API
+def api_key():
+    k = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if not k:
+        sys.exit("DATA_GO_KR_KEY 환경변수가 없습니다")
+    return urllib.parse.unquote(k) if "%" in k else k
+
+
+def call(path, params, key):
+    q = {"serviceKey": key, "returnType": "json", "numOfRows": ROWS}
+    q.update(params)
+    url = f"{BASE}/{path}/info?" + urllib.parse.urlencode(q)
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "dongne-shops-bot/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                raw = r.read().decode("utf-8", errors="replace")
+            data = json.loads(raw)
+            break
+        except json.JSONDecodeError:
+            raise RuntimeError(f"JSON이 아닌 응답: {raw[:200]}")
+        except Exception as e:
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
+    resp = data.get("response", data)
+    head = resp.get("header", {})
+    if str(head.get("resultCode", "00")) not in ("00", "0", "000"):
+        raise RuntimeError(f"API 오류 {head.get('resultCode')}: {head.get('resultMsg')}")
+    body = resp.get("body", {})
+    items = (body.get("items") or {})
+    items = items.get("item", []) if isinstance(items, dict) else items
+    if isinstance(items, dict):
+        items = [items]
+    return items or [], int(body.get("totalCount") or 0)
+
+
+# ------------------------------------------------------------------ 가공
+def parse_dong(jibun, road):
+    t = (jibun or "").split()
+    if len(t) >= 3 and t[2][-1] in "동가리로" and not t[2][0].isdigit():
+        return t[2]
+    if road and "(" in road:
+        inside = road[road.rfind("(") + 1:].rstrip(")")
+        first = inside.split(",")[0].strip()
+        if first and first[-1] in "동가":
+            return first
+    return ""
+
+
+def to_latlng(x, y):
+    try:
+        x, y = float(x), float(y)
+    except (TypeError, ValueError):
+        return None, None
+    if not _TF or x == 0 or y == 0:
+        return None, None
+    lng, lat = _TF.transform(x, y)
+    if not (37.4 < lat < 37.72 and 126.7 < lng < 127.25):
+        return None, None
+    return round(lat, 6), round(lng, 6)
+
+
+def status_of(it):
+    s = (it.get("SALS_STTS_NM") or "") + (it.get("DTL_SALS_STTS_NM") or "")
+    if "폐업" in s:
+        return "closed"
+    if "휴업" in s:
+        return "paused"
+    if any(w in s for w in ("취소", "말소", "만료", "정지", "중지", "제외", "삭제", "전출")):
+        return "gone"
+    return "open"
+
+
+def record(it):
+    road, jibun = it.get("ROAD_NM_ADDR") or "", it.get("LOTNO_ADDR") or ""
+    addr = road or jibun
+    if not addr.startswith("서울특별시"):
+        return None
+    parts = addr.split()
+    gu = parts[1] if len(parts) > 1 else ""
+    lat, lng = to_latlng(it.get("CRD_INFO_X"), it.get("CRD_INFO_Y"))
+    sub = (it.get("SNTTN_BZSTAT_NM") or it.get("BZSTAT_SE_NM") or "").strip()
+    return {
+        "n": (it.get("BPLC_NM") or "").strip(),
+        "gu": gu,
+        "dong": parse_dong(jibun, road),
+        "addr": road or jibun,
+        "open": (it.get("LCPMT_YMD") or "").replace("-", "")[:8],
+        "close": (it.get("CLSBIZ_YMD") or "").replace("-", "")[:8],
+        "st": status_of(it),
+        "sub": sub,
+        "lat": lat, "lng": lng,
+        "upd": (it.get("DAT_UPDT_PNT") or it.get("LAST_MDFCN_PNT") or "")[:14],
+    }
+
+
+# ------------------------------------------------------------------ 저장
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def save(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, path)
+
+
+def run_industry(key_name, path, store, st, key):
+    calls = 0
+    seoul = {"cond[ROAD_NM_ADDR::LIKE]": "서울특별시"}
+    phases = [
+        ("open", {**seoul, "cond[LCPMT_YMD::GTE]": SINCE}),
+        ("close", {**seoul, "cond[DAT_UPDT_PNT::GTE]": SINCE + "000000", "cond[SALS_STTS_CD::EQ]": "03"}),
+    ]
+    added = 0
+    # 1~2단계: 처음 한 번 전체 받기 (여러 날에 나눠서)
+    for name, params in phases:
+        if st.get("phase_done", {}).get(name):
+            continue
+        page = st.setdefault("page", {}).get(name, 1)
+        while calls < MAX_CALLS:
+            items, total = call(path, {**params, "pageNo": page}, key)
+            calls += 1
+            for it in items:
+                rec = record(it)
+                if rec and it.get("MNG_NO"):
+                    store[it["MNG_NO"]] = rec
+                    added += 1
+            if not items or page * ROWS >= total:
+                st.setdefault("phase_done", {})[name] = True
+                st["page"].pop(name, None)
+                break
+            page += 1
+            st["page"][name] = page
+        if calls >= MAX_CALLS:
+            print(f"  {key_name}: 호출 한도 도달, '{name}' 단계 {page}쪽부터 다음 실행에서 이어받음")
+            return calls, added
+    # 3단계: 매일 바뀐 것만
+    since = st.get("last_sync")
+    if not since:
+        since = (dt.datetime.now() - dt.timedelta(days=5)).strftime("%Y%m%d000000")
+    started = dt.datetime.now().strftime("%Y%m%d%H%M%S")
+    page = 1
+    while calls < MAX_CALLS:
+        items, total = call(path, {**seoul, "cond[DAT_UPDT_PNT::GTE]": since, "pageNo": page}, key)
+        calls += 1
+        for it in items:
+            rec = record(it)
+            if rec and it.get("MNG_NO"):
+                if rec["open"] >= SINCE or rec["st"] != "open" or it["MNG_NO"] in store:
+                    store[it["MNG_NO"]] = rec
+                    added += 1
+        if not items or page * ROWS >= total:
+            # 데이터가 '이틀 전 기준'이라 3일 겹치게 다음 시작점을 잡음
+            st["last_sync"] = (dt.datetime.strptime(started, "%Y%m%d%H%M%S") - dt.timedelta(days=3)).strftime("%Y%m%d%H%M%S")
+            break
+        page += 1
+    return calls, added
+
+
+def main():
+    key = api_key()
+    state = load(os.path.join(DATA, "state.json"), {})
+    if state.get("sample"):
+        state = {}
+    errors = []
+    for k, (path, label) in INDUSTRIES.items():
+        sp = os.path.join(DATA, "shops", f"{k}.json")
+        store = load(sp, {})
+        if isinstance(store, dict) and store.get("__sample__"):
+            store = {}
+        st = state.setdefault(k, {})
+        try:
+            calls, added = run_industry(k, path, store, st, key)
+            print(f"  ✓ {label}: 호출 {calls}회, 갱신 {added}건, 누적 {len(store)}곳")
+        except Exception as e:
+            msg = f"{label}: {type(e).__name__}: {e}"
+            print(f"  ✗ {msg}", file=sys.stderr)
+            errors.append(msg)
+        save(sp, store)
+    state["errors"] = errors
+    state["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    state.pop("sample", None)
+    save(os.path.join(DATA, "state.json"), state)
+    if len(errors) == len(INDUSTRIES):
+        sys.exit("모든 업종 수집 실패")
+
+
+if __name__ == "__main__":
+    main()

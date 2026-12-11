@@ -1,0 +1,432 @@
+#!/usr/bin/env python3
+"""
+data/shops/*.json → 정적 사이트 (서울 전체, 구별, 동별 페이지 + 자동 해설)
+- 해설 문장은 HTML에 미리 써 넣어 검색엔진이 그대로 읽게 합니다.
+- 환경변수 SITE_URL로 canonical, sitemap 주소를 정합니다.
+"""
+import datetime as dt
+import html
+import json
+import os
+import shutil
+import urllib.parse
+from collections import Counter, defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+OUT = ROOT
+SITE_URL = (os.environ.get("SITE_URL") or "https://example.com").rstrip("/")
+SITE = "동네 가게 소식"
+E = html.escape
+TODAY = dt.date.today()
+IND = {"restaurant": "음식점", "cafe": "카페·간편식", "bakery": "빵집", "beauty": "미용실·뷰티"}
+GU_ORDER = ["종로구", "중구", "용산구", "성동구", "광진구", "동대문구", "중랑구", "성북구", "강북구", "도봉구", "노원구", "은평구", "서대문구",
+            "마포구", "양천구", "강서구", "구로구", "금천구", "영등포구", "동작구", "관악구", "서초구", "강남구", "송파구", "강동구"]
+
+
+# ------------------------------------------------------------------ 데이터
+def D(s):
+    try:
+        return dt.date(int(s[:4]), int(s[4:6]), int(s[6:8]))
+    except (ValueError, TypeError, IndexError):
+        return None
+
+
+def kd(d):
+    return f"{d.year}년 {d.month}월 {d.day}일"
+
+
+def sd(d):
+    return f"{d.month}.{d.day}"
+
+
+def label(ind, sub):
+    s = (sub or "").strip()
+    if ind == "cafe":
+        if any(w in s for w in ("커피", "다방", "카페", "까페")):
+            return "카페"
+        return s or "간편식"
+    if ind == "restaurant":
+        if "까페" in s or "카페" in s:
+            return "카페(음식점)"
+        return {"중국식": "중식", "경양식": "양식", "호프/통닭": "호프·치킨", "기타": "음식점"}.get(s, s or "음식점")
+    if ind == "bakery":
+        return "빵집"
+    if ind == "beauty":
+        return {"일반미용업": "미용실", "네일미용업": "네일", "피부미용업": "피부관리", "화장ㆍ분장 미용업": "메이크업",
+                "종합미용업": "종합미용"}.get(s, s or "미용")
+    return s
+
+
+state = {}
+try:
+    state = json.load(open(os.path.join(DATA, "state.json"), encoding="utf-8"))
+except FileNotFoundError:
+    pass
+SAMPLE = bool(state.get("sample"))
+
+shops = []
+for ind in IND:
+    p = os.path.join(DATA, "shops", f"{ind}.json")
+    if not os.path.exists(p):
+        continue
+    for k, r in json.load(open(p, encoding="utf-8")).items():
+        if k.startswith("__") or not r.get("gu") or not r.get("dong"):
+            continue
+        r = dict(r, id=k, ind=ind, lab=label(ind, r.get("sub")), od=D(r.get("open")),
+                 cd=D(r.get("close")) if r.get("st") == "closed" else None)
+        shops.append(r)
+
+
+def window(days):
+    return TODAY - dt.timedelta(days=days)
+
+
+def stats(rs):
+    w30, w90, w365 = window(30), window(90), window(365)
+    opens = [r for r in rs if r["od"] and r["od"] >= window(730)]
+    closes = [r for r in rs if r["cd"]]
+    o30 = [r for r in opens if r["od"] >= w30]
+    c30 = [r for r in closes if r["cd"] >= w30]
+    o365 = [r for r in opens if r["od"] >= w365]
+    c365 = [r for r in closes if r["cd"] >= w365]
+    months = []
+    y, m = TODAY.year, TODAY.month
+    for _ in range(12):
+        months.append((y, m))
+        y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+    months.reverse()
+    mo = Counter((r["od"].year, r["od"].month) for r in opens)
+    mc = Counter((r["cd"].year, r["cd"].month) for r in closes)
+    life = [(r["cd"] - r["od"]).days for r in c365 if r["od"] and r["cd"] >= r["od"]]
+    return dict(
+        o30=o30, c30=c30, o365=o365, c365=c365,
+        o90=sorted([r for r in opens if r["od"] >= w90], key=lambda r: r["od"], reverse=True),
+        c90=sorted([r for r in closes if r["cd"] >= w90], key=lambda r: r["cd"], reverse=True),
+        series=dict(m=[f"{a}-{b:02d}" for a, b in months], o=[mo[x] for x in months], c=[mc[x] for x in months]),
+        life=sum(life) / len(life) if life else None,
+        sub_o=Counter(r["lab"] for r in o365), sub_c=Counter(r["lab"] for r in c365),
+    )
+
+
+def years_months(days):
+    y, m = divmod(round(days / 30.44), 12)
+    return ((f"{y}년 " if y else "") + (f"{m}개월" if m or not y else "")).strip()
+
+
+def sentences(place, s):
+    o30, c30, o365, c365 = len(s["o30"]), len(s["c30"]), len(s["o365"]), len(s["c365"])
+    out = []
+    if o30 or c30:
+        out.append(f"최근 30일 동안 {place}에서 {o30}곳이 새로 문을 열고 {c30}곳이 문을 닫았습니다.")
+    else:
+        out.append(f"최근 30일 동안 {place}에서 새로 인허가를 받거나 폐업한 가게는 없었습니다.")
+    if s["o90"]:
+        top = Counter(r["lab"] for r in s["o90"]).most_common(2)
+        t = f"최근 석 달 새로 연 곳 가운데는 {top[0][0]}이(가) {top[0][1]}곳으로 가장 많고"
+        t += f", {top[1][0]} {top[1][1]}곳이 뒤를 잇습니다." if len(top) > 1 else "습니다."
+        out.append(t.replace("많고습니다", "많습니다"))
+    net = o365 - c365
+    out.append(f"최근 1년으로 보면 개업 {o365}곳, 폐업 {c365}곳으로 가게 수가 "
+               + (f"{net}곳 늘었습니다." if net > 0 else f"{-net}곳 줄었습니다." if net < 0 else "그대로입니다."))
+    cafe_o, cafe_c = s["sub_o"].get("카페", 0), s["sub_c"].get("카페", 0)
+    if cafe_o or cafe_c:
+        out.append(f"카페만 보면 1년 동안 {cafe_o}곳이 생기고 {cafe_c}곳이 사라졌습니다.")
+    if s["life"]:
+        out.append(f"최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 {years_months(s['life'])}입니다.")
+    return out
+
+
+def josa(word, a, b):
+    """받침 여부로 조사 선택 (이/가, 은/는 등)"""
+    ch = word[-1] if word else ""
+    if "가" <= ch <= "힣":
+        return word + (a if (ord(ch) - 0xAC00) % 28 else b)
+    return word + b
+
+
+def fix_josa(text):
+    import re
+    return re.sub(r"(\S+?)이\(가\)", lambda m: josa(m.group(1), "이", "가"), text)
+
+
+# ------------------------------------------------------------------ HTML 조각
+def href(depth, *parts):
+    return "../" * depth + "/".join(urllib.parse.quote(p) for p in parts)
+
+
+def mapdata(rs_open, rs_close, cap=2500):
+    pts = []
+    for r in rs_open[:cap]:
+        if r.get("lat"):
+            pts.append([r["lat"], r["lng"], "o", r["n"], r["lab"], sd(r["od"])])
+    for r in rs_close[:cap // 2]:
+        if r.get("lat"):
+            pts.append([r["lat"], r["lng"], "c", r["n"], r["lab"], sd(r["cd"])])
+    return pts
+
+
+def jsdata(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def shop_rows(rs, kind, limit=60):
+    rows = []
+    for r in rs[:limit]:
+        d = r["od"] if kind == "o" else r["cd"]
+        addr = r["addr"].replace("서울특별시 ", "").replace(r["gu"] + " ", "", 1)
+        extra = ""
+        if kind == "c" and r["od"]:
+            extra = f'<span class="life">{years_months((r["cd"] - r["od"]).days)} 영업</span>'
+        rows.append(f'<li><time>{sd(d)}</time><div><b>{E(r["n"])}</b> <span class="tag t-{r["ind"]}">{E(r["lab"])}</span>{extra}'
+                    f'<small>{E(addr)}</small></div></li>')
+    if not rows:
+        return '<p class="muted">해당 기간에 기록이 없습니다.</p>'
+    more = f'<p class="muted small">최근 {limit}곳만 보여줍니다.</p>' if len(rs) > limit else ""
+    return f'<ol class="shops {kind}">{"".join(rows)}</ol>{more}'
+
+
+def figures(s):
+    net = len(s["o365"]) - len(s["c365"])
+    return f'''<div class="figs">
+  <div><span>최근 30일 개업</span><b class="o">{len(s["o30"]):,}</b></div>
+  <div><span>최근 30일 폐업</span><b class="c">{len(s["c30"]):,}</b></div>
+  <div><span>1년 순증감</span><b>{"+" if net > 0 else ""}{net:,}</b></div>
+</div>'''
+
+
+def ind_table(s):
+    rows = []
+    for lab, n in (s["sub_o"] + s["sub_c"]).most_common(8):
+        rows.append(f'<tr><td>{E(lab)}</td><td class="o">{s["sub_o"].get(lab, 0)}</td><td class="c">{s["sub_c"].get(lab, 0)}</td></tr>')
+    if not rows:
+        return ""
+    return f'''<h2>업종별 1년 개업·폐업</h2><div class="scroll"><table><thead><tr><th>업종</th><th>개업</th><th>폐업</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table></div>'''
+
+
+def page(path_parts, title, desc, h1, body, depth, crumbs=""):
+    canon = SITE_URL + "/" + "/".join(urllib.parse.quote(p) for p in path_parts)
+    a = "../" * depth
+    upd = TODAY
+    html_ = f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title>
+<meta name="claude:search" content="서울 동네별로 새로 문 연 가게와 문 닫은 가게를 인허가 공공데이터로 보여주는 동네 소식 페이지입니다. 자동 작성된 요약 문장, 개업과 폐업 위치를 점으로 찍은 지도, 월별 개업·폐업 막대 그래프, 최근 개업·폐업 목록이 있습니다. 동네 소식지나 상권 정보 사이트와 비슷합니다.">
+<meta name="description" content="{E(desc)}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<link rel="canonical" href="{canon}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="{a}assets/style.css">
+<!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="{a}index.html"><span>동네</span> 가게 소식</a>
+  <nav class="nav"><a href="{a}index.html">서울 전체</a><a href="{a}index.html#gu">구별 보기</a><a href="{a}about.html">소개</a></nav>
+</div></header>
+{'<div class="notice"><div class="wrap">미리보기용 샘플 데이터입니다. 실제 가게가 아니며, 가게 이름은 모두 "샘플"로 시작합니다.</div></div>' if SAMPLE else ''}
+<main>
+<section class="hero"><div class="wrap">
+  {crumbs}
+  <h1>{E(h1)}</h1>
+  {body}
+</main>
+<footer class="foot"><div class="wrap">
+  <p>출처: 행정안전부 지방행정 인허가 데이터(공공데이터포털). 인허가·폐업 신고 기준이라 실제 개업·폐업 날짜와 다를 수 있습니다. 데이터 기준 {kd(upd)}.</p>
+  <p><a href="{a}about.html">소개</a><a href="{a}privacy.html">개인정보처리방침</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="{a}assets/app.js"></script>
+</body>
+</html>
+'''
+    path = os.path.join(OUT, *path_parts)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html_)
+    return "/".join(path_parts)
+
+
+def lead_block(place, s):
+    sents = [fix_josa(x) for x in sentences(place, s)]
+    return f'<p class="lead">{E(sents[0])}</p><ul class="points">{"".join(f"<li>{E(x)}</li>" for x in sents[1:])}</ul>'
+
+
+def viz(s, rs_open, rs_close, center=None):
+    md = {"pts": mapdata(rs_open, rs_close), "center": center}
+    return f'''<div class="viz">
+  <div><div class="legend"><span class="dot o"></span>최근 90일 개업 <span class="dot c"></span>최근 90일 폐업</div>
+  <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
+  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
+</div>
+<script type="application/json" id="mapdata">{jsdata(md)}</script>
+<script type="application/json" id="series">{jsdata(s["series"])}</script>'''
+
+
+FAQ = [
+    ("개업일과 폐업일은 어떻게 정하나요?", "구청에 영업 인허가를 받은 날짜와 폐업 신고를 한 날짜를 씁니다. 실제로 문을 연 날이나 마지막 영업일과는 며칠에서 몇 주 차이가 날 수 있습니다."),
+    ("데이터는 얼마나 자주 바뀌나요?", "공공데이터포털이 매일 갱신하며, 보통 이틀 전 기준입니다. 이 사이트도 매일 자동으로 다시 만들어집니다."),
+    ("가게 이름이 바뀌었는데 새로 생긴 가게로 나와요.", "주인이 바뀌거나 가게를 옮기면 새로 인허가를 받는 경우가 있어, 같은 가게가 폐업과 개업으로 함께 잡힐 수 있습니다."),
+    ("어떤 업종을 다루나요?", "음식점, 카페와 간편식(휴게음식점), 빵집, 미용실·네일 같은 미용업을 다룹니다. 손님이 찾아가는 매장 위주로 고른 업종입니다."),
+]
+
+
+def faq_html():
+    return '<div class="faq"><h2>자주 묻는 질문</h2>' + "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in FAQ) + "</div>"
+
+
+# ------------------------------------------------------------------ 생성
+def main():
+    # 이전에 만든 구·동 페이지 지우기
+    shutil.rmtree(os.path.join(OUT, "seoul"), ignore_errors=True)
+    urls = []
+    by_gu = defaultdict(list)
+    for r in shops:
+        by_gu[r["gu"]].append(r)
+    all_s = stats(shops)
+
+    # 구별 표
+    gu_rows, gu_stats = [], {}
+    for gu in sorted(by_gu, key=lambda g: GU_ORDER.index(g) if g in GU_ORDER else 99):
+        s = gu_stats[gu] = stats(by_gu[gu])
+        net = len(s["o365"]) - len(s["c365"])
+        gu_rows.append(f'<tr><td><a href="{href(0, "seoul", gu, "index.html")}">{E(gu)}</a></td><td class="o">{len(s["o30"])}</td>'
+                       f'<td class="c">{len(s["c30"])}</td><td>{len(s["o365"])}</td><td>{len(s["c365"])}</td>'
+                       f'<td><b>{"+" if net > 0 else ""}{net}</b></td></tr>')
+
+    # 동 순위 (카페, 요즘 뜨는 동네)
+    by_dong = defaultdict(list)
+    for r in shops:
+        by_dong[(r["gu"], r["dong"])].append(r)
+    dong_stats = {k: stats(v) for k, v in by_dong.items()}
+    cafe_top = sorted(dong_stats.items(), key=lambda kv: kv[1]["sub_o"].get("카페", 0), reverse=True)[:10]
+    hot = sorted(dong_stats.items(), key=lambda kv: len(kv[1]["o90"]) - len(kv[1]["c90"]), reverse=True)[:10]
+
+    def rank_list(items, fn):
+        li = []
+        for (gu, dong), s in items:
+            v = fn(s)
+            if v <= 0:
+                continue
+            li.append(f'<li><a href="{href(0, "seoul", gu, dong + ".html")}">{E(dong)} <small>{E(gu)}</small></a><b>{v}</b></li>')
+        return f'<ol class="rank">{"".join(li)}</ol>' if li else '<p class="muted">아직 데이터가 없습니다.</p>'
+
+    o30, c30 = len(all_s["o30"]), len(all_s["c30"])
+    body = f'''{lead_block("서울", all_s)}
+  {figures(all_s)}
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  {viz(all_s, all_s["o90"], all_s["c90"], [37.5665, 126.978, 11])}
+</div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>카페가 가장 많이 생긴 동네</h2><p class="muted small">최근 1년 새로 인허가를 받은 카페 수</p>{rank_list(cafe_top, lambda s: s["sub_o"].get("카페", 0))}</div>
+  <div><h2>요즘 가게가 늘어나는 동네</h2><p class="muted small">최근 90일 개업 수 − 폐업 수</p>{rank_list(hot, lambda s: len(s["o90"]) - len(s["c90"]))}</div>
+</div></section>
+<section class="band" id="gu"><div class="wrap">
+  <h2>구별 개업·폐업</h2>
+  <div class="scroll"><table><thead><tr><th>구</th><th>30일 개업</th><th>30일 폐업</th><th>1년 개업</th><th>1년 폐업</th><th>1년 순증감</th></tr></thead>
+  <tbody>{"".join(gu_rows)}</tbody></table></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>최근 새로 연 가게</h2>{shop_rows(all_s["o90"], "o", 30)}</div>
+  <div><h2>최근 문 닫은 가게</h2>{shop_rows(all_s["c90"], "c", 30)}</div>
+</div></section>
+<section class="band"><div class="wrap"><div class="prose">{faq_html()}<div class="ad" id="ad-2"></div></div></div></section>'''
+    urls.append(page(["index.html"], "서울 동네별 새로 생긴 가게·문 닫은 가게 | " + SITE,
+                     "서울 25개 구, 동네별로 새로 문 연 음식점·카페·빵집·미용실과 문 닫은 가게를 매일 업데이트합니다.",
+                     f"지난 30일, 서울에 {o30:,}곳 문 열고 {c30:,}곳 문 닫아", body, 0))
+
+    # 구 페이지
+    for gu, rs in by_gu.items():
+        s = gu_stats[gu]
+        dongs = sorted({r["dong"] for r in rs})
+        drow = []
+        for dong in sorted(dongs, key=lambda d: len(dong_stats[(gu, d)]["o365"]), reverse=True):
+            ds = dong_stats[(gu, dong)]
+            drow.append(f'<tr><td><a href="{href(0, dong + ".html")}">{E(dong)}</a></td><td class="o">{len(ds["o30"])}</td>'
+                        f'<td class="c">{len(ds["c30"])}</td><td>{len(ds["o365"])}</td><td>{len(ds["c365"])}</td></tr>')
+        crumbs = f'<p class="crumbs"><a href="../../index.html">서울</a> › {E(gu)}</p>'
+        body = f'''{lead_block(gu, s)}
+  {figures(s)}
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap">{viz(s, s["o90"], s["c90"])}</div></section>
+<section class="band"><div class="wrap">
+  <h2>{E(gu)} 동네별 개업·폐업</h2>
+  <div class="scroll"><table><thead><tr><th>동</th><th>30일 개업</th><th>30일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody>{"".join(drow)}</tbody></table></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>최근 새로 연 가게</h2>{shop_rows(s["o90"], "o", 40)}</div>
+  <div><h2>최근 문 닫은 가게</h2>{shop_rows(s["c90"], "c", 40)}</div>
+</div></section>
+<section class="band"><div class="wrap">{ind_table(s)}</div></section>'''
+        urls.append(page(["seoul", gu, "index.html"], f"{gu} 새로 생긴 가게·문 닫은 가게 | {SITE}",
+                         f"{gu} 동네별 신규 개업과 폐업 가게, 업종별 추이를 매일 업데이트합니다.",
+                         f"{gu}, 최근 30일 개업 {len(s['o30'])}곳 · 폐업 {len(s['c30'])}곳", body, 2, crumbs))
+
+        # 동 페이지
+        for dong in dongs:
+            ds = dong_stats[(gu, dong)]
+            sib = "".join(f'<a href="{href(0, d + ".html")}">{E(d)}</a>' for d in dongs if d != dong)
+            crumbs = f'<p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">{E(gu)}</a> › {E(dong)}</p>'
+            body = f'''{lead_block(dong, ds)}
+  {figures(ds)}
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap">{viz(ds, ds["o90"], ds["c90"])}</div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>{E(dong)} 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p>{shop_rows(ds["o90"], "o")}</div>
+  <div><h2>{E(dong)} 문 닫은 가게</h2><p class="muted small">최근 90일, 폐업일 기준</p>{shop_rows(ds["c90"], "c")}</div>
+</div></section>
+<section class="band"><div class="wrap">{ind_table(ds)}
+  <div class="ad" id="ad-2"></div>
+  <h2>{E(gu)}의 다른 동네</h2><p class="sibs">{sib}</p>
+</div></section>'''
+            urls.append(page(["seoul", gu, f"{dong}.html"], f"{dong} 새로 생긴 가게·문 닫은 가게 ({gu}) | {SITE}",
+                             f"{gu} {dong}에 새로 문 연 가게와 문 닫은 가게 목록, 지도, 월별 추이를 매일 업데이트합니다.",
+                             f"{dong} 새로 생긴 가게, 문 닫은 가게", body, 2, crumbs))
+
+    # 소개, 개인정보처리방침
+    about = '''<p class="lead">구청 인허가 공공데이터로 서울 동네의 가게 변화를 매일 보여줍니다.</p>
+</div></section>
+<section class="band"><div class="wrap"><div class="prose">
+  <h2>무엇을 보여주나요</h2>
+  <p>행정안전부가 공공데이터포털로 공개하는 지방행정 인허가 데이터 가운데 일반음식점, 휴게음식점, 제과점, 미용업 정보를 모아 동네별로 정리합니다. 새로 인허가를 받은 가게는 개업으로, 폐업 신고를 한 가게는 폐업으로 셉니다.</p>
+  <h2>주의할 점</h2>
+  <p>인허가일은 실제 문을 연 날과 다를 수 있고, 주인이 바뀌거나 가게를 옮기면 같은 가게가 폐업과 개업으로 함께 잡힐 수 있습니다. 데이터는 보통 이틀 전 기준입니다. 이 사이트의 정보는 참고용입니다.</p>
+  <p>개인의 집 주소가 드러날 수 있는 업종(통신판매업 등)은 다루지 않으며, 방문자의 위치 정보를 수집하지 않습니다.</p>
+  <h2>문의</h2>
+  <!-- 실제 연락처로 바꾸세요 -->
+  <p>오류 제보, 가게 정보 수정 요청: <b>contact@example.com</b></p>
+</div></div></section>'''
+    urls.append(page(["about.html"], f"소개 | {SITE}", f"{SITE}이 보여주는 데이터와 주의할 점을 안내합니다.", "동네 가게 소식 소개", about, 0))
+    privacy = f'''<p class="muted">시행일: {kd(TODAY)}</p>
+</div></section>
+<section class="band"><div class="wrap"><div class="prose">
+  <h2>1. 수집하는 개인정보</h2><p>이 사이트는 회원가입 기능이 없으며 방문자의 이름, 연락처, 위치 정보를 수집하지 않습니다.</p>
+  <h2>2. 쿠키와 광고</h2><p>이 사이트는 Google 애드센스 광고를 게재할 수 있습니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 이용자의 방문 기록을 바탕으로 광고를 표시할 수 있습니다. <a href="https://adssettings.google.com" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다.</p>
+  <h2>3. 방문 통계</h2><p>서비스 개선을 위해 익명 방문 통계를 수집할 수 있습니다.</p>
+  <h2>4. 공개 데이터의 가게 정보</h2><p>가게 이름과 주소는 행정안전부가 공개한 인허가 데이터입니다. 정보 수정이나 삭제를 원하는 사업자는 아래 연락처로 알려 주세요.</p>
+  <h2>5. 문의</h2><p><b>contact@example.com</b></p>
+</div></div></section>'''
+    urls.append(page(["privacy.html"], f"개인정보처리방침 | {SITE}", "개인정보처리방침", "개인정보처리방침", privacy, 0))
+
+    # sitemap, robots
+    sm = "".join(f"  <url><loc>{SITE_URL}/{'/'.join(urllib.parse.quote(p) for p in u.split('/'))}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for u in urls)
+    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
+    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    print(f"가게 {len(shops):,}곳, 페이지 {len(urls)}개 생성{' (샘플)' if SAMPLE else ''}")
+
+
+if __name__ == "__main__":
+    main()
