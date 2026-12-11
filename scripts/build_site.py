@@ -137,7 +137,7 @@ def window(days):
 
 
 def stats(rs):
-    w30, w90, w365 = window(30), window(90), window(365)
+    w30, w90, w365 = window(90), window(90), window(365)
     opens = [r for r in rs if r["od"] and r["od"] >= window(730) and not r.get("relic")]
     closes = [r for r in rs if r["cd"] and not r.get("handover")]
     o30 = [r for r in opens if r["od"] >= w30]
@@ -172,9 +172,9 @@ def sentences(place, s):
     o30, c30, o365, c365 = len(s["o30"]), len(s["c30"]), len(s["o365"]), len(s["c365"])
     out = []
     if o30 or c30:
-        out.append(f"최근 30일 동안 {place}에서 {o30}곳이 새로 문을 열고 {c30}곳이 문을 닫았습니다.")
+        out.append(f"최근 90일 동안 {place}에서 {o30}곳이 새로 문을 열고 {c30}곳이 문을 닫았습니다.")
     else:
-        out.append(f"최근 30일 동안 {place}에서 새로 인허가를 받거나 폐업한 가게는 없었습니다.")
+        out.append(f"최근 90일 동안 {place}에서 새로 인허가를 받거나 폐업한 가게는 없었습니다.")
     if s["o90"]:
         top = Counter(r["lab"] for r in s["o90"]).most_common(2)
         t = f"최근 석 달 새로 연 곳 가운데는 {top[0][0]}이(가) {top[0][1]}곳으로 가장 많고"
@@ -249,7 +249,7 @@ def shop_rows(rs, kind, limit=300, show=10):
 
 
 def ind_pack(rs):
-    """업종별(\"\"=전체) 30일 개업·폐업, 1년 순증감, 월별 막대"""
+    """업종별(\"\"=전체) 90일 개업·폐업, 1년 순증감, 월별 막대"""
     out = {}
     groups = {"": rs}
     for k in IND:
@@ -264,7 +264,7 @@ def ind_pack(rs):
 
 
 def row_pack(rs):
-    """표 한 줄의 업종별 숫자 [30일 개업, 30일 폐업, 1년 개업, 1년 폐업]"""
+    """표 한 줄의 업종별 숫자 [90일 개업, 90일 폐업, 1년 개업, 1년 폐업]"""
     p = ind_pack(rs)
     return {k: [v["o30"], v["c30"], v["o365"], v["c365"]] for k, v in p.items()}
 
@@ -279,8 +279,8 @@ def figures(s, rs=None):
         chips = f'<div class="indchips" role="group" aria-label="업종별 통계">{btns}</div>'
     data = f'<script type="application/json" id="indstats">{jsdata(pack)}</script>' if pack else ""
     return f'''{chips}<div class="figs">
-  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">{len(s["o30"]):,}</b></div>
-  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">{len(s["c30"]):,}</b></div>
+  <div><span>최근 90일 개업 <em class="figind"></em></span><b class="o" id="f-o30">{len(s["o30"]):,}</b></div>
+  <div><span>최근 90일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">{len(s["c30"]):,}</b></div>
   <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">{"+" if net > 0 else ""}{net:,}</b></div>
 </div>{data}'''
 
@@ -480,7 +480,7 @@ def main():
 </div></section>
 <section class="band" id="gu"><div class="wrap">
   <h2>구별 개업·폐업</h2>
-  <div class="scroll"><table><thead><tr><th>구</th><th>30일 개업</th><th>30일 폐업</th><th>1년 개업</th><th>1년 폐업</th><th>1년 순증감</th></tr></thead>
+  <div class="scroll"><table><thead><tr><th>구</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th><th>1년 순증감</th></tr></thead>
   <tbody>{"".join(gu_rows)}</tbody></table></div>
 </div></section>
 <section class="band"><div class="wrap two">
@@ -490,7 +490,7 @@ def main():
 <section class="band"><div class="wrap"><div class="prose">{faq_html()}<div class="ad" id="ad-2"></div></div></div></section>'''
     urls.append(page(["index.html"], "서울 동네별 새로 생긴 가게·문 닫은 가게 | " + SITE,
                      "서울 25개 구, 동네별로 새로 문 연 음식점·카페·빵집·미용실과 문 닫은 가게를 매일 업데이트합니다.",
-                     f"지난 30일, 서울에 {o30:,}곳 문 열고 {c30:,}곳 문 닫아", body, 0))
+                     f"지난 90일, 서울에 {o30:,}곳 문 열고 {c30:,}곳 문 닫아", body, 0))
 
     # 구 페이지
     for gu, rs in by_gu.items():
@@ -509,7 +509,7 @@ def main():
 <section class="band"><div class="wrap">{viz(s, s["o90"], s["c90"], dong_areas=areas([(d, f"seoul/{gu}/{d}.html", by_dong[(gu, d)], dong_stats[(gu, d)]) for d in dongs]))}</div></section>
 <section class="band"><div class="wrap">
   <h2>{E(gu)} 동네별 개업·폐업</h2>
-  <div class="scroll"><table><thead><tr><th>동</th><th>30일 개업</th><th>30일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody>{"".join(drow)}</tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody>{"".join(drow)}</tbody></table></div>
 </div></section>
 <section class="band"><div class="wrap two">
   <div><h2>최근 새로 연 가게</h2>{shop_rows(s["o90"], "o")}</div>
@@ -518,7 +518,7 @@ def main():
 <section class="band"><div class="wrap">{ind_table(s)}</div></section>'''
         urls.append(page(["seoul", gu, "index.html"], f"{gu} 새로 생긴 가게·문 닫은 가게 | {SITE}",
                          f"{gu} 동네별 신규 개업과 폐업 가게, 업종별 추이를 매일 업데이트합니다.",
-                         f"{gu}, 최근 30일 개업 {len(s['o30'])}곳 · 폐업 {len(s['c30'])}곳", body, 2, crumbs, gu=gu))
+                         f"{gu}, 최근 90일 개업 {len(s['o30'])}곳 · 폐업 {len(s['c30'])}곳", body, 2, crumbs, gu=gu))
 
         # 동 페이지
         for dong in dongs:
