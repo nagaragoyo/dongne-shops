@@ -12,24 +12,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=720c8e85">
+<link rel="stylesheet" href="../../assets/style.css?v=66dbf76c">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
-<body class="" data-root="../../" data-gu="마포구" data-dong="신수동">
+<body class="" data-root="../../" data-gu="seoul/마포구" data-dong="신수동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
-  <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
+  <nav class="nav"><a href="../../index.html">서울</a><a href="../../about.html">소개</a></nav>
 </div></header>
 <form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
   <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
   <label for="f-gu" class="or">또는</label>
-  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
   <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
   <button type="submit">보기</button>
 </div></form>
 
-<div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
+<div class="notice"><div class="wrap">서울 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>
 <main>
 <section class="hero"><div class="wrap">
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">마포구</a> › 신수동</p>
@@ -53,9 +53,9 @@
   <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.545296,126.937423,"o","아무르야생동물병원","동물병원","26.12.3","vet","마포구","신수동"],[37.549799,126.93522,"o","사계절집 마포점","한식","26.11.30","restaurant","마포구","신수동"],[37.547003,126.934911,"o","남원 추어탕","한식","26.11.30","restaurant","마포구","신수동"],[37.552125,126.937718,"o","(주)코리아세븐 마포서강대점","편의점","26.11.24","cafe","마포구","신수동"],[37.551231,126.939274,"o","매머드커피 서강대곤자가프라자점","카페","26.11.19","cafe","마포구","신수동"],[37.549415,126.937501,"o","크리크","빵집","26.11.13","bakery","마포구","신수동"],[37.550067,126.936455,"o","사운드키친","양식","26.11.12","restaurant","마포구","신수동"],[37.544792,126.935,"o","서울야시장","한식","26.11.5","restaurant","마포구","신수동"],[37.551071,126.934411,"o","담온","반찬·즉석식품","26.10.23","side","마포구","신수동"],[37.546724,126.938743,"o","위스키 씨어터 클럽","기타 음식점","26.10.19","restaurant","마포구","신수동"],[37.545224,126.937513,"o","릴리 북스","기타 휴게음식점","26.10.16","cafe","마포구","신수동"],[37.548291,126.939043,"o","벌(BEOL)","반찬·즉석식품","26.10.12","side","마포구","신수동"],[37.549422,126.936017,"c","베르노케이크","기타 휴게음식점","26.11.13","cafe","마포구","신수동"],[37.551646,126.936754,"c","혼술바원시즌:사계절","기타 음식점","26.11.12","restaurant","마포구","신수동"],[37.544792,126.935,"c","백반옥","한식","26.11.5","restaurant","마포구","신수동"],[37.552125,126.937718,"c","씨유 서강대점","편의점","26.10.29","cafe","마포구","신수동"],[37.545224,126.937513,"c","토르튜","반찬·즉석식품","26.10.15","side","마포구","신수동"],[37.548952,126.939114,"c","커피콩팩토리","기타 음식점","26.10.2","restaurant","마포구","신수동"]],"center":null,"gu":[],"dong":[]}</script>
-<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[5,2,6,2,3,5,5,3,0,4,8,1],"c":[0,1,0,0,0,2,4,1,0,3,3,0]}</script></div></section>
-<section class="band"><div class="wrap"><h2>신수동 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>13</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>6</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>2</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
+<script type="application/json" id="mapdata">{"pts":[[37.545296,126.937423,"o","아무르야생동물병원","동물병원","26.12.3","vet","seoul/마포구","신수동"],[37.549799,126.93522,"o","사계절집 마포점","한식","26.11.30","restaurant","seoul/마포구","신수동"],[37.547003,126.934911,"o","남원 추어탕","한식","26.11.30","restaurant","seoul/마포구","신수동"],[37.552125,126.937718,"o","(주)코리아세븐 마포서강대점","편의점","26.11.24","cafe","seoul/마포구","신수동"],[37.551231,126.939274,"o","매머드커피 서강대곤자가프라자점","카페","26.11.19","cafe","seoul/마포구","신수동"],[37.549415,126.937501,"o","크리크","빵집","26.11.13","bakery","seoul/마포구","신수동"],[37.550067,126.936455,"o","사운드키친","양식","26.11.12","restaurant","seoul/마포구","신수동"],[37.544792,126.935,"o","서울야시장","한식","26.11.5","restaurant","seoul/마포구","신수동"],[37.551071,126.934411,"o","담온","반찬·즉석식품","26.10.23","side","seoul/마포구","신수동"],[37.546724,126.938743,"o","위스키 씨어터 클럽","기타 음식점","26.10.19","restaurant","seoul/마포구","신수동"],[37.545224,126.937513,"o","릴리 북스","기타 휴게음식점","26.10.16","cafe","seoul/마포구","신수동"],[37.548291,126.939043,"o","벌(BEOL)","반찬·즉석식품","26.10.12","side","seoul/마포구","신수동"],[37.549422,126.936017,"c","베르노케이크","기타 휴게음식점","26.11.13","cafe","seoul/마포구","신수동"],[37.551646,126.936754,"c","혼술바원시즌:사계절","기타 음식점","26.11.12","restaurant","seoul/마포구","신수동"],[37.552125,126.937718,"c","씨유 서강대점","편의점","26.10.29","cafe","seoul/마포구","신수동"],[37.545224,126.937513,"c","토르튜","반찬·즉석식품","26.10.15","side","seoul/마포구","신수동"]],"center":null,"gu":[],"dong":[]}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[5,2,6,2,3,5,5,3,0,4,8,1],"c":[0,1,0,0,0,1,4,1,0,2,2,0]}</script></div></section>
+<section class="band"><div class="wrap"><h2>신수동 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>13</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>4</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>2</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
   <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
   <p class="muted small listnote">최근 90일 13곳</p>
   <ol class="shops o"><li data-q="아무르야생동물병원 동물병원 동물병원 신수동 대흥로9길 30, 한결재 1층 101호 (신수동)"><time>26.12.3</time><div><b>아무르야생동물병원</b> <span class="tag t-vet">동물병원</span><small>대흥로9길 30, 한결재 1층 101호 (신수동)</small></div></li><li data-q="사계절집 마포점 한식 음식점 신수동 광성로 20, 지1층 101호, 102호 (신수동)"><time>26.11.30</time><div><b>사계절집 마포점</b> <span class="tag t-restaurant">한식</span><small>광성로 20, 지1층 101호, 102호 (신수동)</small></div></li><li data-q="남원 추어탕 한식 음식점 신수동 독막로26길 8, 1층 (신수동)"><time>26.11.30</time><div><b>남원 추어탕</b> <span class="tag t-restaurant">한식</span><small>독막로26길 8, 1층 (신수동)</small></div></li><li data-q="(주)코리아세븐 마포서강대점 편의점 카페·간편식 신수동 백범로 29, 1층 일부호 (신수동)"><time>26.11.24</time><div><b>(주)코리아세븐 마포서강대점</b> <span class="tag t-cafe">편의점</span><small>백범로 29, 1층 일부호 (신수동)</small></div></li><li data-q="매머드커피 서강대곤자가프라자점 카페 카페·간편식 신수동 백범로 35, 서강대학교 지하캠퍼스 지1층 b105-2호 (신수동)"><time>26.11.19</time><div><b>매머드커피 서강대곤자가프라자점</b> <span class="tag t-cafe">카페</span><small>백범로 35, 서강대학교 지하캠퍼스 지1층 B105-2호 (신수동)</small></div></li><li data-q="크리크 빵집 빵집 신수동 광성로4길 11, 1층 일부호 (신수동)"><time>26.11.13</time><div><b>크리크</b> <span class="tag t-bakery">빵집</span><small>광성로4길 11, 1층 일부호 (신수동)</small></div></li><li data-q="사운드키친 양식 음식점 신수동 광성로 35-26, 1,2층 (신수동)"><time>26.11.12</time><div><b>사운드키친</b> <span class="tag t-restaurant">양식</span><small>광성로 35-26, 1,2층 (신수동)</small></div></li><li data-q="톤아날로그(tone analogue) 기타 음식점 음식점 신수동 토정로17길 8, 1층 (신수동)"><time>26.11.6</time><div><b>톤아날로그(Tone analogue)</b> <span class="tag t-restaurant">기타 음식점</span><small>토정로17길 8, 1층 (신수동)</small></div></li><li data-q="서울야시장 한식 음식점 신수동 토정로 218, 1층 우측호 (신수동)"><time>26.11.5</time><div><b>서울야시장</b> <span class="tag t-restaurant">한식</span><small>토정로 218, 1층 우측호 (신수동)</small></div></li><li data-q="담온 반찬·즉석식품 반찬·떡·즉석식품 신수동 광성로 17, 상가동 제지1층 102호 (신수동, 마포 아이파크 포레)"><time>26.10.23</time><div><b>담온</b> <span class="tag t-side">반찬·즉석식품</span><small>광성로 17, 상가동 제지1층 102호 (신수동, 마포 아이파크 포레)</small></div></li><li data-q="위스키 씨어터 클럽 기타 음식점 음식점 신수동 독막로32길 10, 지층 (신수동)" hidden><time>26.10.19</time><div><b>위스키 씨어터 클럽</b> <span class="tag t-restaurant">기타 음식점</span><small>독막로32길 10, 지층 (신수동)</small></div></li><li data-q="릴리 북스 기타 휴게음식점 카페·간편식 신수동 대흥로9길 28, 1층 일부호 (신수동)" hidden><time>26.10.16</time><div><b>릴리 북스</b> <span class="tag t-cafe">기타 휴게음식점</span><small>대흥로9길 28, 1층 일부호 (신수동)</small></div></li><li data-q="벌(beol) 반찬·즉석식품 반찬·떡·즉석식품 신수동 광성로6길 36, 3층 (신수동)" hidden><time>26.10.12</time><div><b>벌(BEOL)</b> <span class="tag t-side">반찬·즉석식품</span><small>광성로6길 36, 3층 (신수동)</small></div></li></ol>
@@ -85,7 +85,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="../../assets/places.js?v=da550ac6"></script>
-<script src="../../assets/app.js?v=0ad5fb5b"></script>
+<script src="../../assets/places.js?v=11ff06f9"></script>
+<script src="../../assets/app.js?v=6e67a0d5"></script>
 </body>
 </html>

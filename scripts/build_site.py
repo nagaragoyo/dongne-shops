@@ -8,6 +8,7 @@ data/shops/*.json → 정적 사이트 (서울 전체, 구별, 동별 페이지 
 import datetime as dt
 import html
 import json
+import re
 import os
 import shutil
 import urllib.parse
@@ -29,6 +30,8 @@ GROUPS = [("food", "먹거리", ["restaurant", "cafe", "bakery", "side", "butche
           ("leisure", "건강·여가", ["fitness", "pcbang"]),
           ("pet", "반려동물", ["vet", "petgroom"])]
 GROUP_OF = {k: g for g, _, ks in GROUPS for k in ks}
+REGIONS = [("seoul", "서울특별시", "서울"), ("incheon", "인천광역시", "인천"), ("gyeonggi", "경기도", "경기")]
+REGION_SHORT = {k: sh for k, _, sh in REGIONS}
 GU_ORDER = ["종로구", "중구", "용산구", "성동구", "광진구", "동대문구", "중랑구", "성북구", "강북구", "도봉구", "노원구", "은평구", "서대문구",
             "마포구", "양천구", "강서구", "구로구", "금천구", "영등포구", "동작구", "관악구", "서초구", "강남구", "송파구", "강동구"]
 
@@ -78,21 +81,29 @@ except FileNotFoundError:
     pass
 SAMPLE = bool(state.get("sample"))
 # 처음 전체 받기가 끝나지 않은 업종이 있으면 '수집 중' 안내
-BACKFILL = (not SAMPLE) and any(
-    not (isinstance(state.get(k), dict) and state[k].get("phase_done", {}).get("open") and state[k].get("phase_done", {}).get("close"))
-    for k in IND)
+def _done(st, k):
+    return isinstance(st.get(k), dict) and st[k].get("phase_done", {}).get("open") and st[k].get("phase_done", {}).get("close")
 
+
+BACKFILL = {"seoul": (not SAMPLE) and any(not _done(state, k) for k in IND)}
+for _rk, _, _ in REGIONS[1:]:
+    BACKFILL[_rk] = any(not _done(state.get(_rk, {}), k) for k in IND)
+
+_GU_RE = re.compile(r"^\S+(시|군|구)( \S+구)?$")
 shops = []
-for ind in IND:
-    p = os.path.join(DATA, "shops", f"{ind}.json")
-    if not os.path.exists(p):
-        continue
-    for k, r in json.load(open(p, encoding="utf-8")).items():
-        if k.startswith("__") or not r.get("gu") or not r.get("dong"):
+for rk, _, _ in REGIONS:
+    for ind in IND:
+        p = os.path.join(DATA, "shops", f"{ind}.json") if rk == "seoul" else os.path.join(DATA, "shops", rk, f"{ind}.json")
+        if not os.path.exists(p):
             continue
-        r = dict(r, id=k, ind=ind, lab=label(ind, r.get("sub")), od=D(r.get("open")),
-                 cd=D(r.get("close")) if r.get("st") == "closed" else None)
-        shops.append(r)
+        for k, r in json.load(open(p, encoding="utf-8")).items():
+            if k.startswith("__") or not r.get("gu") or not r.get("dong"):
+                continue
+            if (r["gu"] not in GU_ORDER) if rk == "seoul" else not _GU_RE.match(r["gu"]):
+                continue   # 주소 해석이 어긋난 소수 기록 제외
+            r = dict(r, id=k, ind=ind, rg=rk, gp=f'{rk}/{r["gu"].replace(" ", "-")}', lab=label(ind, r.get("sub")),
+                     od=D(r.get("open")), cd=D(r.get("close")) if r.get("st") == "closed" else None)
+            shops.append(r)
 
 
 # ------------------------------------------------------------------ 재등록 걸러내기
@@ -136,12 +147,12 @@ def mark_relics(rs):
     return relic, handover
 
 
+ACTIVE = {r["rg"] for r in shops}
 RELIC, HANDOVER = mark_relics(shops)
 POPUP_DAYS = 62
 for _r in shops:
     if (_r["od"] and _r["cd"] and 0 <= (_r["cd"] - _r["od"]).days <= POPUP_DAYS) or "한시적" in (_r.get("n") or ""):
         _r["popup"] = True
-shops = [r for r in shops if r["gu"] in GU_ORDER]  # 주소 해석이 어긋난 소수 기록 제외
 POPUP = sum(1 for _r in shops if _r.get("popup"))
 
 
@@ -228,10 +239,10 @@ def mapdata(rs_open, rs_close, cap=2500):
     pts = []
     for r in rs_open[:cap]:
         if r.get("lat"):
-            pts.append([r["lat"], r["lng"], "o", r["n"], r["lab"], sd(r["od"]), r["ind"], r["gu"], r["dong"]])
+            pts.append([r["lat"], r["lng"], "o", r["n"], r["lab"], sd(r["od"]), r["ind"], r["gp"], r["dong"]])
     for r in rs_close[:cap // 2]:
         if r.get("lat"):
-            pts.append([r["lat"], r["lng"], "c", r["n"], r["lab"], sd(r["cd"]), r["ind"], r["gu"], r["dong"]])
+            pts.append([r["lat"], r["lng"], "c", r["n"], r["lab"], sd(r["cd"]), r["ind"], r["gp"], r["dong"]])
     return pts
 
 
@@ -343,7 +354,7 @@ def set_versions():
             ASSET_V[f] = "0"
 
 
-def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong="", noindex=False):
+def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong="", noindex=False, rk="seoul"):
     canon = SITE_URL + "/" + "/".join(urllib.parse.quote(p) for p in path_parts)
     a = "../" * depth
     upd = TODAY
@@ -365,20 +376,20 @@ def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong="", no
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <script type="application/json" id="groups">{jsdata({"g:" + g: ks for g, _, ks in GROUPS})}</script>
-<body class="{'home' if path_parts == ['index.html'] else ''}" data-root="{a}" data-gu="{E(gu)}" data-dong="{E(dong)}">
+<body class="{'home' if path_parts in (['index.html'], [rk, 'index.html']) else ''}" data-root="{a}" data-gu="{E(gu)}" data-dong="{E(dong)}">
 <header class="top"><div class="wrap">
   <a class="logo" href="{a}index.html"><span>동네</span> 가게 소식</a>
-  <nav class="nav"><a href="{a}index.html">서울 전체</a><a href="{a}index.html#gu">구별 보기</a><a href="{a}about.html">소개</a></nav>
+  <nav class="nav">{"".join(f'<a href="{a}{"index.html" if k == "seoul" else k + "/index.html"}">{E(sh)}</a>' for k, _, sh in REGIONS if k in ACTIVE)}<a href="{a}about.html">소개</a></nav>
 </div></header>
 <form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
   <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
   <label for="f-gu" class="or">또는</label>
-  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
   <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
   <button type="submit">보기</button>
 </div></form>
 {'<div class="notice"><div class="wrap">미리보기용 샘플 데이터입니다. 실제 가게가 아니며, 가게 이름은 모두 "샘플"로 시작합니다.</div></div>' if SAMPLE else ''}
-{'<div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>' if BACKFILL else ''}
+{f'<div class="notice"><div class="wrap">{E(REGION_SHORT.get(rk, ""))} 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>' if BACKFILL.get(rk) else ''}
 <main>
 <section class="hero"><div class="wrap">
   {crumbs}
@@ -456,6 +467,129 @@ def faq_html():
     return '<div class="faq"><h2>자주 묻는 질문</h2>' + "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in FAQ) + "</div>"
 
 
+def gname(rk, gp):
+    """화면에 보일 시·군·구 이름 (서울은 '마포구', 다른 지역은 '경기 수원시 장안구')"""
+    gu = gp.split("/", 1)[1].replace("-", " ")
+    return gu if rk == "seoul" else f"{REGION_SHORT[rk]} {gu}"
+
+
+def build_region(rk, rname, short, rs, urls, active):
+    """지역 하나(서울·인천·경기)의 첫 화면, 시·군·구 페이지, 동 페이지"""
+    home = ["index.html"] if rk == "seoul" else [rk, "index.html"]
+    hdepth = 0 if rk == "seoul" else 1
+    home_href = lambda depth: "../" * depth + ("index.html" if rk == "seoul" else f"{rk}/index.html")
+    unit = "구" if rk == "seoul" else "시·군·구"
+    by_gu = defaultdict(list)
+    for r in rs:
+        by_gu[r["gp"]].append(r)
+    order = sorted(by_gu, key=lambda g: (GU_ORDER.index(g.split("/")[1]) if rk == "seoul" and g.split("/")[1] in GU_ORDER else 99, g))
+    all_s = stats(rs)
+    gu_rows, gu_stats = [], {}
+    for gp in order:
+        s = gu_stats[gp] = stats(by_gu[gp])
+        net = len(s["o365"]) - len(s["c365"])
+        nm = gp.split("/", 1)[1].replace("-", " ")
+        gu_rows.append(f'<tr data-k=\'{E(jsdata(row_pack(by_gu[gp])))}\'><td><a href="{href(hdepth, *gp.split("/"), "index.html")}">{E(nm)}</a></td><td class="o">{len(s["o30"]):,}</td>'
+                       f'<td class="c">{len(s["c30"]):,}</td><td>{len(s["o365"]):,}</td><td>{len(s["c365"]):,}</td>'
+                       f'<td><b>{"+" if net > 0 else ""}{net:,}</b></td></tr>')
+    by_dong = defaultdict(list)
+    for r in rs:
+        by_dong[(r["gp"], r["dong"])].append(r)
+    dong_stats = {k: stats(v) for k, v in by_dong.items()}
+    cafe_top = sorted(dong_stats.items(), key=lambda kv: kv[1]["sub_o"].get("카페", 0), reverse=True)[:10]
+    hot = sorted(dong_stats.items(), key=lambda kv: len(kv[1]["o90"]) - len(kv[1]["c90"]), reverse=True)[:10]
+
+    def rank_list(items, fn):
+        li = []
+        for (gp, dong), s in items:
+            v = fn(s)
+            if v <= 0:
+                continue
+            li.append(f'<li><a href="{href(hdepth, *gp.split("/"), dong + ".html")}">{E(dong)} <small>{E(gp.split("/", 1)[1].replace("-", " "))}</small></a><b>{v:,}</b></li>')
+        return f'<ol class="rank">{"".join(li)}</ol>' if li else '<p class="muted">아직 데이터가 없습니다.</p>'
+
+    regnav = ""
+    if len(active) > 1:
+        regnav = '<nav class="regnav" aria-label="지역">' + "".join(
+            f'<a href="{"../" * hdepth}{"index.html" if k == "seoul" else k + "/index.html"}"{" aria-current=\"page\"" if k == rk else ""}>{E(sh)}</a>'
+            for k, _, sh in active) + '</nav>'
+    pts = [(r["lat"], r["lng"]) for r in rs if r.get("lat")]
+    center = [37.5550, 126.990, 11] if rk == "seoul" else None
+    o30, c30 = len(all_s["o30"]), len(all_s["c30"])
+    body = f'''{regnav}<div class="bigsearch place-search">
+    <input type="search" placeholder="동네나 구 이름을 입력하세요 (예: 망원동, 성수, 분당구)" aria-label="동네 검색" autocomplete="off">
+    <ul class="sugg" role="listbox" hidden></ul>
+  </div>
+  {lead_block(short, all_s)}
+  {figures(all_s, rs)}
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  {viz(all_s, all_s["o90"], all_s["c90"], center,
+       gu_areas=areas([(gp.split("/", 1)[1].replace("-", " "), f"{gp}/index.html", by_gu[gp], gu_stats[gp]) for gp in gu_stats]),
+       dong_areas=areas([(d, f"{gp}/{d}.html", by_dong[(gp, d)], dong_stats[(gp, d)]) for (gp, d) in dong_stats]))}
+</div></section>
+<section class="band"><div class="wrap">{shop_tabs(all_s, short)}</div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>카페가 가장 많이 생긴 동네</h2><p class="muted small">최근 1년 새로 인허가를 받은 카페 수</p>{rank_list(cafe_top, lambda s: s["sub_o"].get("카페", 0))}</div>
+  <div><h2>요즘 가게가 늘어나는 동네</h2><p class="muted small">최근 90일 개업 수 − 폐업 수</p>{rank_list(hot, lambda s: len(s["o90"]) - len(s["c90"]))}</div>
+</div></section>
+<section class="band" id="gu"><div class="wrap">
+  <h2>{unit}별 개업·폐업</h2>
+  <div class="scroll"><table><thead><tr><th>{unit}</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th><th>1년 순증감</th></tr></thead>
+  <tbody>{"".join(gu_rows)}</tbody></table></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="prose">{faq_html()}<div class="ad" id="ad-2"></div></div></div></section>'''
+    title = f"{short} 동네별 새로 생긴 가게·문 닫은 가게 | " + SITE
+    desc = (f"{rname} {unit}, 동네별로 새로 문 연 음식점·카페·빵집·미용실과 문 닫은 가게를 매일 업데이트합니다.")
+    urls.append(page(home, title, desc, f"지난 90일, {short}에 {o30:,}곳 문 열고 {c30:,}곳 문 닫아", body, hdepth, rk=rk))
+
+    for gp in order:
+        rsg = by_gu[gp]
+        s = gu_stats[gp]
+        nm = gp.split("/", 1)[1].replace("-", " ")
+        dongs = sorted({r["dong"] for r in rsg})
+        drow = []
+        for dong in sorted(dongs, key=lambda d: len(dong_stats[(gp, d)]["o365"]), reverse=True):
+            ds = dong_stats[(gp, dong)]
+            drow.append(f'<tr data-k=\'{E(jsdata(row_pack(by_dong[(gp, dong)])))}\'><td><a href="{href(0, dong + ".html")}">{E(dong)}</a></td><td class="o">{len(ds["o30"]):,}</td>'
+                        f'<td class="c">{len(ds["c30"]):,}</td><td>{len(ds["o365"]):,}</td><td>{len(ds["c365"]):,}</td></tr>')
+        crumbs = f'<p class="crumbs"><a href="{home_href(2)}">{E(short)}</a> › {E(nm)}</p>'
+        body = f'''{lead_block(nm, s)}
+  {figures(s, rsg)}
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap">{viz(s, s["o90"], s["c90"], dong_areas=areas([(d, f"{gp}/{d}.html", by_dong[(gp, d)], dong_stats[(gp, d)]) for d in dongs]))}</div></section>
+<section class="band"><div class="wrap">{shop_tabs(s, E(nm))}</div></section>
+<section class="band"><div class="wrap">
+  <h2>{E(nm)} 동네별 개업·폐업</h2>
+  <div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody>{"".join(drow)}</tbody></table></div>
+</div></section>
+<section class="band"><div class="wrap">{ind_table(s)}</div></section>'''
+        full = nm if rk == "seoul" else f"{short} {nm}"
+        urls.append(page([*gp.split("/"), "index.html"], f"{full} 새로 생긴 가게·문 닫은 가게 | {SITE}",
+                         f"{full} 동네별 신규 개업과 폐업 가게, 업종별 추이를 매일 업데이트합니다.",
+                         f"{full}, 최근 90일 개업 {len(s['o30']):,}곳 · 폐업 {len(s['c30']):,}곳", body, 2, crumbs, gu=gp, rk=rk))
+        for dong in dongs:
+            ds = dong_stats[(gp, dong)]
+            sib = "".join(f'<a href="{href(0, d + ".html")}">{E(d)}</a>' for d in dongs if d != dong)
+            crumbs = f'<p class="crumbs"><a href="{home_href(2)}">{E(short)}</a> › <a href="index.html">{E(nm)}</a> › {E(dong)}</p>'
+            body = f'''{lead_block(dong, ds)}
+  {figures(ds, by_dong[(gp, dong)])}
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap">{viz(ds, ds["o90"], ds["c90"])}</div></section>
+<section class="band"><div class="wrap">{shop_tabs(ds, E(dong), 500)}</div></section>
+<section class="band"><div class="wrap">{ind_table(ds)}
+  <div class="ad" id="ad-2"></div>
+  <h2>{E(nm)}의 다른 동네</h2><p class="sibs">{sib}</p>
+</div></section>'''
+            urls.append(page([*gp.split("/"), f"{dong}.html"], f"{dong} 새로 생긴 가게·문 닫은 가게 ({full}) | {SITE}",
+                             f"{full} {dong}에 새로 문 연 가게와 문 닫은 가게 목록, 지도, 월별 추이를 매일 업데이트합니다.",
+                             f"{dong} 새로 생긴 가게, 문 닫은 가게", body, 2, crumbs, gu=gp, dong=dong, rk=rk,
+                             noindex=len(by_dong[(gp, dong)]) < 20))
+
+
 # ------------------------------------------------------------------ 생성
 def main():
     # 이전에 만든 구·동 페이지 지우기
@@ -464,120 +598,22 @@ def main():
     for f in STATIC:
         shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))
     urls = []
-    by_gu = defaultdict(list)
-    for r in shops:
-        if r["gu"] in GU_ORDER:  # 주소 해석이 어긋난 기록(도로명이 구로 잡힌 경우)은 제외
-            by_gu[r["gu"]].append(r)
-    all_s = stats(shops)
-    # 동네 찾기용 구·동 목록
-    places = {gu: sorted({r["dong"] for r in by_gu[gu]}) for gu in sorted(by_gu, key=lambda g: GU_ORDER.index(g) if g in GU_ORDER else 99)}
+    # 동네 찾기용 구·동 목록 (모든 지역)
+    places, names = {}, {}
+    for rk, rname, short in REGIONS:
+        rs = [r for r in shops if r["rg"] == rk]
+        for gp in sorted({r["gp"] for r in rs}, key=lambda g: (GU_ORDER.index(g.split("/")[1]) if rk == "seoul" and g.split("/")[1] in GU_ORDER else 99, g)):
+            places[gp] = sorted({r["dong"] for r in rs if r["gp"] == gp})
+            names[gp] = gname(rk, gp)
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-    open(os.path.join(OUT, "assets", "places.js"), "w", encoding="utf-8").write("window.PLACES=" + jsdata(places) + ";\n")
-
+    open(os.path.join(OUT, "assets", "places.js"), "w", encoding="utf-8").write(
+        "window.PLACES=" + jsdata(places) + ";window.PLACE_NAMES=" + jsdata(names) + ";\n")
     set_versions()
-
-    # 구별 표
-    gu_rows, gu_stats = [], {}
-    for gu in sorted(by_gu, key=lambda g: GU_ORDER.index(g) if g in GU_ORDER else 99):
-        s = gu_stats[gu] = stats(by_gu[gu])
-        net = len(s["o365"]) - len(s["c365"])
-        gu_rows.append(f'<tr data-k=\'{E(jsdata(row_pack(by_gu[gu])))}\'><td><a href="{href(0, "seoul", gu, "index.html")}">{E(gu)}</a></td><td class="o">{len(s["o30"]):,}</td>'
-                       f'<td class="c">{len(s["c30"]):,}</td><td>{len(s["o365"]):,}</td><td>{len(s["c365"]):,}</td>'
-                       f'<td><b>{"+" if net > 0 else ""}{net:,}</b></td></tr>')
-
-    # 동 순위 (카페, 요즘 뜨는 동네)
-    by_dong = defaultdict(list)
-    for r in shops:
-        by_dong[(r["gu"], r["dong"])].append(r)
-    dong_stats = {k: stats(v) for k, v in by_dong.items()}
-    cafe_top = sorted(dong_stats.items(), key=lambda kv: kv[1]["sub_o"].get("카페", 0), reverse=True)[:10]
-    hot = sorted(dong_stats.items(), key=lambda kv: len(kv[1]["o90"]) - len(kv[1]["c90"]), reverse=True)[:10]
-
-    def rank_list(items, fn):
-        li = []
-        for (gu, dong), s in items:
-            v = fn(s)
-            if v <= 0:
-                continue
-            li.append(f'<li><a href="{href(0, "seoul", gu, dong + ".html")}">{E(dong)} <small>{E(gu)}</small></a><b>{v:,}</b></li>')
-        return f'<ol class="rank">{"".join(li)}</ol>' if li else '<p class="muted">아직 데이터가 없습니다.</p>'
-
-    o30, c30 = len(all_s["o30"]), len(all_s["c30"])
-    body = f'''<div class="bigsearch place-search">
-    <input type="search" placeholder="동네나 구 이름을 입력하세요 (예: 망원동, 성수, 강남구)" aria-label="동네 검색" autocomplete="off">
-    <ul class="sugg" role="listbox" hidden></ul>
-  </div>
-  {lead_block("서울", all_s)}
-  {figures(all_s, shops)}
-  <div class="ad" id="ad-1"></div>
-</div></section>
-<section class="band"><div class="wrap">
-  {viz(all_s, all_s["o90"], all_s["c90"], [37.5550, 126.990, 11],
-       gu_areas=areas([(g, f"seoul/{g}/index.html", by_gu[g], gu_stats[g]) for g in gu_stats]),
-       dong_areas=areas([(d, f"seoul/{g}/{d}.html", by_dong[(g, d)], dong_stats[(g, d)]) for (g, d) in dong_stats]))}
-</div></section>
-<section class="band"><div class="wrap">{shop_tabs(all_s, "서울")}</div></section>
-<section class="band"><div class="wrap two">
-  <div><h2>카페가 가장 많이 생긴 동네</h2><p class="muted small">최근 1년 새로 인허가를 받은 카페 수</p>{rank_list(cafe_top, lambda s: s["sub_o"].get("카페", 0))}</div>
-  <div><h2>요즘 가게가 늘어나는 동네</h2><p class="muted small">최근 90일 개업 수 − 폐업 수</p>{rank_list(hot, lambda s: len(s["o90"]) - len(s["c90"]))}</div>
-</div></section>
-<section class="band" id="gu"><div class="wrap">
-  <h2>구별 개업·폐업</h2>
-  <div class="scroll"><table><thead><tr><th>구</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th><th>1년 순증감</th></tr></thead>
-  <tbody>{"".join(gu_rows)}</tbody></table></div>
-</div></section>
-<section class="band"><div class="wrap"><div class="prose">{faq_html()}<div class="ad" id="ad-2"></div></div></div></section>'''
-    urls.append(page(["index.html"], "서울 동네별 새로 생긴 가게·문 닫은 가게 | " + SITE,
-                     "서울 25개 구, 동네별로 새로 문 연 음식점·카페·빵집·미용실과 문 닫은 가게를 매일 업데이트합니다.",
-                     f"지난 90일, 서울에 {o30:,}곳 문 열고 {c30:,}곳 문 닫아", body, 0))
-
-    # 구 페이지
-    for gu, rs in by_gu.items():
-        s = gu_stats[gu]
-        dongs = sorted({r["dong"] for r in rs})
-        drow = []
-        for dong in sorted(dongs, key=lambda d: len(dong_stats[(gu, d)]["o365"]), reverse=True):
-            ds = dong_stats[(gu, dong)]
-            drow.append(f'<tr data-k=\'{E(jsdata(row_pack(by_dong[(gu, dong)])))}\'><td><a href="{href(0, dong + ".html")}">{E(dong)}</a></td><td class="o">{len(ds["o30"]):,}</td>'
-                        f'<td class="c">{len(ds["c30"]):,}</td><td>{len(ds["o365"]):,}</td><td>{len(ds["c365"]):,}</td></tr>')
-        crumbs = f'<p class="crumbs"><a href="../../index.html">서울</a> › {E(gu)}</p>'
-        body = f'''{lead_block(gu, s)}
-  {figures(s, rs)}
-  <div class="ad" id="ad-1"></div>
-</div></section>
-<section class="band"><div class="wrap">{viz(s, s["o90"], s["c90"], dong_areas=areas([(d, f"seoul/{gu}/{d}.html", by_dong[(gu, d)], dong_stats[(gu, d)]) for d in dongs]))}</div></section>
-<section class="band"><div class="wrap">{shop_tabs(s, E(gu))}</div></section>
-<section class="band"><div class="wrap">
-  <h2>{E(gu)} 동네별 개업·폐업</h2>
-  <div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody>{"".join(drow)}</tbody></table></div>
-</div></section>
-<section class="band"><div class="wrap">{ind_table(s)}</div></section>'''
-        urls.append(page(["seoul", gu, "index.html"], f"{gu} 새로 생긴 가게·문 닫은 가게 | {SITE}",
-                         f"{gu} 동네별 신규 개업과 폐업 가게, 업종별 추이를 매일 업데이트합니다.",
-                         f"{gu}, 최근 90일 개업 {len(s['o30']):,}곳 · 폐업 {len(s['c30']):,}곳", body, 2, crumbs, gu=gu))
-
-        # 동 페이지
-        for dong in dongs:
-            ds = dong_stats[(gu, dong)]
-            sib = "".join(f'<a href="{href(0, d + ".html")}">{E(d)}</a>' for d in dongs if d != dong)
-            crumbs = f'<p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">{E(gu)}</a> › {E(dong)}</p>'
-            body = f'''{lead_block(dong, ds)}
-  {figures(ds, by_dong[(gu, dong)])}
-  <div class="ad" id="ad-1"></div>
-</div></section>
-<section class="band"><div class="wrap">{viz(ds, ds["o90"], ds["c90"])}</div></section>
-<section class="band"><div class="wrap">{shop_tabs(ds, E(dong), 500)}</div></section>
-<section class="band"><div class="wrap">{ind_table(ds)}
-  <div class="ad" id="ad-2"></div>
-  <h2>{E(gu)}의 다른 동네</h2><p class="sibs">{sib}</p>
-</div></section>'''
-            urls.append(page(["seoul", gu, f"{dong}.html"], f"{dong} 새로 생긴 가게·문 닫은 가게 ({gu}) | {SITE}",
-                             f"{gu} {dong}에 새로 문 연 가게와 문 닫은 가게 목록, 지도, 월별 추이를 매일 업데이트합니다.",
-                             f"{dong} 새로 생긴 가게, 문 닫은 가게", body, 2, crumbs, gu=gu, dong=dong,
-                             noindex=len(by_dong[(gu, dong)]) < 20))
-
+    active = [(rk, rname, short) for rk, rname, short in REGIONS if any(r["rg"] == rk for r in shops)]
+    for rk, rname, short in active:
+        build_region(rk, rname, short, [r for r in shops if r["rg"] == rk], urls, active)
     # 소개, 개인정보처리방침
-    about = '''<p class="lead">구청 인허가 공공데이터로 서울 동네의 가게 변화를 매일 보여줍니다.</p>
+    about = '''<p class="lead">구청 인허가 공공데이터로 서울·수도권 동네의 가게 변화를 매일 보여줍니다.</p>
 </div></section>
 <section class="band"><div class="wrap"><div class="prose">
   <h2>무엇을 보여주나요</h2>

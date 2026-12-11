@@ -12,24 +12,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=720c8e85">
+<link rel="stylesheet" href="../../assets/style.css?v=66dbf76c">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
-<body class="" data-root="../../" data-gu="서대문구" data-dong="홍제동">
+<body class="" data-root="../../" data-gu="seoul/서대문구" data-dong="홍제동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
-  <nav class="nav"><a href="../../index.html">서울 전체</a><a href="../../index.html#gu">구별 보기</a><a href="../../about.html">소개</a></nav>
+  <nav class="nav"><a href="../../index.html">서울</a><a href="../../about.html">소개</a></nav>
 </div></header>
 <form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
   <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
   <label for="f-gu" class="or">또는</label>
-  <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
   <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
   <button type="submit">보기</button>
 </div></form>
 
-<div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>
+<div class="notice"><div class="wrap">서울 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>
 <main>
 <section class="hero"><div class="wrap">
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">서대문구</a> › 홍제동</p>
@@ -53,9 +53,9 @@
   <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{"pts":[[37.591427,126.946715,"o","카리스바버샵 (CHARIS BARBERSHOP)","이발소","26.12.2","barber","서대문구","홍제동"],[37.591396,126.94248,"o","주식회사 월드푸드","반찬·즉석식품","26.12.1","side","서대문구","홍제동"],[37.589505,126.941827,"o","서광푸드","한식","26.11.20","restaurant","서대문구","홍제동"],[37.588813,126.943373,"o","다정다감","한식","26.11.2","restaurant","서대문구","홍제동"],[37.592056,126.946332,"o","홍제천","기타 음식점","26.10.29","restaurant","서대문구","홍제동"],[37.585647,126.946317,"o","지구가웃는채식","반찬·즉석식품","26.10.29","side","서대문구","홍제동"],[37.587184,126.944216,"o","빵호 베이커리","빵집","26.10.20","bakery","서대문구","홍제동"],[37.59107,126.94347,"o","피어나케어","피부관리","26.10.13","beauty","서대문구","홍제동"],[37.589317,126.942851,"o","밀담","기타 휴게음식점","26.10.2","cafe","서대문구","홍제동"],[37.589599,126.945614,"o","뚜또베네 젤라또","기타 음식점","26.9.30","restaurant","서대문구","홍제동"],[37.597275,126.949131,"o","이에(ie)","일식","26.9.29","restaurant","서대문구","홍제동"],[37.596839,126.948387,"c","기룡동 소머리국밥","한식","26.12.8","restaurant","서대문구","홍제동"],[37.593844,126.950069,"c","반려동물미용실 언니네","반려동물 미용","26.11.26","petgroom","서대문구","홍제동"],[37.586248,126.944339,"c","샤르망","미용실","26.11.24","beauty","서대문구","홍제동"],[37.592056,126.946332,"c","홍제천포차","정종/대포집/소주방","26.10.6","restaurant","서대문구","홍제동"],[37.59675,126.948682,"c","피어나케어샾","피부관리","26.10.6","beauty","서대문구","홍제동"],[37.586285,126.935815,"c","헤이드카페","기타 음식점","26.10.1","restaurant","서대문구","홍제동"]],"center":null,"gu":[],"dong":[]}</script>
-<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[8,9,7,8,3,4,5,5,2,6,3,2],"c":[3,1,1,1,2,2,4,0,0,3,2,1]}</script></div></section>
-<section class="band"><div class="wrap"><h2>홍제동 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>13</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>6</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>10</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
+<script type="application/json" id="mapdata">{"pts":[[37.591427,126.946715,"o","카리스바버샵 (CHARIS BARBERSHOP)","이발소","26.12.2","barber","seoul/서대문구","홍제동"],[37.591396,126.94248,"o","주식회사 월드푸드","반찬·즉석식품","26.12.1","side","seoul/서대문구","홍제동"],[37.589505,126.941827,"o","서광푸드","한식","26.11.20","restaurant","seoul/서대문구","홍제동"],[37.588813,126.943373,"o","다정다감","한식","26.11.2","restaurant","seoul/서대문구","홍제동"],[37.592056,126.946332,"o","홍제천","기타 음식점","26.10.29","restaurant","seoul/서대문구","홍제동"],[37.585647,126.946317,"o","지구가웃는채식","반찬·즉석식품","26.10.29","side","seoul/서대문구","홍제동"],[37.587184,126.944216,"o","빵호 베이커리","빵집","26.10.20","bakery","seoul/서대문구","홍제동"],[37.59107,126.94347,"o","피어나케어","피부관리","26.10.13","beauty","seoul/서대문구","홍제동"],[37.589317,126.942851,"o","밀담","기타 휴게음식점","26.10.2","cafe","seoul/서대문구","홍제동"],[37.589599,126.945614,"o","뚜또베네 젤라또","기타 음식점","26.9.30","restaurant","seoul/서대문구","홍제동"],[37.597275,126.949131,"o","이에(ie)","일식","26.9.29","restaurant","seoul/서대문구","홍제동"],[37.593844,126.950069,"c","반려동물미용실 언니네","반려동물 미용","26.11.26","petgroom","seoul/서대문구","홍제동"],[37.592056,126.946332,"c","홍제천포차","정종/대포집/소주방","26.10.6","restaurant","seoul/서대문구","홍제동"],[37.59675,126.948682,"c","피어나케어샾","피부관리","26.10.6","beauty","seoul/서대문구","홍제동"]],"center":null,"gu":[],"dong":[]}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[6,9,7,8,3,4,5,5,2,6,3,2],"c":[3,1,1,1,2,2,4,0,0,2,1,0]}</script></div></section>
+<section class="band"><div class="wrap"><h2>홍제동 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>13</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>3</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>10</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
   <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
   <p class="muted small listnote">최근 90일 13곳</p>
   <ol class="shops o"><li data-q="카리스바버샵 (charis barbershop) 이발소 이발소 홍제동 세무서7길 6-2, 1층 (홍제동)"><time>26.12.2</time><div><b>카리스바버샵 (CHARIS BARBERSHOP)</b> <span class="tag t-barber">이발소</span><small>세무서7길 6-2, 1층 (홍제동)</small></div></li><li data-q="주식회사 월드푸드 반찬·즉석식품 반찬·떡·즉석식품 홍제동 통일로 484, 롯데슈퍼 유진점 1층 일부호 (홍제동)"><time>26.12.1</time><div><b>주식회사 월드푸드</b> <span class="tag t-side">반찬·즉석식품</span><small>통일로 484, 롯데슈퍼 유진점 1층 일부호 (홍제동)</small></div></li><li data-q="서광푸드 한식 음식점 홍제동 통일로39길 22-42, 1층 (홍제동)"><time>26.11.20</time><div><b>서광푸드</b> <span class="tag t-restaurant">한식</span><small>통일로39길 22-42, 1층 (홍제동)</small></div></li><li data-q="주식회사 프런트워스 정육점 정육점 홍제동 세검정로 74, 1층 1호 (홍제동)"><time>26.11.12</time><div><b>주식회사 프런트워스</b> <span class="tag t-butcher">정육점</span><small>세검정로 74, 1층 1호 (홍제동)</small></div></li><li data-q="다정다감 한식 음식점 홍제동 통일로39가길 12, 1층 (홍제동)"><time>26.11.2</time><div><b>다정다감</b> <span class="tag t-restaurant">한식</span><small>통일로39가길 12, 1층 (홍제동)</small></div></li><li data-q="홍제천 기타 음식점 음식점 홍제동 세검정로 46, 1층 13호 (홍제동)"><time>26.10.29</time><div><b>홍제천</b> <span class="tag t-restaurant">기타 음식점</span><small>세검정로 46, 1층 13호 (홍제동)</small></div></li><li data-q="지구가웃는채식 반찬·즉석식품 반찬·떡·즉석식품 홍제동 모래내로 464, 1층 계단 우측 105호 (홍제동)"><time>26.10.29</time><div><b>지구가웃는채식</b> <span class="tag t-side">반찬·즉석식품</span><small>모래내로 464, 1층 계단 우측 105호 (홍제동)</small></div></li><li data-q="빵호 베이커리 빵집 빵집 홍제동 통일로37길 23, 1층 (홍제동)"><time>26.10.20</time><div><b>빵호 베이커리</b> <span class="tag t-bakery">빵집</span><small>통일로37길 23, 1층 (홍제동)</small></div></li><li data-q="피어나케어 피부관리 미용실·뷰티 홍제동 인왕시장길 18, 인왕시장 2층 202호 (홍제동)"><time>26.10.13</time><div><b>피어나케어</b> <span class="tag t-beauty">피부관리</span><small>인왕시장길 18, 인왕시장 2층 202호 (홍제동)</small></div></li><li data-q="더올가 서대문 홍제점 피부관리 미용실·뷰티 홍제동 통일로 339, 상가121동 지1층 112호 (홍제동, 서대문푸르지오센트럴파크아파트)"><time>26.10.12</time><div><b>더올가 서대문 홍제점</b> <span class="tag t-beauty">피부관리</span><small>통일로 339, 상가121동 지1층 112호 (홍제동, 서대문푸르지오센트럴파크아파트)</small></div></li><li data-q="밀담 기타 휴게음식점 카페·간편식 홍제동 통일로39가길 30, 해명빌딩 1층 (홍제동)" hidden><time>26.10.2</time><div><b>밀담</b> <span class="tag t-cafe">기타 휴게음식점</span><small>통일로39가길 30, 해명빌딩 1층 (홍제동)</small></div></li><li data-q="뚜또베네 젤라또 기타 음식점 음식점 홍제동 세무서길 33, 1층 (홍제동)" hidden><time>26.9.30</time><div><b>뚜또베네 젤라또</b> <span class="tag t-restaurant">기타 음식점</span><small>세무서길 33, 1층 (홍제동)</small></div></li><li data-q="이에(ie) 일식 음식점 홍제동 간호대로2길 16, 지층 (홍제동)" hidden><time>26.9.29</time><div><b>이에(ie)</b> <span class="tag t-restaurant">일식</span><small>간호대로2길 16, 지층 (홍제동)</small></div></li></ol>
@@ -85,7 +85,7 @@
   <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="../../assets/places.js?v=da550ac6"></script>
-<script src="../../assets/app.js?v=0ad5fb5b"></script>
+<script src="../../assets/places.js?v=11ff06f9"></script>
+<script src="../../assets/app.js?v=6e67a0d5"></script>
 </body>
 </html>

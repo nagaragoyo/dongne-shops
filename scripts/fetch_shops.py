@@ -32,6 +32,9 @@ def out_of_time():
 ROWS = 100                               # API 최대값
 BASE = "https://apis.data.go.kr/1741000"
 
+# 지역: 서울을 먼저 다 받은 업종부터 인천·경기를 이어서 받음
+REGIONS = [("seoul", "서울특별시"), ("incheon", "인천광역시"), ("gyeonggi", "경기도")]
+
 INDUSTRIES = {
     "restaurant": ("general_restaurants", "음식점"),
     "cafe": ("rest_cafes", "카페·간편식"),
@@ -95,10 +98,21 @@ def call(path, params, key):
 
 
 # ------------------------------------------------------------------ 가공
-def parse_dong(jibun, road):
+def split_region(addr, prefix):
+    """'경기도 수원시 장안구 ...' -> ('수원시 장안구', 남은 토큰 시작 위치)"""
+    t = addr.split()
+    if len(t) < 2 or t[0] != prefix:
+        return "", 0
+    if t[1].endswith("시") and len(t) > 2 and t[2].endswith("구") and prefix != "서울특별시":
+        return t[1] + " " + t[2], 3
+    return t[1], 2
+
+
+def parse_dong(jibun, road, prefix="서울특별시"):
     t = (jibun or "").split()
-    if len(t) >= 3 and t[2][-1] in "동가리로" and not t[2][0].isdigit():
-        return t[2]
+    _, i = split_region(jibun or "", prefix)
+    if i and len(t) > i and t[i][-1] in "동가리로읍면" and not t[i][0].isdigit():
+        return t[i]
     if road and "(" in road:
         inside = road[road.rfind("(") + 1:].rstrip(")")
         first = inside.split(",")[0].strip()
@@ -115,7 +129,7 @@ def to_latlng(x, y):
     if not _TF or x == 0 or y == 0:
         return None, None
     lng, lat = _TF.transform(x, y)
-    if not (37.4 < lat < 37.72 and 126.7 < lng < 127.25):
+    if not (33 < lat < 39 and 124 < lng < 132):
         return None, None
     return round(lat, 6), round(lng, 6)
 
@@ -131,19 +145,18 @@ def status_of(it):
     return "open"
 
 
-def record(it):
+def record(it, prefix="서울특별시"):
     road, jibun = it.get("ROAD_NM_ADDR") or "", it.get("LOTNO_ADDR") or ""
     addr = road or jibun
-    if not addr.startswith("서울특별시"):
+    if not addr.startswith(prefix):
         return None
-    parts = addr.split()
-    gu = parts[1] if len(parts) > 1 else ""
+    gu, _ = split_region(addr, prefix)
     lat, lng = to_latlng(it.get("CRD_INFO_X"), it.get("CRD_INFO_Y"))
     sub = (it.get("SNTTN_BZSTAT_NM") or it.get("BZSTAT_SE_NM") or "").strip()
     return {
         "n": (it.get("BPLC_NM") or "").strip(),
         "gu": gu,
-        "dong": parse_dong(jibun, road),
+        "dong": parse_dong(jibun, road, prefix),
         "addr": road or jibun,
         "open": (it.get("LCPMT_YMD") or "").replace("-", "")[:8],
         "close": (it.get("CLSBIZ_YMD") or "").replace("-", "")[:8],
@@ -171,9 +184,10 @@ def save(path, obj):
     os.replace(tmp, path)
 
 
-def run_industry(key_name, path, store, st, key):
+def run_industry(key_name, path, store, st, key, prefix="서울특별시", max_calls=None):
     calls = 0
-    seoul = {"cond[ROAD_NM_ADDR::LIKE]": "서울특별시"}
+    MAX_CALLS = max_calls if max_calls is not None else globals()["MAX_CALLS"]
+    seoul = {"cond[ROAD_NM_ADDR::LIKE]": prefix}
     phases = [
         ("open", {**seoul, "cond[LCPMT_YMD::GTE]": SINCE}),
         ("close", {**seoul, "cond[DAT_UPDT_PNT::GTE]": SINCE + "000000", "cond[SALS_STTS_CD::EQ]": "03"}),
@@ -191,7 +205,7 @@ def run_industry(key_name, path, store, st, key):
             if calls == 1 or calls % 25 == 0:
                 print(f"    {key_name}/{name}: {page}쪽 / 전체 {total}건, 응답 {time.time() - t0:.1f}초", flush=True)
             for it in items:
-                rec = record(it)
+                rec = record(it, prefix)
                 if rec and it.get("MNG_NO"):
                     store[it["MNG_NO"]] = rec
                     added += 1
@@ -214,7 +228,7 @@ def run_industry(key_name, path, store, st, key):
         items, total = call(path, {**seoul, "cond[DAT_UPDT_PNT::GTE]": since, "pageNo": page}, key)
         calls += 1
         for it in items:
-            rec = record(it)
+            rec = record(it, prefix)
             if rec and it.get("MNG_NO"):
                 if rec["open"] >= SINCE or rec["st"] != "open" or it["MNG_NO"] in store:
                     store[it["MNG_NO"]] = rec
@@ -240,14 +254,32 @@ def main():
             store = {}
         st = state.setdefault(k, {})
         _DEADLINE[0] = time.time() + TIME_BUDGET / len(INDUSTRIES)   # 업종별로 시간 나눠 쓰기
+        used = 0
         try:
-            calls, added = run_industry(k, path, store, st, key)
-            print(f"  ✓ {label}: 호출 {calls}회, 갱신 {added}건, 누적 {len(store)}곳", flush=True)
+            used, added = run_industry(k, path, store, st, key)
+            print(f"  ✓ {label}: 호출 {used}회, 갱신 {added}건, 누적 {len(store)}곳", flush=True)
         except Exception as e:
             msg = f"{label}: {type(e).__name__}: {e}"
             print(f"  ✗ {msg}", flush=True)
             errors.append(msg)
         save(sp, store)
+        # 서울 첫 수집이 끝난 업종은 남은 호출로 인천·경기를 받음
+        seoul_done = st.get("phase_done", {}).get("open") and st.get("phase_done", {}).get("close")
+        for rk, prefix in REGIONS[1:]:
+            if not seoul_done or used >= MAX_CALLS or out_of_time():
+                break
+            rp = os.path.join(DATA, "shops", rk, f"{k}.json")
+            rstore = load(rp, {})
+            rst = state.setdefault(rk, {}).setdefault(k, {})
+            try:
+                c, added = run_industry(k, path, rstore, rst, key, prefix, MAX_CALLS - used)
+                used += c
+                print(f"  ✓ {label}({prefix}): 호출 {c}회, 갱신 {added}건, 누적 {len(rstore)}곳", flush=True)
+            except Exception as e:
+                msg = f"{label}({prefix}): {type(e).__name__}: {e}"
+                print(f"  ✗ {msg}", flush=True)
+                errors.append(msg)
+            save(rp, rstore)
     state["errors"] = errors
     state["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     state.pop("sample", None)

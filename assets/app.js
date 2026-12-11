@@ -5,15 +5,19 @@ const GRP = (() => { try { return JSON.parse(document.getElementById('groups').t
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const ROOT = document.body.dataset.root || '';
   const enc = s => encodeURIComponent(s);
-  const dongUrl = (gu, dong) => `${ROOT}seoul/${enc(gu)}/${enc(dong)}.html`;
-  const guUrl = gu => `${ROOT}seoul/${enc(gu)}/index.html`;
+  // gu 자리에는 '지역/시군구' 경로(seoul/마포구, gyeonggi/수원시-장안구)가 들어옴
+  const gpath = gp => gp.split('/').map(enc).join('/');
+  const dongUrl = (gp, dong) => `${ROOT}${gpath(gp)}/${enc(dong)}.html`;
+  const guUrl = gp => `${ROOT}${gpath(gp)}/index.html`;
+  const NAMES = window.PLACE_NAMES || {};
+  const nm = gp => NAMES[gp] || gp.split('/').pop().replace(/-/g, ' ');
 
   // 동네 검색 (자동완성): 구·동 이름 일부만 입력해도 찾음
   const norm = t => (t || '').replace(/\s+/g, '').toLowerCase();
   const INDEX = [];
   for (const [gu, dongs] of Object.entries(window.PLACES || {})) {
-    INDEX.push({ label: gu, sub: '구 전체', url: () => guUrl(gu), key: norm(gu) });
-    for (const d of dongs) INDEX.push({ label: d, sub: gu, url: () => dongUrl(gu, d), key: norm(d + gu) });
+    INDEX.push({ label: nm(gu), sub: '전체', url: () => guUrl(gu), key: norm(nm(gu)) });
+    for (const d of dongs) INDEX.push({ label: d, sub: nm(gu), url: () => dongUrl(gu, d), key: norm(d + nm(gu)) });
   }
   document.querySelectorAll('.place-search').forEach(box => {
     const inp = box.querySelector('input'), ul = box.querySelector('.sugg');
@@ -81,9 +85,9 @@ const GRP = (() => { try { return JSON.parse(document.getElementById('groups').t
   const P = window.PLACES || {}, fGu = document.getElementById('f-gu'), fDong = document.getElementById('f-dong'), finder = document.getElementById('finder');
   if (fGu && fDong) {
     const opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
-    for (const gu of Object.keys(P)) fGu.append(opt(gu, gu));
+    for (const gu of Object.keys(P)) fGu.append(opt(gu, nm(gu)));
     const fillDong = () => {
-      fDong.innerHTML = ''; fDong.append(opt('', fGu.value ? `${fGu.value} 전체` : '동 선택'));
+      fDong.innerHTML = ''; fDong.append(opt('', fGu.value ? `${nm(fGu.value)} 전체` : '동 선택'));
       for (const d of P[fGu.value] || []) fDong.append(opt(d, d));
       fDong.disabled = !fGu.value;
     };

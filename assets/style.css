@@ -164,3 +164,6 @@ td.bar.c{background-image:linear-gradient(to left,rgba(232,124,104,.18) var(--w)
 .indsub{margin-top:8px;padding:8px 0 0 12px;border-left:3px solid var(--sign)}
 .indsub button{font-size:13px;min-height:34px;border-color:var(--rule)}
 .indtop button{font-size:15px}
+.regnav{display:flex;gap:8px;margin:0 0 14px}
+.regnav a{font-weight:800;padding:6px 16px;border:1.5px solid var(--ink);border-radius:20px;text-decoration:none;color:var(--ink)}
+.regnav a[aria-current=page]{background:var(--sign);border-color:var(--sign);color:#1d1b16}
