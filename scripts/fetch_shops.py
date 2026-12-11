@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 SINCE = "20250101"                       # 이 날짜 이후의 개업·폐업만 다룸
 MAX_CALLS = int(os.environ.get("MAX_CALLS", "200"))   # 업종별 1회 실행 호출 한도 (하루 2회 실행 → 400 < 500)
-TIME_BUDGET = int(os.environ.get("TIME_BUDGET", "1200"))   # 실행 1회 최대 시간(초). 넘으면 저장하고 다음 실행에서 이어받음
+TIME_BUDGET = int(os.environ.get("TIME_BUDGET", "2700"))   # 실행 1회 최대 시간(초). 넘으면 저장하고 다음 실행에서 이어받음
 _DEADLINE = [time.time() + TIME_BUDGET]   # 업종마다 main()에서 다시 정함
 
 
@@ -37,6 +37,16 @@ INDUSTRIES = {
     "cafe": ("rest_cafes", "카페·간편식"),
     "bakery": ("bakeries", "빵집"),
     "beauty": ("beauty_salons", "미용실·뷰티"),
+    "side": ("instant_food_processors", "반찬·떡·즉석식품"),
+    "butcher": ("livestock_retail", "정육점"),
+    "laundry": ("laundries", "세탁소"),
+    "barber": ("barber_shops", "이발소"),
+    "pharmacy": ("pharmacies", "약국"),
+    "optical": ("optical_shops", "안경점"),
+    "fitness": ("fitness_centers", "헬스장"),
+    "vet": ("animal_hospitals", "동물병원"),
+    "petgroom": ("pet_grooming", "반려동물 미용"),
+    "pcbang": ("pc_bangs", "PC방"),
 }
 
 try:

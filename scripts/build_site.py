@@ -19,7 +19,9 @@ SITE_URL = (os.environ.get("SITE_URL") or "https://example.com").rstrip("/")
 SITE = "동네 가게 소식"
 E = html.escape
 TODAY = dt.date.today()
-IND = {"restaurant": "음식점", "cafe": "카페·간편식", "bakery": "빵집", "beauty": "미용실·뷰티"}
+IND = {"restaurant": "음식점", "cafe": "카페·간편식", "bakery": "빵집", "beauty": "미용실·뷰티",
+       "side": "반찬·떡·즉석식품", "butcher": "정육점", "laundry": "세탁소", "barber": "이발소", "pharmacy": "약국",
+       "optical": "안경점", "fitness": "헬스장", "vet": "동물병원", "petgroom": "반려동물 미용", "pcbang": "PC방"}
 GU_ORDER = ["종로구", "중구", "용산구", "성동구", "광진구", "동대문구", "중랑구", "성북구", "강북구", "도봉구", "노원구", "은평구", "서대문구",
             "마포구", "양천구", "강서구", "구로구", "금천구", "영등포구", "동작구", "관악구", "서초구", "강남구", "송파구", "강동구"]
 
@@ -52,6 +54,10 @@ def label(ind, sub):
         return {"중국식": "중식", "경양식": "양식", "호프/통닭": "호프·치킨", "기타": "기타 음식점"}.get(s, s or "기타 음식점")
     if ind == "bakery":
         return "빵집"
+    if ind == "side":
+        return "반찬·즉석식품"
+    if ind in ("butcher", "laundry", "barber", "pharmacy", "optical", "fitness", "vet", "petgroom", "pcbang"):
+        return IND[ind]
     if ind == "beauty":
         return {"일반미용업": "미용실", "네일미용업": "네일", "피부미용업": "피부관리", "화장ㆍ분장 미용업": "메이크업",
                 "종합미용업": "종합미용"}.get(s, s or "미용")
@@ -66,8 +72,8 @@ except FileNotFoundError:
 SAMPLE = bool(state.get("sample"))
 # 처음 전체 받기가 끝나지 않은 업종이 있으면 '수집 중' 안내
 BACKFILL = (not SAMPLE) and any(
-    not (isinstance(v, dict) and v.get("phase_done", {}).get("open") and v.get("phase_done", {}).get("close"))
-    for k, v in state.items() if k in IND)
+    not (isinstance(state.get(k), dict) and state[k].get("phase_done", {}).get("open") and state[k].get("phase_done", {}).get("close"))
+    for k in IND)
 
 shops = []
 for ind in IND:
@@ -333,7 +339,7 @@ def viz(s, rs_open, rs_close, center=None):
   <div><div class="mapbar">
     <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
     <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
-    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option></select>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option>{"".join(f'<option value="{k}">{E(v)}</option>' for k, v in IND.items())}</select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
@@ -347,7 +353,7 @@ FAQ = [
     ("개업일과 폐업일은 어떻게 정하나요?", "구청에 영업 인허가를 받은 날짜와 폐업 신고를 한 날짜를 씁니다. 실제로 문을 연 날이나 마지막 영업일과는 며칠에서 몇 주 차이가 날 수 있습니다."),
     ("데이터는 얼마나 자주 바뀌나요?", "공공데이터포털이 매일 갱신하며, 보통 이틀 전 기준입니다. 이 사이트도 매일 자동으로 다시 만들어집니다."),
     ("오래된 가게가 새로 생긴 가게로 나와요.", "주인이 바뀌거나 업종을 바꾸면 구청에 인허가를 새로 받기 때문에 서류상 새 가게가 됩니다. 같은 주소, 같은 이름으로 예전 기록이 있으면 새로 생긴 가게로 세지 않도록 걸러내지만, 이름이 조금 바뀌었거나 예전 기록이 공개 데이터에 없으면 걸러지지 않을 수 있습니다."),
-    ("어떤 업종을 다루나요?", "음식점, 카페와 간편식(휴게음식점), 빵집, 미용실·네일 같은 미용업을 다룹니다. 손님이 찾아가는 매장 위주로 고른 업종입니다."),
+    ("어떤 업종을 다루나요?", "음식점, 카페와 간편식, 빵집, 미용실·네일, 반찬가게·떡집 같은 즉석식품, 정육점, 세탁소, 이발소, 약국, 안경점, 헬스장, 동물병원, 반려동물 미용, PC방을 다룹니다. 꽃집이나 옷가게처럼 구청 인허가가 필요 없는 업종은 공공데이터에 없어 다루지 못합니다."),
 ]
 
 
@@ -478,7 +484,7 @@ def main():
 </div></section>
 <section class="band"><div class="wrap"><div class="prose">
   <h2>무엇을 보여주나요</h2>
-  <p>행정안전부가 공공데이터포털로 공개하는 지방행정 인허가 데이터 가운데 일반음식점, 휴게음식점, 제과점, 미용업 정보를 모아 동네별로 정리합니다. 새로 인허가를 받은 가게는 개업으로, 폐업 신고를 한 가게는 폐업으로 셉니다.</p>
+  <p>행정안전부가 공공데이터포털로 공개하는 지방행정 인허가 데이터 가운데 일반음식점, 휴게음식점, 제과점, 미용업, 즉석판매제조가공업, 축산판매업, 세탁업, 이용업, 약국, 안경업, 체력단련장업, 동물병원, 동물미용업, PC방 정보를 모아 동네별로 정리합니다. 꽃집이나 옷가게처럼 인허가가 필요 없는 업종은 데이터에 없습니다. 새로 인허가를 받은 가게는 개업으로, 폐업 신고를 한 가게는 폐업으로 셉니다.</p>
   <h2>주의할 점</h2>
   <p>인허가일은 실제 문을 연 날과 다를 수 있고, 주인이 바뀌거나 가게를 옮기면 같은 가게가 폐업과 개업으로 함께 잡힐 수 있습니다. 데이터는 보통 이틀 전 기준입니다. 이 사이트의 정보는 참고용입니다.</p>
   <p>개인의 집 주소가 드러날 수 있는 업종(통신판매업 등)은 다루지 않으며, 방문자의 위치 정보를 수집하지 않습니다.</p>
