@@ -30,6 +30,7 @@ jobs:
       - name: 페이지 생성
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
         run: |
           # 수집하는 동안 바뀐 최신 코드로 페이지를 만든다
           git fetch -q origin main

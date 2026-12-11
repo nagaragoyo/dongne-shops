@@ -20,6 +20,8 @@ OUT = os.path.join(ROOT, "public")  # Cloudflare Pages가 배포하는 폴더 (�
 STATIC = ["_headers", "googleddde43124e33ab38.html", "naver5e3018bfb24b4eea9e6ab22090d49f93.html"]
 SITE_URL = (os.environ.get("SITE_URL") or "https://example.com").rstrip("/")
 SITE = "동네 가게 소식"
+# 문의 이메일은 코드에 적지 않고 GitHub 저장소 변수 CONTACT_EMAIL에서 받음
+CONTACT = (os.environ.get("CONTACT_EMAIL") or "").strip()
 E = html.escape
 TODAY = dt.date.today()
 IND = {"restaurant": "음식점", "cafe": "카페·간편식", "bakery": "빵집", "beauty": "미용실·뷰티",
@@ -254,12 +256,16 @@ def shop_rows(rs, kind, limit=300, show=10):
     rows = []
     for i, r in enumerate(rs[:limit]):
         d = r["cd"] if kind == "c" else r["od"]
-        addr = r["addr"].replace("서울특별시 ", "").replace(r["gu"] + " ", "", 1)
+        addr = r["addr"]
+        for full in ("서울특별시 ", "인천광역시 ", "경기도 "):
+            addr = addr.replace(full, "", 1) if addr.startswith(full) else addr
+        addr = addr.replace(r["gu"] + " ", "", 1)
         extra = ""
         if kind in ("c", "p") and r["od"] and r["cd"]:
             extra = f'<span class="life">{years_months((r["cd"] - r["od"]).days)} 영업</span>'
         q = f'{r["n"]} {r["lab"]} {IND.get(r["ind"], "")} {r["dong"]} {addr}'.lower()
-        rows.append(f'<li data-q="{E(q)}"{" hidden" if i >= show else ""}><time>{sd(d)}</time><div><b>{E(r["n"])}</b> <span class="tag t-{r["ind"]}">{E(r["lab"])}</span>{extra}'
+        m = f' data-m="{E(r["n"] + " " + r["dong"])}"' if kind != "c" else ""
+        rows.append(f'<li data-q="{E(q)}"{m}{" hidden" if i >= show else ""}><time>{sd(d)}</time><div><b>{E(r["n"])}</b> <span class="tag t-{r["ind"]}">{E(r["lab"])}</span>{extra}'
                     f'<small>{E(addr)}</small></div></li>')
     if not rows:
         return '<p class="muted">해당 기간에 기록이 없습니다.</p>'
@@ -438,6 +444,18 @@ def areas(groups):
     return out
 
 
+def map_script(md):
+    """점 데이터가 크면 assets/map/ 아래 별도 파일로 빼고 주소만 남김"""
+    raw = jsdata(md)
+    if len(raw) < 30000:
+        return f'<script type="application/json" id="mapdata">{raw}</script>'
+    import hashlib
+    name = "assets/map/" + hashlib.md5(raw.encode()).hexdigest()[:12] + ".json"
+    os.makedirs(os.path.join(OUT, "assets", "map"), exist_ok=True)
+    open(os.path.join(OUT, name), "w", encoding="utf-8").write(raw)
+    return f'<script type="application/json" id="mapdata" data-src="{name}">null</script>'
+
+
 def viz(s, rs_open, rs_close, center=None, gu_areas=None, dong_areas=None):
     md = {"pts": mapdata(rs_open, rs_close), "center": center, "gu": gu_areas or [], "dong": dong_areas or []}
     return f'''<div class="viz">
@@ -450,7 +468,7 @@ def viz(s, rs_open, rs_close, center=None, gu_areas=None, dong_areas=None):
   <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
-<script type="application/json" id="mapdata">{jsdata(md)}</script>
+{map_script(md)}
 <script type="application/json" id="series">{jsdata(s["series"])}</script>'''
 
 
@@ -529,7 +547,7 @@ def build_region(rk, rname, short, rs, urls, active):
        gu_areas=areas([(gp.split("/", 1)[1].replace("-", " "), f"{gp}/index.html", by_gu[gp], gu_stats[gp]) for gp in gu_stats]),
        dong_areas=areas([(d, f"{gp}/{d}.html", by_dong[(gp, d)], dong_stats[(gp, d)]) for (gp, d) in dong_stats]))}
 </div></section>
-<section class="band"><div class="wrap">{shop_tabs(all_s, short)}</div></section>
+<section class="band"><div class="wrap">{shop_tabs(all_s, short, 150)}</div></section>
 <section class="band"><div class="wrap two">
   <div><h2>카페가 가장 많이 생긴 동네</h2><p class="muted small">최근 1년 새로 인허가를 받은 카페 수</p>{rank_list(cafe_top, lambda s: s["sub_o"].get("카페", 0))}</div>
   <div><h2>요즘 가게가 늘어나는 동네</h2><p class="muted small">최근 90일 개업 수 − 폐업 수</p>{rank_list(hot, lambda s: len(s["o90"]) - len(s["c90"]))}</div>
@@ -613,7 +631,8 @@ def main():
     for rk, rname, short in active:
         build_region(rk, rname, short, [r for r in shops if r["rg"] == rk], urls, active)
     # 소개, 개인정보처리방침
-    about = '''<p class="lead">구청 인허가 공공데이터로 서울·수도권 동네의 가게 변화를 매일 보여줍니다.</p>
+    contact = f"<b>{E(CONTACT)}</b>" if CONTACT else "준비 중입니다."
+    about = f'''<p class="lead">구청 인허가 공공데이터로 서울·수도권 동네의 가게 변화를 매일 보여줍니다.</p>
 </div></section>
 <section class="band"><div class="wrap"><div class="prose">
   <h2>무엇을 보여주나요</h2>
@@ -622,8 +641,7 @@ def main():
   <p>인허가일은 실제 문을 연 날과 다를 수 있고, 주인이 바뀌거나 가게를 옮기면 같은 가게가 폐업과 개업으로 함께 잡힐 수 있습니다. 데이터는 보통 이틀 전 기준입니다. 이 사이트의 정보는 참고용입니다.</p>
   <p>개인의 집 주소가 드러날 수 있는 업종(통신판매업 등)은 다루지 않으며, 방문자의 위치 정보를 수집하지 않습니다.</p>
   <h2>문의</h2>
-  
-  <p>오류 제보, 가게 정보 수정 요청: <b>rlatmdqja0504@gmail.com</b></p>
+  <p>오류 제보, 가게 정보 수정 요청: {contact}</p>
 </div></div></section>'''
     urls.append(page(["about.html"], f"소개 | {SITE}", f"{SITE}이 보여주는 데이터와 주의할 점을 안내합니다.", "동네 가게 소식 소개", about, 0))
     privacy = f'''<p class="muted">시행일: {kd(TODAY)}</p>
@@ -633,7 +651,7 @@ def main():
   <h2>2. 쿠키와 광고</h2><p>이 사이트는 Google 애드센스 광고를 게재할 수 있습니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 이용자의 방문 기록을 바탕으로 광고를 표시할 수 있습니다. <a href="https://adssettings.google.com" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다.</p>
   <h2>3. 방문 통계</h2><p>서비스 개선을 위해 익명 방문 통계를 수집할 수 있습니다.</p>
   <h2>4. 공개 데이터의 가게 정보</h2><p>가게 이름과 주소는 행정안전부가 공개한 인허가 데이터입니다. 정보 수정이나 삭제를 원하는 사업자는 아래 연락처로 알려 주세요.</p>
-  <h2>5. 문의</h2><p><b>rlatmdqja0504@gmail.com</b></p>
+  <h2>5. 문의</h2><p>{contact}</p>
 </div></div></section>'''
     urls.append(page(["privacy.html"], f"개인정보처리방침 | {SITE}", "개인정보처리방침", "개인정보처리방침", privacy, 0))
 

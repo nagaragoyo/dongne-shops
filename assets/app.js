@@ -103,7 +103,8 @@ const GRP = (() => { try { return JSON.parse(document.getElementById('groups').t
   }
 
   // 지도
-  const md = get('mapdata'), mapEl = document.getElementById('map');
+  const mapEl = document.getElementById('map'), mdEl = document.getElementById('mapdata');
+  const initMap = md => {
   if (md && mapEl) {
     if (!window.L) {
       mapEl.innerHTML = '<p class="map-note" style="padding:16px">지도를 불러오지 못했습니다.</p>';
@@ -191,6 +192,10 @@ const GRP = (() => { try { return JSON.parse(document.getElementById('groups').t
       if (!pts.length) mapEl.insertAdjacentHTML('afterend', '<p class="map-note">최근 90일 기록이 없습니다.</p>');
     }
   }
+  };
+  // 지도 점이 많은 페이지는 점 데이터를 따로 받아 첫 화면을 가볍게
+  if (mdEl && mdEl.dataset.src) fetch(ROOT + mdEl.dataset.src).then(r => r.json()).then(initMap).catch(() => initMap(null));
+  else initMap(get('mapdata'));
 
   // 월별 막대
   let se = get('series'); const fig = document.getElementById('chart');
@@ -291,4 +296,13 @@ document.querySelectorAll('.scroll table').forEach(table => {
     th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
   paintBars(table);
+});
+
+// 가게마다 지도 검색 링크 (네이버·카카오)
+document.querySelectorAll('.shops.o li, .shops.p li').forEach(li => {
+  const q = li.dataset.m; if (!q) return;
+  const box = li.querySelector('div'), s = document.createElement('span'); s.className = 'maplinks';
+  const e = encodeURIComponent(q);
+  s.innerHTML = `<a href="https://map.naver.com/p/search/${e}" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q=${e}" target="_blank" rel="noopener">카카오맵</a>`;
+  box.appendChild(s);
 });
