@@ -150,3 +150,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sign);outline-offs
 .tabbar button.o[aria-selected=true]{background:var(--o);border-color:var(--o);color:#1d1b16}
 .tabbar button.c[aria-selected=true]{background:var(--c);border-color:var(--c);color:#1d1b16}
 .tabbar button.p[aria-selected=true]{background:#b08cd8;border-color:#b08cd8;color:#1d1b16}
+.home .finder{display:none}
+.figs small{font-size:12px}
+th.sortable{cursor:pointer;user-select:none;white-space:nowrap}
+th.sortable:hover{color:var(--ink)}
+th[data-dir=desc]::after{content:" ▼";font-size:10px}th[data-dir=asc]::after{content:" ▲";font-size:10px}
+td.bar{background:linear-gradient(to left,rgba(255,255,255,.09) var(--w),transparent var(--w)) no-repeat}
+td.bar.o{background-image:linear-gradient(to left,rgba(110,207,140,.18) var(--w),transparent var(--w))}
+td.bar.c{background-image:linear-gradient(to left,rgba(232,124,104,.18) var(--w),transparent var(--w))}
+.rank li{position:relative}

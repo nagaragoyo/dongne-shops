@@ -142,12 +142,13 @@
       const mkArea = (arr, cls) => {
         const g = L.layerGroup();
         for (const [lat, lng, name, path, o, c] of arr) {
+          if (!o) continue;
           const html = `<span class="nm"></span> <i class="o">+${o}</i>`;
           const icon = L.divIcon({ className: 'area ' + cls, html, iconSize: null });
           const m = L.marker([lat, lng], { icon, title: name, keyboard: true });
           m.on('add', () => { const el = m.getElement(); if (el) el.querySelector('.nm').textContent = name; });
           m.on('click', () => { location.href = ROOT + path.split('/').map(enc).join('/'); });
-          g.addLayer(m);
+          m._o = o; g.addLayer(m);
         }
         return g;
       };
@@ -162,13 +163,26 @@
         const note = document.getElementById('map-mode');
         if (note) note.textContent = showGu ? '구 이름 옆 숫자는 최근 90일 개업 수예요. 구를 누르면 구 페이지로, 확대하면 동네별로 보여요.' : showDong ? '동네를 누르면 동네 페이지로 가요. 더 확대하면 가게가 보여요.' : '점을 누르면 가게 정보가 보여요.';
       };
-      map.on('zoomend', zoomView);
+      const declutter = () => {
+        const ms = [];
+        [guL, dongL].forEach(g => map.hasLayer(g) && g.eachLayer(m => m.getElement() && ms.push(m)));
+        ms.sort((a, b) => b._o - a._o);
+        const kept = [];
+        for (const m of ms) {
+          const el = m.getElement(); el.style.visibility = '';
+          const r = el.getBoundingClientRect();
+          const hit = kept.some(k => !(r.right + 2 < k.left || r.left - 2 > k.right || r.bottom + 1 < k.top || r.top - 1 > k.bottom));
+          if (hit) el.style.visibility = 'hidden'; else kept.push(r);
+        }
+      };
+      map.on('zoomend', () => { zoomView(); requestAnimationFrame(declutter); });
+      map.on('moveend', () => requestAnimationFrame(declutter));
       const bounds = pts.map(p => [p[0], p[1]]);
       if ((md.gu || []).length && md.center) map.setView([md.center[0], md.center[1]], md.center[2]);
       else if (bounds.length) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16 });
       else map.setView(md.center ? [md.center[0], md.center[1]] : [37.5665, 126.978], md.center ? md.center[2] : 12);
       mapEl.insertAdjacentHTML('afterend', '<p class="map-note" id="map-mode"></p>');
-      zoomView();
+      zoomView(); requestAnimationFrame(declutter);
       if (!pts.length) mapEl.insertAdjacentHTML('afterend', '<p class="map-note">최근 90일 기록이 없습니다.</p>');
     }
   }
@@ -222,11 +236,12 @@
         const rows = [...tb.querySelectorAll('tr[data-k]')]; if (!rows.length) return;
         for (const tr of rows) {
           const k = JSON.parse(tr.dataset.k), v = k[ind] || [0, 0, 0, 0], td = tr.children;
-          for (let i = 0; i < 4; i++) if (td[i + 1]) td[i + 1].textContent = v[i];
-          if (td[5]) { const n = v[2] - v[3]; td[5].innerHTML = ''; const b = document.createElement('b'); b.textContent = (n > 0 ? '+' : '') + n; td[5].appendChild(b); }
+          for (let i = 0; i < 4; i++) if (td[i + 1]) td[i + 1].textContent = fmt(v[i]);
+          if (td[5]) { const n = v[2] - v[3]; td[5].innerHTML = ''; const b = document.createElement('b'); b.textContent = (n > 0 ? '+' : '') + fmt(n); td[5].appendChild(b); }
           tr._sort = v[2];
         }
         rows.sort((a, b) => b._sort - a._sort).forEach(tr => tb.appendChild(tr));
+        paintBars(tb.closest('table'));
       });
       const mi = document.getElementById('m-ind');
       if (mi) { mi.value = ind; mi.dispatchEvent(new Event('change')); }
@@ -236,3 +251,33 @@
     try { const saved = sessionStorage.getItem('ind'); if (saved && IS[saved]) setInd(saved); } catch (e) {}
   }
 }
+
+// 표: 열 제목을 누르면 정렬, 숫자 칸에 얇은 막대
+function cellNum(td) { return +((td && td.textContent) || '').replace(/[^\d.-]/g, '') || 0; }
+function paintBars(table) {
+  if (!table) return;
+  const rows = [...table.querySelectorAll('tbody tr')]; if (!rows.length) return;
+  const cols = rows[0].children.length;
+  for (let i = 1; i < cols; i++) {
+    const vals = rows.map(r => Math.abs(cellNum(r.children[i]))), max = Math.max(...vals, 1);
+    rows.forEach((r, j) => { const td = r.children[i]; td.classList.add('bar'); td.style.setProperty('--w', (vals[j] / max * 100).toFixed(1) + '%'); });
+  }
+}
+document.querySelectorAll('.scroll table').forEach(table => {
+  const ths = table.querySelectorAll('thead th');
+  ths.forEach((th, i) => {
+    th.classList.add('sortable'); th.tabIndex = 0; th.setAttribute('role', 'button');
+    const go = () => {
+      const tb = table.querySelector('tbody'), rows = [...tb.children];
+      const dir = th.dataset.dir === 'desc' ? 'asc' : 'desc';
+      ths.forEach(x => { delete x.dataset.dir; x.removeAttribute('aria-sort'); });
+      th.dataset.dir = dir; th.setAttribute('aria-sort', dir === 'desc' ? 'descending' : 'ascending');
+      const key = r => i === 0 ? r.children[0].textContent : cellNum(r.children[i]);
+      rows.sort((a, b) => { const x = key(a), y = key(b); const c = typeof x === 'string' ? x.localeCompare(y, 'ko') : x - y; return dir === 'desc' ? -c : c; });
+      rows.forEach(r => tb.appendChild(r));
+    };
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  paintBars(table);
+});

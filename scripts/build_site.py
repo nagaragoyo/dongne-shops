@@ -179,20 +179,20 @@ def sentences(place, s):
     o30, c30, o365, c365 = len(s["o30"]), len(s["c30"]), len(s["o365"]), len(s["c365"])
     out = []
     if o30 or c30:
-        out.append(f"최근 90일 동안 {place}에서 {o30}곳이 새로 문을 열고 {c30}곳이 문을 닫았습니다.")
+        out.append(f"최근 90일 동안 {place}에서 {o30:,}곳이 새로 문을 열고 {c30:,}곳이 문을 닫았습니다.")
     else:
         out.append(f"최근 90일 동안 {place}에서 새로 인허가를 받거나 폐업한 가게는 없었습니다.")
     if s["o90"]:
         top = Counter(r["lab"] for r in s["o90"]).most_common(2)
-        t = f"최근 석 달 새로 연 곳 가운데는 {top[0][0]}이(가) {top[0][1]}곳으로 가장 많고"
-        t += f", {top[1][0]} {top[1][1]}곳이 뒤를 잇습니다." if len(top) > 1 else "습니다."
+        t = f"최근 석 달 새로 연 곳 가운데는 {top[0][0]}이(가) {top[0][1]:,}곳으로 가장 많고"
+        t += f", {top[1][0]} {top[1][1]:,}곳이 뒤를 잇습니다." if len(top) > 1 else "습니다."
         out.append(t.replace("많고습니다", "많습니다"))
     net = o365 - c365
-    out.append(f"최근 1년으로 보면 개업 {o365}곳, 폐업 {c365}곳으로 가게 수가 "
-               + (f"{net}곳 늘었습니다." if net > 0 else f"{-net}곳 줄었습니다." if net < 0 else "그대로입니다."))
+    out.append(f"최근 1년으로 보면 개업 {o365:,}곳, 폐업 {c365:,}곳으로 가게 수가 "
+               + (f"{net:,}곳 늘었습니다." if net > 0 else f"{-net:,}곳 줄었습니다." if net < 0 else "그대로입니다."))
     cafe_o, cafe_c = s["sub_o"].get("카페", 0), s["sub_c"].get("카페", 0)
     if cafe_o or cafe_c:
-        out.append(f"카페만 보면 1년 동안 {cafe_o}곳이 생기고 {cafe_c}곳이 사라졌습니다.")
+        out.append(f"카페만 보면 1년 동안 {cafe_o:,}곳이 생기고 {cafe_c:,}곳이 사라졌습니다.")
     if s["life"]:
         out.append(f"최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 {years_months(s['life'])}입니다.")
     return out
@@ -300,14 +300,14 @@ def figures(s, rs=None):
   <div><span>최근 90일 개업 <em class="figind"></em></span><b class="o" id="f-o30">{len(s["o30"]):,}</b></div>
   <div><span>최근 90일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">{len(s["c30"]):,}</b></div>
   <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">{"+" if net > 0 else ""}{net:,}</b></div>
-  <div><span>최근 90일 팝업·단기 <em class="figind"></em></span><b class="p" id="f-pop">{len(s["p90"]):,}</b></div>
+  <div><span>최근 90일 팝업·단기 <em class="figind"></em></span><b class="p" id="f-pop">{len(s["p90"]):,}</b><small class="muted">2개월 안에 닫은 곳</small></div>
 </div>{data}'''
 
 
 def ind_table(s):
     rows = []
     for lab, n in (s["sub_o"] + s["sub_c"]).most_common(8):
-        rows.append(f'<tr><td>{E(lab)}</td><td class="o">{s["sub_o"].get(lab, 0)}</td><td class="c">{s["sub_c"].get(lab, 0)}</td></tr>')
+        rows.append(f'<tr><td>{E(lab)}</td><td class="o">{s["sub_o"].get(lab, 0):,}</td><td class="c">{s["sub_c"].get(lab, 0):,}</td></tr>')
     if not rows:
         return ""
     return f'''<h2>업종별 1년 개업·폐업</h2><div class="scroll"><table><thead><tr><th>업종</th><th>개업</th><th>폐업</th></tr></thead>
@@ -347,7 +347,7 @@ def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong="", no
 <link rel="stylesheet" href="{a}assets/style.css?v={ASSET_V.get('style.css', '0')}">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
-<body data-root="{a}" data-gu="{E(gu)}" data-dong="{E(dong)}">
+<body class="{'home' if path_parts == ['index.html'] else ''}" data-root="{a}" data-gu="{E(gu)}" data-dong="{E(dong)}">
 <header class="top"><div class="wrap">
   <a class="logo" href="{a}index.html"><span>동네</span> 가게 소식</a>
   <nav class="nav"><a href="{a}index.html">서울 전체</a><a href="{a}index.html#gu">구별 보기</a><a href="{a}about.html">소개</a></nav>
@@ -459,9 +459,9 @@ def main():
     for gu in sorted(by_gu, key=lambda g: GU_ORDER.index(g) if g in GU_ORDER else 99):
         s = gu_stats[gu] = stats(by_gu[gu])
         net = len(s["o365"]) - len(s["c365"])
-        gu_rows.append(f'<tr data-k=\'{E(jsdata(row_pack(by_gu[gu])))}\'><td><a href="{href(0, "seoul", gu, "index.html")}">{E(gu)}</a></td><td class="o">{len(s["o30"])}</td>'
-                       f'<td class="c">{len(s["c30"])}</td><td>{len(s["o365"])}</td><td>{len(s["c365"])}</td>'
-                       f'<td><b>{"+" if net > 0 else ""}{net}</b></td></tr>')
+        gu_rows.append(f'<tr data-k=\'{E(jsdata(row_pack(by_gu[gu])))}\'><td><a href="{href(0, "seoul", gu, "index.html")}">{E(gu)}</a></td><td class="o">{len(s["o30"]):,}</td>'
+                       f'<td class="c">{len(s["c30"]):,}</td><td>{len(s["o365"]):,}</td><td>{len(s["c365"]):,}</td>'
+                       f'<td><b>{"+" if net > 0 else ""}{net:,}</b></td></tr>')
 
     # 동 순위 (카페, 요즘 뜨는 동네)
     by_dong = defaultdict(list)
@@ -477,7 +477,7 @@ def main():
             v = fn(s)
             if v <= 0:
                 continue
-            li.append(f'<li><a href="{href(0, "seoul", gu, dong + ".html")}">{E(dong)} <small>{E(gu)}</small></a><b>{v}</b></li>')
+            li.append(f'<li><a href="{href(0, "seoul", gu, dong + ".html")}">{E(dong)} <small>{E(gu)}</small></a><b>{v:,}</b></li>')
         return f'<ol class="rank">{"".join(li)}</ol>' if li else '<p class="muted">아직 데이터가 없습니다.</p>'
 
     o30, c30 = len(all_s["o30"]), len(all_s["c30"])
@@ -494,6 +494,7 @@ def main():
        gu_areas=areas([(g, f"seoul/{g}/index.html", by_gu[g], gu_stats[g]) for g in gu_stats]),
        dong_areas=areas([(d, f"seoul/{g}/{d}.html", by_dong[(g, d)], dong_stats[(g, d)]) for (g, d) in dong_stats]))}
 </div></section>
+<section class="band"><div class="wrap">{shop_tabs(all_s, "서울")}</div></section>
 <section class="band"><div class="wrap two">
   <div><h2>카페가 가장 많이 생긴 동네</h2><p class="muted small">최근 1년 새로 인허가를 받은 카페 수</p>{rank_list(cafe_top, lambda s: s["sub_o"].get("카페", 0))}</div>
   <div><h2>요즘 가게가 늘어나는 동네</h2><p class="muted small">최근 90일 개업 수 − 폐업 수</p>{rank_list(hot, lambda s: len(s["o90"]) - len(s["c90"]))}</div>
@@ -503,7 +504,6 @@ def main():
   <div class="scroll"><table><thead><tr><th>구</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th><th>1년 순증감</th></tr></thead>
   <tbody>{"".join(gu_rows)}</tbody></table></div>
 </div></section>
-<section class="band"><div class="wrap">{shop_tabs(all_s, "서울")}</div></section>
 <section class="band"><div class="wrap"><div class="prose">{faq_html()}<div class="ad" id="ad-2"></div></div></div></section>'''
     urls.append(page(["index.html"], "서울 동네별 새로 생긴 가게·문 닫은 가게 | " + SITE,
                      "서울 25개 구, 동네별로 새로 문 연 음식점·카페·빵집·미용실과 문 닫은 가게를 매일 업데이트합니다.",
@@ -516,23 +516,23 @@ def main():
         drow = []
         for dong in sorted(dongs, key=lambda d: len(dong_stats[(gu, d)]["o365"]), reverse=True):
             ds = dong_stats[(gu, dong)]
-            drow.append(f'<tr data-k=\'{E(jsdata(row_pack(by_dong[(gu, dong)])))}\'><td><a href="{href(0, dong + ".html")}">{E(dong)}</a></td><td class="o">{len(ds["o30"])}</td>'
-                        f'<td class="c">{len(ds["c30"])}</td><td>{len(ds["o365"])}</td><td>{len(ds["c365"])}</td></tr>')
+            drow.append(f'<tr data-k=\'{E(jsdata(row_pack(by_dong[(gu, dong)])))}\'><td><a href="{href(0, dong + ".html")}">{E(dong)}</a></td><td class="o">{len(ds["o30"]):,}</td>'
+                        f'<td class="c">{len(ds["c30"]):,}</td><td>{len(ds["o365"]):,}</td><td>{len(ds["c365"]):,}</td></tr>')
         crumbs = f'<p class="crumbs"><a href="../../index.html">서울</a> › {E(gu)}</p>'
         body = f'''{lead_block(gu, s)}
   {figures(s, rs)}
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap">{viz(s, s["o90"], s["c90"], dong_areas=areas([(d, f"seoul/{gu}/{d}.html", by_dong[(gu, d)], dong_stats[(gu, d)]) for d in dongs]))}</div></section>
+<section class="band"><div class="wrap">{shop_tabs(s, E(gu))}</div></section>
 <section class="band"><div class="wrap">
   <h2>{E(gu)} 동네별 개업·폐업</h2>
   <div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody>{"".join(drow)}</tbody></table></div>
 </div></section>
-<section class="band"><div class="wrap">{shop_tabs(s, "{E(gu)}")}</div></section>
 <section class="band"><div class="wrap">{ind_table(s)}</div></section>'''
         urls.append(page(["seoul", gu, "index.html"], f"{gu} 새로 생긴 가게·문 닫은 가게 | {SITE}",
                          f"{gu} 동네별 신규 개업과 폐업 가게, 업종별 추이를 매일 업데이트합니다.",
-                         f"{gu}, 최근 90일 개업 {len(s['o30'])}곳 · 폐업 {len(s['c30'])}곳", body, 2, crumbs, gu=gu))
+                         f"{gu}, 최근 90일 개업 {len(s['o30']):,}곳 · 폐업 {len(s['c30']):,}곳", body, 2, crumbs, gu=gu))
 
         # 동 페이지
         for dong in dongs:
@@ -544,7 +544,7 @@ def main():
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap">{viz(ds, ds["o90"], ds["c90"])}</div></section>
-<section class="band"><div class="wrap">{shop_tabs(ds, "{E(dong)}", 500)}</div></section>
+<section class="band"><div class="wrap">{shop_tabs(ds, E(dong), 500)}</div></section>
 <section class="band"><div class="wrap">{ind_table(ds)}
   <div class="ad" id="ad-2"></div>
   <h2>{E(gu)}의 다른 동네</h2><p class="sibs">{sib}</p>
