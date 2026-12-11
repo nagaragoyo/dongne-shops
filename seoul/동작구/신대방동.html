@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="동작구" data-dong="신대방동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">동작구</a> › 신대방동</p>
   <h1>신대방동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 신대방동에서 5곳이 새로 문을 열고 1곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 카페가 4곳으로 가장 많고, 한식 3곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 53곳, 폐업 14곳으로 가게 수가 39곳 늘었습니다.</li><li>카페만 보면 1년 동안 10곳이 생기고 2곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 2년 8개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">5</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">1</b></div>
-  <div><span>1년 순증감</span><b>+39</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">5</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">1</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+39</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":5,"c30":1,"o365":53,"c365":14,"o":[2,0,1,2,4,5,3,9,7,13,4,2],"c":[0,0,0,0,0,1,1,1,5,3,1,1]},"restaurant":{"o30":1,"c30":0,"o365":18,"c365":0,"o":[0,0,0,0,2,3,2,3,4,2,2,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"cafe":{"o30":3,"c30":0,"o365":17,"c365":4,"o":[1,0,0,2,0,1,0,4,0,5,2,1],"c":[0,0,0,0,0,1,0,1,2,0,0,0]},"bakery":{"o30":0,"c30":0,"o365":2,"c365":1,"o":[0,0,0,0,0,0,0,0,1,1,0,0],"c":[0,0,0,0,0,0,0,0,0,1,0,0]},"beauty":{"o30":1,"c30":1,"o365":16,"c365":9,"o":[1,0,1,0,2,1,1,2,2,5,0,1],"c":[0,0,0,0,0,0,1,0,3,2,1,1]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.498015,126.920664,"o","니토커피스탠드(NEATO COFFEE STAND)","카페","12.8","cafe","동작구","신대방동"],[37.495204,126.927203,"o","브타이거커피 보라매점","카페","11.27","cafe","동작구","신대방동"],[37.487522,126.906847,"o","멕시카나 워터힐 스파점","호프·치킨","11.20","restaurant","동작구","신대방동"],[37.491249,126.924797,"o","달달디팝 보라매공원점","기타 휴게음식점","11.13","cafe","동작구","신대방동"],[37.498015,126.920664,"o","마님키친 보라매점","일반조리판매","10.27","cafe","동작구","신대방동"],[37.496236,126.922168,"o","지에스(GS)25 신대방문창점","편의점","10.26","cafe","동작구","신대방동"],[37.490246,126.908674,"o","행운잉어빵","기타 휴게음식점","10.22","cafe","동작구","신대방동"],[37.491332,126.924105,"o","슬림테라피","피부관리","10.22","beauty","동작구","신대방동"],[37.494724,126.916774,"o","이디야커피 동작구민체육센터점","카페","10.15","cafe","동작구","신대방동"],[37.48848,126.907794,"o","금원반점","중식","10.12","restaurant","동작구","신대방동"],[37.48848,126.907794,"o","카잇푸도라멘","일식","10.12","restaurant","동작구","신대방동"],[37.487522,126.906847,"o","아온","피부관리","10.12","beauty","동작구","신대방동"],[37.498015,126.920664,"o","파리바게뜨 보라매역점","빵집","10.8","bakery","동작구","신대방동"],[37.49783,126.925689,"o","우아한 에스테틱","피부관리","10.6","beauty","동작구","신대방동"],[37.498015,126.920664,"o","매머드커피 익스프레스 보라매역프리센트점","카페","10.2","cafe","동작구","신대방동"],[37.490782,126.92322,"o","가니뷰티","피부미용업, 네일미용업","10.2","beauty","동작구","신대방동"],[37.486317,126.90523,"o","율하다&뷰티아카데미","종합미용","10.2","beauty","동작구","신대방동"],[37.487787,126.911791,"o","진헤어샵","미용실","9.29","beauty","동작구","신대방동"],[37.498552,126.92609,"o","한양포차","한식","9.15","restaurant","동작구","신대방동"],[37.487906,126.912502,"o","장성원 부대찌개 뼈해장국","한식","9.15","restaurant","동작구","신대방동"],[37.497661,126.92286,"o","심야식당 카츠냥","일식","9.14","restaurant","동작구","신대방동"],[37.49634,126.924484,"c","G2 HAIR","미용실","12.7","beauty","동작구","신대방동"],[37.491249,126.924797,"c","민에스테틱","피부관리","11.5","beauty","동작구","신대방동"],[37.48848,126.907794,"c","스마까까 그리고 소금(Smakaka&Salt)","빵집","10.12","bakery","동작구","신대방동"],[37.486317,126.90523,"c","디오니래쉬","종합미용","10.2","beauty","동작구","신대방동"],[37.490782,126.92322,"c","루나문뷰티","네일미용업, 화장ㆍ분장 미용업","10.1","beauty","동작구","신대방동"],[37.492655,126.919074,"c","구해줘푸드트럭","푸드트럭","9.17","cafe","동작구","신대방동"],[37.487524,126.909073,"c","Texture(텍스쳐)","메이크업","9.15","beauty","동작구","신대방동"],[37.498015,126.920664,"c","니토커피","카페","9.14","cafe","동작구","신대방동"],[37.49783,126.925689,"c","스킨유랩(Skin U LAB)","피부관리","9.14","beauty","동작구","신대방동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

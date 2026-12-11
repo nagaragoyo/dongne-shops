@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="마포구" data-dong="성산동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">마포구</a> › 성산동</p>
   <h1>성산동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 성산동에서 7곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 기타 음식점이 18곳으로 가장 많고, 기타 휴게음식점 3곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 113곳, 폐업 73곳으로 가게 수가 40곳 늘었습니다.</li><li>카페만 보면 1년 동안 7곳이 생기고 2곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 3개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">7</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">0</b></div>
-  <div><span>1년 순증감</span><b>+40</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">7</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">0</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+40</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":7,"c30":0,"o365":113,"c365":73,"o":[3,3,2,11,23,19,9,8,10,16,8,0],"c":[3,0,0,3,15,17,3,1,10,21,0,0]},"restaurant":{"o30":5,"c30":0,"o365":75,"c365":50,"o":[0,0,0,5,16,16,7,7,5,14,5,0],"c":[0,0,0,1,10,14,0,0,7,18,0,0]},"cafe":{"o30":2,"c30":0,"o365":28,"c365":21,"o":[1,1,1,5,7,3,1,0,4,1,3,0],"c":[1,0,0,2,5,3,3,1,3,3,0,0]},"bakery":{"o30":0,"c30":0,"o365":2,"c365":1,"o":[0,1,0,0,0,0,0,1,0,0,0,0],"c":[1,0,0,0,0,0,0,0,0,0,0,0]},"beauty":{"o30":0,"c30":0,"o365":8,"c365":1,"o":[2,1,1,1,0,0,1,0,1,1,0,0],"c":[1,0,0,0,0,0,0,0,0,0,0,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.557623,126.909003,"o","7번가피자 망원점","기타 음식점","11.27","restaurant","마포구","성산동"],[37.559664,126.915946,"o","피자와썹X프라이덤","기타 음식점","11.20","restaurant","마포구","성산동"],[37.565487,126.904317,"o","반상회","한식","11.17","restaurant","마포구","성산동"],[37.558977,126.913531,"o","오분전 마포점","기타 휴게음식점","11.17","cafe","마포구","성산동"],[37.558734,126.90798,"o","경이네 망원김치삼겹","한식","11.11","restaurant","마포구","성산동"],[37.56482,126.903356,"o","디트로이트피자팬트리(DPP)","기타 음식점","10.29","restaurant","마포구","성산동"],[37.571303,126.89391,"o","교동닭강정&새우강정","기타 음식점","10.19","restaurant","마포구","성산동"],[37.571303,126.89391,"o","봉 전","기타 음식점","10.16","restaurant","마포구","성산동"],[37.571303,126.89391,"o","쿠키한입","기타 음식점","10.16","restaurant","마포구","성산동"],[37.571303,126.89391,"o","오사카타코","기타 휴게음식점","10.16","cafe","마포구","성산동"],[37.564735,126.904161,"o","역전할머니 맥주","기타 음식점","10.15","restaurant","마포구","성산동"],[37.565086,126.898139,"o","엄마손 쌈밥집","기타 음식점","10.14","restaurant","마포구","성산동"],[37.565086,126.898139,"o","늘푸른식당 2호점","기타 음식점","10.13","restaurant","마포구","성산동"],[37.565086,126.898139,"o","늘푸른식당 1호점","기타 음식점","10.13","restaurant","마포구","성산동"],[37.558261,126.908415,"o","보그헤어 망원점","미용실","10.13","beauty","마포구","성산동"],[37.565086,126.898139,"o","쏘시지요 홍대","기타 음식점","10.12","restaurant","마포구","성산동"],[37.565086,126.898139,"o","스마일수산","기타 음식점","10.8","restaurant","마포구","성산동"],[37.565086,126.898139,"o","마포구 재향군인회","기타 음식점","10.8","restaurant","마포구","성산동"],[37.565086,126.898139,"o","마포복지재단","기타 음식점","10.7","restaurant","마포구","성산동"],[37.567908,126.907948,"o","가마치통닭 성산점","호프·치킨","10.6","restaurant","마포구","성산동"],[37.565086,126.898139,"o","한강포차","기타 음식점","10.2","restaurant","마포구","성산동"],[37.571303,126.89391,"o","(주)아워홈 문화비축기지","기타 음식점","9.30","restaurant","마포구","성산동"],[37.571303,126.89391,"o","맷카페(MATT CAFE)","카페","9.28","cafe","마포구","성산동"],[37.559316,126.909347,"o","킴수","메이크업","9.15","beauty","마포구","성산동"],[37.565215,126.916597,"o","그릭엔젤 성산점","기타 음식점","9.14","restaurant","마포구","성산동"],[37.562876,126.914606,"o","프리티피즈 (pretty peas)","기타 음식점","9.14","restaurant","마포구","성산동"],[37.571303,126.89391,"c","서울푸드","기타 음식점","10.25","restaurant","마포구","성산동"],[37.571303,126.89391,"c","매드피자","기타 음식점","10.25","restaurant","마포구","성산동"],[37.571303,126.89391,"c","교동닭강정&새우강정","기타 음식점","10.25","restaurant","마포구","성산동"],[37.571303,126.89391,"c","봉 전","기타 음식점","10.25","restaurant","마포구","성산동"],[37.571303,126.89391,"c","주가향","기타 음식점","10.25","restaurant","마포구","성산동"],[37.571303,126.89391,"c","쿠키한입","기타 음식점","10.25","restaurant","마포구","성산동"],[37.571303,126.89391,"c","오사카타코","기타 휴게음식점","10.25","cafe","마포구","성산동"],[37.565086,126.898139,"c","엄마손 쌈밥집","기타 음식점","10.18","restaurant","마포구","성산동"],[37.565086,126.898139,"c","늘푸른식당 2호점","기타 음식점","10.18","restaurant","마포구","성산동"],[37.565086,126.898139,"c","늘푸른식당 1호점","기타 음식점","10.18","restaurant","마포구","성산동"],[37.565086,126.898139,"c","쏘시지요 홍대","기타 음식점","10.18","restaurant","마포구","성산동"],[37.565086,126.898139,"c","스마일수산","기타 음식점","10.18","restaurant","마포구","성산동"],[37.565086,126.898139,"c","마포구 재향군인회","기타 음식점","10.18","restaurant","마포구","성산동"],[37.565086,126.898139,"c","마포복지재단","기타 음식점","10.18","restaurant","마포구","성산동"],[37.565086,126.898139,"c","한강포차","기타 음식점","10.18","restaurant","마포구","성산동"],[37.565086,126.898139,"c","전주식당","한식","10.10","restaurant","마포구","성산동"],[37.571303,126.89391,"c","(주)아워홈 문화비축기지","기타 음식점","10.4","restaurant","마포구","성산동"],[37.571303,126.89391,"c","서울푸드","기타 음식점","10.4","restaurant","마포구","성산동"],[37.571303,126.89391,"c","맷카페(MATT CAFE)","카페","10.4","cafe","마포구","성산동"],[37.565086,126.898139,"c","전주식당","한식","10.3","restaurant","마포구","성산동"],[37.571303,126.89391,"c","아라마크(주)동대문종합시장","기타 음식점","9.21","restaurant","마포구","성산동"],[37.571303,126.89391,"c","서울푸드","한식","9.21","restaurant","마포구","성산동"],[37.566242,126.901942,"c","누구나베이크하우스","기타 휴게음식점","9.17","cafe","마포구","성산동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="동대문구" data-dong="장안동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">동대문구</a> › 장안동</p>
   <h1>장안동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 장안동에서 10곳이 새로 문을 열고 2곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 6곳으로 가장 많고, 카페 4곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 97곳, 폐업 19곳으로 가게 수가 78곳 늘었습니다.</li><li>카페만 보면 1년 동안 11곳이 생기고 1곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 3년입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">10</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">2</b></div>
-  <div><span>1년 순증감</span><b>+78</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">10</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">2</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+78</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":10,"c30":2,"o365":97,"c365":19,"o":[2,3,3,12,9,9,9,14,9,10,12,3],"c":[1,0,1,2,1,1,2,0,3,4,4,0]},"restaurant":{"o30":4,"c30":0,"o365":49,"c365":0,"o":[0,0,0,3,4,9,4,12,5,6,4,2],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"cafe":{"o30":6,"c30":0,"o365":23,"c365":4,"o":[2,1,2,2,1,0,2,2,0,2,7,1],"c":[0,0,1,0,0,0,2,0,0,0,1,0]},"bakery":{"o30":0,"c30":0,"o365":1,"c365":2,"o":[0,0,0,1,0,0,0,0,0,0,0,0],"c":[1,0,0,0,0,0,0,0,0,1,0,0]},"beauty":{"o30":0,"c30":2,"o365":24,"c365":13,"o":[0,2,1,6,4,0,3,0,4,2,1,0],"c":[0,0,0,2,1,1,0,0,3,3,3,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.571896,127.075577,"o","텍스멕스 타코파히타","기타 음식점","12.8","restaurant","동대문구","장안동"],[37.569726,127.074606,"o","디저트39 서울장안점","카페","12.3","cafe","동대문구","장안동"],[37.578098,127.068507,"o","처갓집 양념치킨 전농배봉점","호프·치킨","12.1","restaurant","동대문구","장안동"],[37.569391,127.069153,"o","바카디호프","정종/대포집/소주방","11.27","restaurant","동대문구","장안동"],[37.572434,127.074068,"o","일당보쌈(보쌈에 올인한 김치남)","한식","11.24","restaurant","동대문구","장안동"],[37.574707,127.071318,"o","오병이어 분식","일반조리판매","11.24","cafe","동대문구","장안동"],[37.580655,127.070526,"o","청춘가게 소망점","일반조리판매","11.23","cafe","동대문구","장안동"],[37.572387,127.074855,"o","포톤커피 장안점","카페","11.17","cafe","동대문구","장안동"],[37.570704,127.0673,"o","선표네 시아 식탁","일반조리판매","11.17","cafe","동대문구","장안동"],[37.571453,127.070857,"o","세븐일레븐 장안퍼스티지점","편의점","11.11","cafe","동대문구","장안동"],[37.577412,127.073185,"o","모브헤어","미용실","11.6","beauty","동대문구","장안동"],[37.571166,127.067598,"o","잔향(Janhyang)","카페","11.5","cafe","동대문구","장안동"],[37.573002,127.069907,"o","아벡스(ARVEX)PC방","기타 휴게음식점","11.4","cafe","동대문구","장안동"],[37.56276,127.066464,"o","테라다식당 장한평점","일식","11.3","restaurant","동대문구","장안동"],[37.566987,127.064082,"o","가정식 김밥","분식","10.29","restaurant","동대문구","장안동"],[37.575492,127.071664,"o","짐박스피트니스 장안점","카페","10.29","cafe","동대문구","장안동"],[37.572387,127.074855,"o","스텔라떡볶이 서울장안점","분식","10.28","restaurant","동대문구","장안동"],[37.57552,127.069103,"o","술사와","정종/대포집/소주방","10.22","restaurant","동대문구","장안동"],[37.571806,127.076785,"o","벚꽃길 북카페","기타 휴게음식점","10.16","cafe","동대문구","장안동"],[37.565737,127.063304,"o","하니래쉬","메이크업","10.12","beauty","동대문구","장안동"],[37.573788,127.072187,"o","장안쭈꾸미대장","한식","10.7","restaurant","동대문구","장안동"],[37.564339,127.067648,"o","미열 장한평점","한식","10.6","restaurant","동대문구","장안동"],[37.570374,127.069014,"o","창덕제육","한식","10.2","restaurant","동대문구","장안동"],[37.563522,127.060782,"o","하이헤어(Hi hair)","미용실","10.2","beauty","동대문구","장안동"],[37.5792,127.069961,"o","큐사랑 장안점","미용실","9.29","beauty","동대문구","장안동"],[37.579328,127.070204,"o","오징어식탁","한식","9.21","restaurant","동대문구","장안동"],[37.562556,127.068877,"o","사계절집 동대문점","한식","9.14","restaurant","동대문구","장안동"],[37.569705,127.070793,"o","장안치킨앤통골뱅이","호프·치킨","9.14","restaurant","동대문구","장안동"],[37.565558,127.069273,"c","율리썸","종합미용","11.27","beauty","동대문구","장안동"],[37.572192,127.070417,"c","꼼바이미네일","네일","11.16","beauty","동대문구","장안동"],[37.564034,127.059963,"c","해숲당","카페","11.10","cafe","동대문구","장안동"],[37.577412,127.073185,"c","헤어누림","미용실","11.3","beauty","동대문구","장안동"],[37.563224,127.067236,"c","폭탄머리","미용실","10.16","beauty","동대문구","장안동"],[37.566119,127.068113,"c","오로시엘","메이크업","10.12","beauty","동대문구","장안동"],[37.563522,127.060782,"c","듀.","일반미용업, 네일미용업, 화장ㆍ분장 미용업","10.2","beauty","동대문구","장안동"],[37.564749,127.063878,"c","헤이브레드","빵집","10.1","bakery","동대문구","장안동"],[37.5792,127.069961,"c","큐사랑(장안점)","미용실","9.28","beauty","동대문구","장안동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

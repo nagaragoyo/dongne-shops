@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="동작구" data-dong="노량진동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">동작구</a> › 노량진동</p>
   <h1>노량진동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 노량진동에서 1곳이 새로 문을 열고 1곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 빵집이 11곳으로 가장 많고, 기타 음식점 9곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 60곳, 폐업 29곳으로 가게 수가 31곳 늘었습니다.</li><li>카페만 보면 1년 동안 7곳이 생기고 3곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 10개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">1</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">1</b></div>
-  <div><span>1년 순증감</span><b>+31</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">1</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">1</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+31</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":1,"c30":1,"o365":60,"c365":29,"o":[0,0,1,3,3,6,8,2,4,24,5,0],"c":[0,0,0,0,0,0,0,1,1,25,0,1]},"restaurant":{"o30":0,"c30":0,"o365":32,"c365":10,"o":[0,0,0,2,2,6,6,2,2,9,3,0],"c":[0,0,0,0,0,0,0,1,1,8,0,0]},"cafe":{"o30":1,"c30":0,"o365":16,"c365":4,"o":[0,0,1,1,1,0,2,0,2,3,2,0],"c":[0,0,0,0,0,0,0,0,0,4,0,0]},"bakery":{"o30":0,"c30":0,"o365":11,"c365":12,"o":[0,0,0,0,0,0,0,0,0,11,0,0],"c":[0,0,0,0,0,0,0,0,0,12,0,0]},"beauty":{"o30":0,"c30":1,"o365":1,"c365":3,"o":[0,0,0,0,0,0,0,0,0,1,0,0],"c":[0,0,0,0,0,0,0,0,0,1,0,1]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.509596,126.94581,"o","치킨렉 상도점","호프·치킨","11.10","restaurant","동작구","노량진동"],[37.512542,126.943208,"o","문래한잔 혼술바 서울 노량진점","기타 음식점","11.4","restaurant","동작구","노량진동"],[37.50778,126.940203,"o","노량진 한식뷔페","뷔페식","11.2","restaurant","동작구","노량진동"],[37.515325,126.942059,"o","ㄱㄴㄷ 제빵점","카페","10.26","cafe","동작구","노량진동"],[37.507425,126.945123,"o","웰빙빵집","빵집","10.23","bakery","동작구","노량진동"],[37.515325,126.942059,"o","코랄밸리","카페","10.15","cafe","동작구","노량진동"],[37.511667,126.945052,"o","포린(foreign)","기타 음식점","10.14","restaurant","동작구","노량진동"],[37.512386,126.935929,"o","예현 케이터링","한식","10.6","restaurant","동작구","노량진동"],[37.515325,126.942059,"o","시선오브(SEE-SON of)","카페","10.2","cafe","동작구","노량진동"],[37.513355,126.940878,"o","네일와이웨이(Nail.Yway)","네일","10.2","beauty","동작구","노량진동"],[37.511173,126.939996,"c","뽀샵","네일미용업, 화장ㆍ분장 미용업","12.1","beauty","동작구","노량진동"],[37.515325,126.942059,"c","ㄱㄴㄷ 제빵점","카페","10.31","cafe","동작구","노량진동"],[37.515325,126.942059,"c","코랄밸리","카페","10.31","cafe","동작구","노량진동"],[37.515325,126.942059,"c","시선오브(SEE-SON of)","카페","10.31","cafe","동작구","노량진동"],[37.5132,126.938024,"c","봄을꿈꾸다","빵집","10.14","bakery","동작구","노량진동"],[37.514742,126.937788,"c","주식회사 보해수산","기타 휴게음식점","10.12","cafe","동작구","노량진동"],[37.514325,126.939383,"c","경춘선","기타 음식점","10.2","restaurant","동작구","노량진동"],[37.510929,126.945132,"c","레비스퀴17","빵집","10.2","bakery","동작구","노량진동"],[37.513355,126.940878,"c","히즈토리 네일 앤 래쉬","네일미용업, 화장ㆍ분장 미용업","10.1","beauty","동작구","노량진동"],[37.514325,126.939383,"c","큐슈울트라아멘","분식","9.17","restaurant","동작구","노량진동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

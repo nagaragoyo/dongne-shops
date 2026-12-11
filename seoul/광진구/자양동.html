@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="광진구" data-dong="자양동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">광진구</a> › 자양동</p>
   <h1>자양동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 자양동에서 10곳이 새로 문을 열고 7곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 빵집이 6곳으로 가장 많고, 백화점 5곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 178곳, 폐업 87곳으로 가게 수가 91곳 늘었습니다.</li><li>카페만 보면 1년 동안 29곳이 생기고 4곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 10개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">10</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">7</b></div>
-  <div><span>1년 순증감</span><b>+91</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">10</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">7</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+91</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":10,"c30":7,"o365":178,"c365":87,"o":[11,7,10,19,17,15,19,18,17,22,14,1],"c":[1,4,8,4,12,3,7,10,9,11,6,3]},"restaurant":{"o30":7,"c30":1,"o365":62,"c365":14,"o":[0,0,0,8,5,6,12,10,5,8,7,1],"c":[0,0,0,0,1,0,2,4,3,3,1,0]},"cafe":{"o30":1,"c30":4,"o365":80,"c365":42,"o":[5,6,3,10,11,7,4,6,8,10,2,0],"c":[1,2,6,3,7,1,4,3,2,5,4,1]},"bakery":{"o30":2,"c30":2,"o365":11,"c365":8,"o":[2,0,2,0,0,0,0,1,1,2,3,0],"c":[0,0,1,0,0,1,0,0,1,1,0,2]},"beauty":{"o30":0,"c30":0,"o365":25,"c365":23,"o":[4,1,5,1,1,2,3,1,3,2,2,0],"c":[0,2,1,1,4,1,1,3,3,2,1,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.534546,127.081811,"o","16포차(일육포차)","한식","12.1","restaurant","광진구","자양동"],[37.531687,127.078223,"o","강남참치정육점","일식","11.26","restaurant","광진구","자양동"],[37.535298,127.081177,"o","우리집뼈탕","한식","11.25","restaurant","광진구","자양동"],[37.538156,127.068456,"o","백옥양꼬치","중식","11.24","restaurant","광진구","자양동"],[37.540077,127.067339,"o","러너펍 건대점","호프·치킨","11.17","restaurant","광진구","자양동"],[37.537472,127.068841,"o","타코레아노(Tacoreano)","외국음식전문점(인도,태국등)","11.13","restaurant","광진구","자양동"],[37.535836,127.067018,"o","인아헤어(INA HAIR)","종합미용","11.10","beauty","광진구","자양동"],[37.539124,127.069684,"o","신상철휴게소","분식","11.5","restaurant","광진구","자양동"],[37.539507,127.062701,"o","빠빠빵 성수점","빵집","11.5","bakery","광진구","자양동"],[37.530281,127.082948,"o","베키베키(BAKE-I BAKE-I)","카페","10.30","cafe","광진구","자양동"],[37.534899,127.078806,"o","짱구네순대국","한식","10.27","restaurant","광진구","자양동"],[37.532181,127.08518,"o","빵야","빵집","10.23","bakery","광진구","자양동"],[37.540227,127.067405,"o","빙쉐 건대점","기타 음식점","10.21","restaurant","광진구","자양동"],[37.532131,127.071021,"o","둥둥케이크","기타 휴게음식점","10.21","cafe","광진구","자양동"],[37.531637,127.074609,"o","콰상","기타 휴게음식점","10.20","cafe","광진구","자양동"],[37.533972,127.067621,"o","빌드앤바이트","외국음식전문점(인도,태국등)","10.19","restaurant","광진구","자양동"],[37.534244,127.071276,"o","카페051 자양점","카페","10.16","cafe","광진구","자양동"],[37.5316,127.08232,"o","과일이지(EG)","기타 휴게음식점","10.16","cafe","광진구","자양동"],[37.53237,127.087847,"o","에잇와이오 케이크","빵집","10.16","bakery","광진구","자양동"],[37.535056,127.08022,"o","프덴프데","양식","10.15","restaurant","광진구","자양동"],[37.540227,127.067405,"o","쩡싼쎈 건대입구점","중식","10.12","restaurant","광진구","자양동"],[37.53279,127.0785,"o","호식이두마리치킨 자양점","호프·치킨","10.12","restaurant","광진구","자양동"],[37.538789,127.071137,"o","루리컴퍼니","기타 음식점","10.12","restaurant","광진구","자양동"],[37.538789,127.071137,"o","주식회사 미트충전소","백화점","10.12","cafe","광진구","자양동"],[37.538789,127.071137,"o","강할모니","백화점","10.12","cafe","광진구","자양동"],[37.537038,127.08657,"o","푸가 구의점","카페","10.8","cafe","광진구","자양동"],[37.538789,127.071137,"o","소울로스터리","기타 음식점","10.7","restaurant","광진구","자양동"],[37.537203,127.07985,"o","이름","카페","10.7","cafe","광진구","자양동"],[37.539921,127.067297,"o","어니드(ANEED)","종합미용","10.6","beauty","광진구","자양동"],[37.537472,127.068841,"o","브로시스","종합미용","10.2","beauty","광진구","자양동"],[37.538789,127.071137,"o","영준목장","백화점","9.29","cafe","광진구","자양동"],[37.535537,127.075417,"o","씨유 우성센트럴점","편의점","9.23","cafe","광진구","자양동"],[37.538789,127.071137,"o","헤비베어","빵집","9.23","bakery","광진구","자양동"],[37.53541,127.078659,"o","담하 붙임머리","미용실","9.21","beauty","광진구","자양동"],[37.534315,127.06763,"o","한강가는길","한식","9.16","restaurant","광진구","자양동"],[37.537843,127.08067,"o","이씨리얼(ethereal)","피부관리","9.15","beauty","광진구","자양동"],[37.538789,127.071137,"o","더아라온","백화점","9.14","cafe","광진구","자양동"],[37.530944,127.079281,"c","오아시스","기타 휴게음식점","11.19","cafe","광진구","자양동"],[37.535836,127.067018,"c","레아헤어","미용실","11.10","beauty","광진구","자양동"],[37.538789,127.071137,"c","주식회사 미트충전소","백화점","10.29","cafe","광진구","자양동"],[37.538789,127.071137,"c","강할모니","백화점","10.22","cafe","광진구","자양동"],[37.538789,127.071137,"c","소울로스터리","기타 음식점","10.20","restaurant","광진구","자양동"],[37.537472,127.068841,"c","디네일","종합미용","10.16","beauty","광진구","자양동"],[37.538789,127.071137,"c","루리컴퍼니","기타 음식점","10.15","restaurant","광진구","자양동"],[37.538789,127.071137,"c","헤비베어","빵집","10.15","bakery","광진구","자양동"],[37.538789,127.071137,"c","주식회사 소울로스터리","기타 음식점","10.8","restaurant","광진구","자양동"],[37.538789,127.071137,"c","영준목장","백화점","10.8","cafe","광진구","자양동"],[37.538789,127.071137,"c","더아라온","백화점","10.1","cafe","광진구","자양동"],[37.537472,127.068841,"c","아로미엘힐링스튜디오","피부관리","9.30","beauty","광진구","자양동"],[37.530702,127.072696,"c","카페위켄드(cafe weekend)","빵집","9.18","bakery","광진구","자양동"],[37.538789,127.071137,"c","에낭잠실","백화점","9.17","cafe","광진구","자양동"],[37.541152,127.06595,"c","오민초","기타 음식점","9.13","restaurant","광진구","자양동"],[37.541152,127.06595,"c","탑클래스푸드","기타 휴게음식점","9.13","cafe","광진구","자양동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

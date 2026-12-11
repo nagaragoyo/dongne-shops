@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="성동구" data-dong="성수동1가">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">성동구</a> › 성수동1가</p>
   <h1>성수동1가 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 성수동1가에서 8곳이 새로 문을 열고 3곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 기타 음식점이 6곳으로 가장 많고, 한식 6곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 145곳, 폐업 50곳으로 가게 수가 95곳 늘었습니다.</li><li>카페만 보면 1년 동안 14곳이 생기고 4곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 1년입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">8</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">3</b></div>
-  <div><span>1년 순증감</span><b>+95</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">8</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">3</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+95</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":8,"c30":3,"o365":145,"c365":50,"o":[7,6,14,14,17,20,15,16,12,9,9,4],"c":[0,5,3,3,7,3,5,6,6,3,3,3]},"restaurant":{"o30":5,"c30":0,"o365":77,"c365":19,"o":[0,0,0,6,11,16,14,10,9,5,3,3],"c":[0,0,0,0,2,2,4,6,5,0,0,0]},"cafe":{"o30":1,"c30":2,"o365":36,"c365":10,"o":[6,3,7,3,4,1,1,0,2,2,5,0],"c":[0,0,0,2,2,1,0,0,0,2,1,2]},"bakery":{"o30":1,"c30":0,"o365":9,"c365":11,"o":[1,1,3,1,1,0,0,1,0,0,0,1],"c":[0,5,2,0,1,0,1,0,0,0,0,0]},"beauty":{"o30":1,"c30":1,"o365":23,"c365":10,"o":[0,2,4,4,1,3,0,5,1,2,1,0],"c":[0,0,1,1,2,0,0,0,1,1,2,1]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.54653,127.046925,"o","일성구","한식","12.1","restaurant","성동구","성수동1가"],[37.54841,127.050154,"o","뚝섬","한식","12.1","restaurant","성동구","성수동1가"],[37.547017,127.046714,"o","화수","한식","11.30","restaurant","성동구","성수동1가"],[37.538166,127.050345,"o","코스크립","피부관리","11.27","beauty","성동구","성수동1가"],[37.54624,127.049784,"o","초랭집 성수본점","한식","11.20","restaurant","성동구","성수동1가"],[37.542663,127.045198,"o","과일에반하다 프루타서울숲점","기타 휴게음식점","11.13","cafe","성동구","성수동1가"],[37.546455,127.04352,"o","카드캡터 사쿠라 콜라보 카페","기타 휴게음식점","11.10","cafe","성동구","성수동1가"],[37.546455,127.04352,"o","카드캡터 사쿠라 콜라보 카페","기타 휴게음식점","11.10","cafe","성동구","성수동1가"],[37.549086,127.045755,"o","파스타 트리오","양식","11.5","restaurant","성동구","성수동1가"],[37.550144,127.047916,"o","해담FNB","기타 휴게음식점","11.4","cafe","성동구","성수동1가"],[37.550274,127.051543,"o","데이모어","기타 휴게음식점","11.2","cafe","성동구","성수동1가"],[37.538824,127.045046,"o","스파별","피부관리","10.30","beauty","성동구","성수동1가"],[37.546455,127.046351,"o","성수 담린","기타 음식점","10.22","restaurant","성동구","성수동1가"],[37.542835,127.049498,"o","송덕봉","한식","10.21","restaurant","성동구","성수동1가"],[37.543631,127.0492,"o","씨제이올리브영(주) 올리브베러 성수점","기타 휴게음식점","10.21","cafe","성동구","성수동1가"],[37.54705,127.042207,"o","내러티브","기타 음식점","10.19","restaurant","성동구","성수동1가"],[37.549608,127.050575,"o","바나프레소 서울숲에이원센터점","카페","10.19","cafe","성동구","성수동1가"],[37.546788,127.041082,"o","린온 베이크하우스","기타 음식점","10.7","restaurant","성동구","성수동1가"],[37.546788,127.041082,"o","포르코디마레 성수 서울숲점","양식","10.7","restaurant","성동구","성수동1가"],[37.542339,127.047159,"o","조이베","미용실","10.7","beauty","성동구","성수동1가"],[37.548809,127.049145,"o","도니도니까스까스","양식","9.30","restaurant","성동구","성수동1가"],[37.543607,127.043643,"o","소담상회 서울숲","한식","9.28","restaurant","성동구","성수동1가"],[37.550732,127.049814,"o","카페 키코(KIKO)","카페","9.28","cafe","성동구","성수동1가"],[37.545794,127.045558,"o","레츠잇치킨","기타 음식점","9.18","restaurant","성동구","성수동1가"],[37.545794,127.045558,"o","챕터CHAPTER","기타 음식점","9.16","restaurant","성동구","성수동1가"],[37.546455,127.04352,"c","카드캡터 사쿠라 콜라보 카페","기타 휴게음식점","12.9","cafe","성동구","성수동1가"],[37.546455,127.04352,"c","카드캡터 사쿠라 콜라보 카페","기타 휴게음식점","12.9","cafe","성동구","성수동1가"],[37.547113,127.04241,"c","Conjekture(컨젝쳐)","미용실","12.7","beauty","성동구","성수동1가"],[37.546886,127.041826,"c","더크림베이글스 성수","카페","11.3","cafe","성동구","성수동1가"],[37.547452,127.044797,"c","핑크 오븐","기타 휴게음식점","10.22","cafe","성동구","성수동1가"],[37.550274,127.051543,"c","멜티멜로우(melty mellow)","카페","10.12","cafe","성동구","성수동1가"],[37.550274,127.051543,"c","올뉴뷰티 성수점","피부관리","10.1","beauty","성동구","성수동1가"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

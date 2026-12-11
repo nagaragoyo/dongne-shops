@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="서초구" data-dong="방배동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">서초구</a> › 방배동</p>
   <h1>방배동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 방배동에서 21곳이 새로 문을 열고 3곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 9곳으로 가장 많고, 기타 음식점 7곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 161곳, 폐업 28곳으로 가게 수가 133곳 늘었습니다.</li><li>카페만 보면 1년 동안 20곳이 생기고 1곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 2년 9개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">21</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">3</b></div>
-  <div><span>1년 순증감</span><b>+133</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">21</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">3</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+133</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":21,"c30":3,"o365":161,"c365":28,"o":[6,2,9,22,13,19,17,13,8,18,17,10],"c":[1,1,1,5,2,5,2,3,1,1,4,1]},"restaurant":{"o30":8,"c30":0,"o365":61,"c365":4,"o":[0,0,0,11,7,9,6,6,5,7,8,2],"c":[0,0,0,0,0,3,0,0,0,1,0,0]},"cafe":{"o30":5,"c30":0,"o365":44,"c365":2,"o":[4,1,4,4,2,2,5,4,1,6,5,3],"c":[0,0,0,0,0,0,1,1,0,0,0,0]},"bakery":{"o30":2,"c30":1,"o365":13,"c365":4,"o":[1,0,0,2,1,1,1,0,0,2,2,1],"c":[0,0,0,1,0,0,0,0,0,0,3,0]},"beauty":{"o30":6,"c30":2,"o365":43,"c365":18,"o":[1,1,5,5,3,7,5,3,2,3,2,4],"c":[1,1,1,4,2,2,1,2,1,0,1,1]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.482069,126.983121,"o","그리디 방배점","피부관리","12.8","beauty","서초구","방배동"],[37.48772,126.992856,"o","우지커피 내방역점","카페","12.7","cafe","서초구","방배동"],[37.480423,126.983737,"o","미리내 베이크","빵집","12.3","bakery","서초구","방배동"],[37.482612,126.983579,"o","이수 왁싱","피부관리","12.3","beauty","서초구","방배동"],[37.484692,126.994794,"o","래쉬무디","메이크업","12.2","beauty","서초구","방배동"],[37.495979,126.985808,"o","뚱보생막창","한식","12.1","restaurant","서초구","방배동"],[37.482143,127.004285,"o","마인유 브로우앤 래쉬","종합미용","12.1","beauty","서초구","방배동"],[37.484329,126.99522,"o","메종 미에뜨","기타 음식점","11.30","restaurant","서초구","방배동"],[37.481033,126.999188,"o","레게머리 연구소","미용실","11.26","beauty","서초구","방배동"],[37.485785,126.995164,"o","만복국수","한식","11.25","restaurant","서초구","방배동"],[37.484849,126.98783,"o","본인뷰티","네일","11.24","beauty","서초구","방배동"],[37.482045,127.003218,"o","던킨 방배KT","기타 휴게음식점","11.20","cafe","서초구","방배동"],[37.491482,126.983723,"o","골드김밥","한식","11.17","restaurant","서초구","방배동"],[37.495821,126.988806,"o","서래 청과","기타 휴게음식점","11.16","cafe","서초구","방배동"],[37.49369,126.986538,"o","평상집(방배점)","한식","11.12","restaurant","서초구","방배동"],[37.479696,126.983401,"o","노테(Notte)","양식","11.12","restaurant","서초구","방배동"],[37.484849,126.98783,"o","벤슨 방배점","기타 음식점","11.11","restaurant","서초구","방배동"],[37.493421,126.989685,"o","블랑제리르팡","빵집","11.11","bakery","서초구","방배동"],[37.47726,126.985089,"o","로꼬","기타 음식점","11.10","restaurant","서초구","방배동"],[37.478895,126.984031,"o","슈담슈담","빵집","11.10","bakery","서초구","방배동"],[37.472454,126.997319,"o","카페 늘봄 교육연수원점","카페","11.5","cafe","서초구","방배동"],[37.489773,126.983041,"o","노팅힐라운지 방배점","카페","11.4","cafe","서초구","방배동"],[37.485313,126.995964,"o","뗌뗌 방배","외국음식전문점(인도,태국등)","11.2","restaurant","서초구","방배동"],[37.484849,126.98783,"o","씨유 방배점","편의점","10.29","cafe","서초구","방배동"],[37.49694,126.984306,"o","써브웨이 방배카페거리점","패스트푸드","10.29","cafe","서초구","방배동"],[37.480195,126.985123,"o","오스테리아 소소","양식","10.26","restaurant","서초구","방배동"],[37.485982,126.983064,"o","맛사랑","한식","10.26","restaurant","서초구","방배동"],[37.482045,127.003218,"o","지에스25 뉴서초케이티점","편의점","10.26","cafe","서초구","방배동"],[37.484849,126.98783,"o","씨유 디에이치방배점","편의점","10.23","cafe","서초구","방배동"],[37.487659,126.994554,"o","(주)화이트리에 방배","빵집","10.23","bakery","서초구","방배동"],[37.484552,126.983412,"o","(주)씨에스피푸드 르사이공랩","외국음식전문점(인도,태국등)","10.21","restaurant","서초구","방배동"],[37.479801,126.982687,"o","코다리덕장 사당점","한식","10.20","restaurant","서초구","방배동"],[37.48097,126.993285,"o","결마루","한식","10.14","restaurant","서초구","방배동"],[37.481893,126.996345,"o","우지커피 방배역점","카페","10.14","cafe","서초구","방배동"],[37.493768,126.98609,"o","피아체","기타 음식점","10.12","restaurant","서초구","방배동"],[37.48041,126.984641,"o","언블렌디드","기타 음식점","10.12","restaurant","서초구","방배동"],[37.484849,126.98783,"o","아라보기네일","종합미용","10.12","beauty","서초구","방배동"],[37.484849,126.98783,"o","아이디헤어 방배점","미용실","10.8","beauty","서초구","방배동"],[37.484849,126.98783,"o","에이치플레이스 디에이치방배점","종합미용","10.6","beauty","서초구","방배동"],[37.482137,127.004506,"o","노브랜드버거 서울고점","패스트푸드","10.2","cafe","서초구","방배동"],[37.49072,126.98519,"o","와일드 윗 (WILD WHEAT)","빵집","10.2","bakery","서초구","방배동"],[37.484849,126.98783,"o","매머드커피 디에이치방배점","기타 음식점","9.29","restaurant","서초구","방배동"],[37.484849,126.98783,"o","더 나은","미용실","9.23","beauty","서초구","방배동"],[37.492108,126.987301,"o","심스냉삼","한식","9.17","restaurant","서초구","방배동"],[37.482069,126.983121,"c","그리디 스킨앤브로우","피부관리","12.7","beauty","서초구","방배동"],[37.483623,126.984447,"c","쓰담스타일을담다 M 이수점","미용실","11.30","beauty","서초구","방배동"],[37.479696,126.983401,"c","더 래빗","빵집","11.11","bakery","서초구","방배동"],[37.481924,126.984232,"c","디저트바이제이","빵집","11.3","bakery","서초구","방배동"],[37.493867,126.983965,"c","버터버넷","빵집","11.2","bakery","서초구","방배동"],[37.493768,126.98609,"c","피아체","기타 음식점","10.17","restaurant","서초구","방배동"],[37.476943,126.982941,"c","라온마사지","피부관리","9.23","beauty","서초구","방배동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

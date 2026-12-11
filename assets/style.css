@@ -129,3 +129,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sign);outline-offs
 .leaflet-marker-icon.area.dong{font-size:11px;padding:1px 6px}
 .leaflet-marker-icon.area{translate:-50% -50%}
 .leaflet-marker-icon.area:hover{background:var(--sign);color:#1d1b16}
+
+/* 업종별 통계 칩 */
+.indchips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin:6px 0 0;scrollbar-width:thin}
+.indchips button{flex:none;font:inherit;font-size:14px;font-weight:700;min-height:38px;padding:0 14px;border:1.5px solid var(--ink);border-radius:19px;background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.indchips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.indchips button:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+.figind{font-style:normal;font-weight:700;color:var(--ink)}

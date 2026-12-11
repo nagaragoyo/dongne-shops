@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="영등포구" data-dong="신길동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">영등포구</a> › 신길동</p>
   <h1>신길동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 신길동에서 9곳이 새로 문을 열고 2곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 10곳으로 가장 많고, 편의점 4곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 93곳, 폐업 23곳으로 가게 수가 70곳 늘었습니다.</li><li>카페만 보면 1년 동안 8곳이 생기고 0곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 3년 5개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">9</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">2</b></div>
-  <div><span>1년 순증감</span><b>+70</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">9</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">2</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+70</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":9,"c30":2,"o365":93,"c365":23,"o":[4,3,3,5,10,14,6,8,8,13,13,2],"c":[1,0,1,0,2,1,0,1,0,9,2,1]},"restaurant":{"o30":6,"c30":0,"o365":45,"c365":3,"o":[0,0,0,1,6,8,3,6,7,5,8,1],"c":[0,0,0,0,0,1,0,0,0,2,0,0]},"cafe":{"o30":3,"c30":0,"o365":29,"c365":2,"o":[2,2,1,3,3,2,2,0,1,5,4,1],"c":[0,0,0,0,0,0,0,0,0,1,0,0]},"bakery":{"o30":0,"c30":0,"o365":5,"c365":4,"o":[1,0,0,0,0,1,0,1,0,2,0,0],"c":[0,0,0,0,2,0,0,0,0,2,0,0]},"beauty":{"o30":0,"c30":2,"o365":14,"c365":14,"o":[1,1,2,1,1,3,1,1,0,1,1,0],"c":[1,0,1,0,0,0,0,1,0,4,2,1]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.499727,126.91731,"o","텐퍼센트 신풍로점","카페","12.3","cafe","영등포구","신길동"],[37.506809,126.91069,"o","별빛 이모카세","한식","12.1","restaurant","영등포구","신길동"],[37.506096,126.921966,"o","동네치킨","호프·치킨","11.30","restaurant","영등포구","신길동"],[37.505055,126.904612,"o","알싸 호미식당","한식","11.30","restaurant","영등포구","신길동"],[37.505694,126.906236,"o","오미자 꽈배기 찰꽈도 신길점","기타 휴게음식점","11.30","cafe","영등포구","신길동"],[37.507231,126.912982,"o","한강 바베큐","호프·치킨","11.27","restaurant","영등포구","신길동"],[37.505694,126.906236,"o","봄이네","한식","11.26","restaurant","영등포구","신길동"],[37.510562,126.916154,"o","강백정 김치찜","기타 휴게음식점","11.24","cafe","영등포구","신길동"],[37.506809,126.91069,"o","냉면맛집","한식","11.11","restaurant","영등포구","신길동"],[37.497155,126.915168,"o","지에스(GS)25 영등포평화","편의점","11.10","cafe","영등포구","신길동"],[37.514948,126.918597,"o","아임타코야끼 신길점","한식","11.5","restaurant","영등포구","신길동"],[37.506809,126.91069,"o","한국밥상","한식","11.5","restaurant","영등포구","신길동"],[37.511244,126.919537,"o","갓성비직화삼겹 신길대방점","한식","11.3","restaurant","영등포구","신길동"],[37.500285,126.916631,"o","이룸네일","네일","11.2","beauty","영등포구","신길동"],[37.512191,126.918245,"o","바다회수산","일식","10.29","restaurant","영등포구","신길동"],[37.499189,126.920064,"o","쿠마스시 보라매점","일식","10.27","restaurant","영등포구","신길동"],[37.515548,126.922698,"o","CU 신길밤동산점","편의점","10.26","cafe","영등포구","신길동"],[37.500154,126.91884,"o","우지커피 보라매역점","카페","10.26","cafe","영등포구","신길동"],[37.505207,126.91842,"o","동네전포차","한식","10.22","restaurant","영등포구","신길동"],[37.505207,126.91842,"o","왓어브레드 용산점","기타 휴게음식점","10.22","cafe","영등포구","신길동"],[37.505207,126.91842,"o","파비올라스","빵집","10.22","bakery","영등포구","신길동"],[37.505207,126.91842,"o","블랑제리에비타숑","빵집","10.22","bakery","영등포구","신길동"],[37.506083,126.907356,"o","엄마품","한식","10.15","restaurant","영등포구","신길동"],[37.506581,126.910247,"o","HI-RE HAIR","미용실","10.15","beauty","영등포구","신길동"],[37.506581,126.910247,"o","골든굽닭","호프·치킨","10.6","restaurant","영등포구","신길동"],[37.500908,126.913563,"o","씨유 영등포고래점","편의점","10.1","cafe","영등포구","신길동"],[37.51331,126.925702,"o","대방맞이양식점청년창업(헤클러스피자)","기타 음식점","9.29","restaurant","영등포구","신길동"],[37.511621,126.912966,"o","육수소고기찜","중식","9.28","restaurant","영등포구","신길동"],[37.512801,126.918008,"o","취중화(醉中火)","중식","9.23","restaurant","영등포구","신길동"],[37.50808,126.906025,"o","SAPPEE(새피)","기타 음식점","9.21","restaurant","영등포구","신길동"],[37.499733,126.918881,"o","100도씨샤브 보라매역점","한식","9.17","restaurant","영등포구","신길동"],[37.505271,126.912319,"c","비포인트","일반미용업, 네일미용업, 화장ㆍ분장 미용업","12.2","beauty","영등포구","신길동"],[37.514369,126.912977,"c","삼성미용실","미용실","11.18","beauty","영등포구","신길동"],[37.502524,126.920365,"c","스튜디오 하놀","메이크업","11.3","beauty","영등포구","신길동"],[37.505207,126.91842,"c","동네전포차","한식","10.24","restaurant","영등포구","신길동"],[37.505207,126.91842,"c","왓어브레드 용산점","기타 휴게음식점","10.24","cafe","영등포구","신길동"],[37.505207,126.91842,"c","파비올라스","빵집","10.24","bakery","영등포구","신길동"],[37.505207,126.91842,"c","블랑제리에비타숑","빵집","10.24","bakery","영등포구","신길동"],[37.499901,126.913962,"c","모나뷰티랩","피부관리","10.22","beauty","영등포구","신길동"],[37.500285,126.916631,"c","라인뷰티룸(getitline)","종합미용","10.19","beauty","영등포구","신길동"],[37.506982,126.906722,"c","소호마라 신도림점","중식","10.16","restaurant","영등포구","신길동"],[37.508123,126.914071,"c","난헤어","미용실","10.8","beauty","영등포구","신길동"],[37.508483,126.908591,"c","리키네일","종합미용","10.1","beauty","영등포구","신길동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

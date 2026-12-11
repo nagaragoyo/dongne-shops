@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="동작구" data-dong="사당동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">동작구</a> › 사당동</p>
   <h1>사당동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 사당동에서 10곳이 새로 문을 열고 5곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 10곳으로 가장 많고, 기타 음식점 8곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 114곳, 폐업 29곳으로 가게 수가 85곳 늘었습니다.</li><li>카페만 보면 1년 동안 13곳이 생기고 2곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 2년 7개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">10</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">5</b></div>
-  <div><span>1년 순증감</span><b>+85</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">10</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">5</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+85</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":10,"c30":5,"o365":114,"c365":29,"o":[3,5,5,14,13,11,14,12,6,15,8,5],"c":[1,0,0,1,3,3,4,4,2,2,3,2]},"restaurant":{"o30":6,"c30":1,"o365":56,"c365":2,"o":[0,0,0,6,5,7,5,10,4,11,5,3],"c":[0,0,0,0,0,0,0,0,1,0,1,0]},"cafe":{"o30":3,"c30":2,"o365":26,"c365":4,"o":[0,3,0,4,5,2,4,1,0,2,3,1],"c":[0,0,0,0,1,1,0,0,0,0,2,0]},"bakery":{"o30":0,"c30":1,"o365":6,"c365":5,"o":[0,1,0,2,0,0,1,0,1,1,0,0],"c":[0,0,0,0,1,0,0,0,1,1,0,1]},"beauty":{"o30":1,"c30":1,"o365":26,"c365":18,"o":[3,1,5,2,3,2,4,1,1,1,0,1],"c":[1,0,0,1,1,2,4,4,0,1,0,1]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.484432,126.980465,"o","토끼네마굿간","기타 음식점","12.9","restaurant","동작구","사당동"],[37.48722,126.966358,"o","뉴오프(New off)","미용실","12.9","beauty","동작구","사당동"],[37.486513,126.980852,"o","갓포시라","기타 음식점","12.3","restaurant","동작구","사당동"],[37.479793,126.980506,"o","개편한세상","기타 음식점","12.1","restaurant","동작구","사당동"],[37.486601,126.971815,"o","오당동","카페","12.1","cafe","동작구","사당동"],[37.48869,126.980659,"o","자연애곳간 사당남성시장점","일반조리판매","11.26","cafe","동작구","사당동"],[37.487355,126.981281,"o","주식회사 타블라","기타 휴게음식점","11.25","cafe","동작구","사당동"],[37.481623,126.975805,"o","돼지게티 사당점","한식","11.24","restaurant","동작구","사당동"],[37.489639,126.97594,"o","대광갈비 본점","한식","11.20","restaurant","동작구","사당동"],[37.486621,126.981002,"o","부팔라 핏제리아 나폴리","기타 음식점","11.18","restaurant","동작구","사당동"],[37.481804,126.975545,"o","빙요몽","기타 휴게음식점","11.10","cafe","동작구","사당동"],[37.479735,126.980466,"o","동래모듬전","한식","11.6","restaurant","동작구","사당동"],[37.47981,126.980378,"o","담장 사당본점","한식","11.4","restaurant","동작구","사당동"],[37.478818,126.978097,"o","아지트 현","미용실","10.30","beauty","동작구","사당동"],[37.477121,126.976704,"o","베오이케이크샵","빵집","10.29","bakery","동작구","사당동"],[37.483469,126.971061,"o","원점","기타 휴게음식점","10.28","cafe","동작구","사당동"],[37.485412,126.97905,"o","성산봄죽","한식","10.21","restaurant","동작구","사당동"],[37.480073,126.981299,"o","사당광안리 윗집","횟집","10.21","restaurant","동작구","사당동"],[37.484629,126.977545,"o","하늘채","한식","10.16","restaurant","동작구","사당동"],[37.481623,126.975805,"o","짱구네분식","일반조리판매","10.15","cafe","동작구","사당동"],[37.478113,126.977986,"o","삼정곱창","한식","10.14","restaurant","동작구","사당동"],[37.483914,126.973397,"o","잔잔","기타 음식점","10.13","restaurant","동작구","사당동"],[37.48869,126.980659,"o","미가찬 종합분식","분식","10.12","restaurant","동작구","사당동"],[37.48428,126.977982,"o","피자덕","양식","10.8","restaurant","동작구","사당동"],[37.487356,126.981881,"o","샤브토랑 이수역점","한식","10.7","restaurant","동작구","사당동"],[37.484669,126.979177,"o","우지커피 이수역점","기타 음식점","10.7","restaurant","동작구","사당동"],[37.477862,126.980594,"o","탄어","한식","10.6","restaurant","동작구","사당동"],[37.478299,126.980285,"o","야화 혼술바 사당점","기타 음식점","10.2","restaurant","동작구","사당동"],[37.482887,126.980461,"o","오브네(OVNE)","빵집","9.30","bakery","동작구","사당동"],[37.486963,126.979924,"o","월남쌈이 맛있는 아라쌈 사당점","기타 음식점","9.22","restaurant","동작구","사당동"],[37.487316,126.980344,"o","코지로아자스 이수점","일식","9.17","restaurant","동작구","사당동"],[37.477177,126.980967,"o","네일,몽글(Nail,Mongel)","네일","9.16","beauty","동작구","사당동"],[37.482592,126.981138,"o","제주임당 사당직영점","한식","9.15","restaurant","동작구","사당동"],[37.476428,126.976366,"c","메트로 제빵소","빵집","12.8","bakery","동작구","사당동"],[37.482376,126.976699,"c","샌드헤어 스튜디오","미용실","12.2","beauty","동작구","사당동"],[37.487355,126.981281,"c","주식회사 타블라","기타 휴게음식점","11.28","cafe","동작구","사당동"],[37.48869,126.980659,"c","미가찬 종합분식","분식","11.25","restaurant","동작구","사당동"],[37.481115,126.97799,"c","수수히","카페","11.17","cafe","동작구","사당동"],[37.478818,126.978097,"c","미정살롱","미용실","10.30","beauty","동작구","사당동"],[37.488697,126.962445,"c","브론즈 맥파이(Bronze Magpie)","빵집","10.12","bakery","동작구","사당동"],[37.482447,126.975549,"c","하니레터 케이크","빵집","9.15","bakery","동작구","사당동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

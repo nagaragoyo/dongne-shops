@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="마포구" data-dong="망원동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">마포구</a> › 망원동</p>
   <h1>망원동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 망원동에서 13곳이 새로 문을 열고 3곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 10곳으로 가장 많고, 기타 음식점 8곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 134곳, 폐업 28곳으로 가게 수가 106곳 늘었습니다.</li><li>카페만 보면 1년 동안 18곳이 생기고 4곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 1년 5개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">13</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">3</b></div>
-  <div><span>1년 순증감</span><b>+106</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">13</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">3</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+106</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":13,"c30":3,"o365":134,"c365":28,"o":[5,5,7,10,15,14,15,13,16,15,11,4],"c":[1,4,5,1,2,2,2,3,0,4,1,2]},"restaurant":{"o30":6,"c30":2,"o365":73,"c365":4,"o":[0,0,0,4,12,8,10,8,11,12,7,1],"c":[0,0,0,0,0,0,0,1,0,1,1,1]},"cafe":{"o30":5,"c30":1,"o365":27,"c365":7,"o":[3,3,1,2,2,4,2,1,2,1,2,3],"c":[0,0,3,0,1,0,0,1,0,0,0,1]},"bakery":{"o30":1,"c30":0,"o365":14,"c365":9,"o":[2,2,1,0,0,2,2,2,1,0,1,0],"c":[0,3,0,1,1,0,1,1,0,2,0,0]},"beauty":{"o30":1,"c30":0,"o365":20,"c365":8,"o":[0,0,5,4,1,0,1,2,2,2,1,0],"c":[1,1,2,0,0,2,1,0,0,1,0,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.555366,126.908141,"o","망원당케이크","카페","12.7","cafe","마포구","망원동"],[37.554641,126.90518,"o","소반 (SOBAN)","카페","12.3","cafe","마포구","망원동"],[37.557419,126.904267,"o","데일리 멜트","양식","12.1","restaurant","마포구","망원동"],[37.555333,126.906574,"o","공차 망원시장점","카페","12.1","cafe","마포구","망원동"],[37.558319,126.900907,"o","니키네일","네일","11.27","beauty","마포구","망원동"],[37.554124,126.910791,"o","사교","기타 음식점","11.23","restaurant","마포구","망원동"],[37.552594,126.903135,"o","세븐일레븐 마포아이파크점","편의점","11.19","cafe","마포구","망원동"],[37.556851,126.908726,"o","리두스(RizDoux)","빵집","11.17","bakery","마포구","망원동"],[37.559672,126.901798,"o","도우앤 베이커리","기타 음식점","11.13","restaurant","마포구","망원동"],[37.554711,126.905024,"o","미도(mido)","양식","11.12","restaurant","마포구","망원동"],[37.557914,126.906413,"o","바 래빗홀","양식","11.11","restaurant","마포구","망원동"],[37.560281,126.903797,"o","스시한점 망원점","일식","11.11","restaurant","마포구","망원동"],[37.557998,126.903899,"o","지에스25 망원시그니처","편의점","11.11","cafe","마포구","망원동"],[37.555333,126.906574,"o","갓구운빵공장 망원","기타 음식점","11.10","restaurant","마포구","망원동"],[37.557997,126.901131,"o","달고나","한식","11.3","restaurant","마포구","망원동"],[37.560119,126.902414,"o","헤어살롱 코코","미용실","10.27","beauty","마포구","망원동"],[37.556412,126.905878,"o","베이커스트","외국음식전문점(인도,태국등)","10.26","restaurant","마포구","망원동"],[37.554095,126.906381,"o","무드앤미","종합미용","10.26","beauty","마포구","망원동"],[37.558668,126.907436,"o","순대일번지투","한식","10.23","restaurant","마포구","망원동"],[37.556747,126.907949,"o","트레이베이크하우스","카페","10.22","cafe","마포구","망원동"],[37.556048,126.897984,"o","루인","기타 음식점","10.20","restaurant","마포구","망원동"],[37.556801,126.904737,"o","위클리 베이글 망원점","기타 음식점","10.19","restaurant","마포구","망원동"],[37.552513,126.905439,"o","언더스탠드 레몬","감성주점","10.15","restaurant","마포구","망원동"],[37.552818,126.904043,"o","망원감자탕","한식","10.15","restaurant","마포구","망원동"],[37.554839,126.910822,"o","구길순대국 망원직영점","한식","10.13","restaurant","마포구","망원동"],[37.557773,126.905771,"o","빠삭빠삭","호프·치킨","10.13","restaurant","마포구","망원동"],[37.557397,126.905906,"o","옥이네 떡갈비","한식","10.13","restaurant","마포구","망원동"],[37.55609,126.909008,"o","유주","일식","10.12","restaurant","마포구","망원동"],[37.556355,126.904623,"o","온지엠","기타 음식점","10.2","restaurant","마포구","망원동"],[37.555493,126.909839,"o","에이브 스튜디오","종합미용","9.30","beauty","마포구","망원동"],[37.552639,126.904661,"o","소시지아조시","식육(숯불구이)","9.29","restaurant","마포구","망원동"],[37.556739,126.908165,"o","슬쩍","한식","9.29","restaurant","마포구","망원동"],[37.557,126.902053,"o","푸구룸","기타 휴게음식점","9.28","cafe","마포구","망원동"],[37.558185,126.907796,"o","나루옥","한식","9.22","restaurant","마포구","망원동"],[37.554359,126.906066,"o","저스트키딩","기타 음식점","9.21","restaurant","마포구","망원동"],[37.5625,126.903726,"o","역전새우","한식","9.21","restaurant","마포구","망원동"],[37.556032,126.907961,"o","파도","일식","9.18","restaurant","마포구","망원동"],[37.556211,126.908649,"o","위아프렌즈","기타 음식점","9.16","restaurant","마포구","망원동"],[37.560672,126.905208,"o","육개장인 망원점","한식","9.14","restaurant","마포구","망원동"],[37.555366,126.908141,"c","타닥","카페","12.7","cafe","마포구","망원동"],[37.557997,126.901131,"c","달고나","한식","12.2","restaurant","마포구","망원동"],[37.558668,126.907436,"c","순대일번지투","한식","11.22","restaurant","마포구","망원동"],[37.554095,126.906381,"c","베이크샵 에이오(bakeshop AO)","빵집","10.30","bakery","마포구","망원동"],[37.554341,126.906961,"c","Icybeautykr","메이크업","10.28","beauty","마포구","망원동"],[37.554839,126.910822,"c","버터베이커리","빵집","10.13","bakery","마포구","망원동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

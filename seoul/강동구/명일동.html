@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="강동구" data-dong="명일동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">강동구</a> › 명일동</p>
   <h1>명일동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 명일동에서 3곳이 새로 문을 열고 2곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 빵집이 3곳으로 가장 많고, 한식 3곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 40곳, 폐업 9곳으로 가게 수가 31곳 늘었습니다.</li><li>카페만 보면 1년 동안 2곳이 생기고 1곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 6년 7개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">3</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">2</b></div>
-  <div><span>1년 순증감</span><b>+31</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">3</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">2</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+31</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":3,"c30":2,"o365":40,"c365":9,"o":[1,5,0,7,3,4,3,1,6,5,4,0],"c":[1,0,0,0,0,0,1,1,3,0,1,1]},"restaurant":{"o30":1,"c30":0,"o365":11,"c365":0,"o":[0,0,0,1,1,1,1,1,3,2,1,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"cafe":{"o30":1,"c30":1,"o365":11,"c365":1,"o":[0,2,0,1,0,3,1,0,2,0,1,0],"c":[0,0,0,0,0,0,0,0,0,0,0,1]},"bakery":{"o30":1,"c30":1,"o365":3,"c365":2,"o":[0,0,0,0,0,0,0,0,0,1,2,0],"c":[1,0,0,0,0,0,0,0,0,0,1,0]},"beauty":{"o30":0,"c30":0,"o365":15,"c365":6,"o":[1,3,0,5,2,0,1,0,1,2,0,0],"c":[0,0,0,0,0,0,1,1,3,0,0,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.551963,127.144269,"o","지에스(GS)25 명일솔베뉴점","편의점","11.23","cafe","강동구","명일동"],[37.550624,127.1443,"o","감자품은 제빵소","빵집","11.13","bakery","강동구","명일동"],[37.550459,127.145047,"o","명일교자","한식","11.12","restaurant","강동구","명일동"],[37.547879,127.146505,"o","칠십일(71)","한식","10.30","restaurant","강동구","명일동"],[37.548683,127.152783,"o","닭깡(명일점)","분식","10.16","restaurant","강동구","명일동"],[37.544749,127.144429,"o","마아시이","빵집","10.14","bakery","강동구","명일동"],[37.553295,127.148459,"o","뿌냐뷰티","종합미용","10.14","beauty","강동구","명일동"],[37.549017,127.145666,"o","명일헤어","일반미용업, 화장ㆍ분장 미용업","10.6","beauty","강동구","명일동"],[37.553295,127.148459,"o","네일,이랑","종합미용","9.30","beauty","강동구","명일동"],[37.550459,127.145047,"o","크림베이글(CREAM BAGEL)","기타 휴게음식점","9.28","cafe","강동구","명일동"],[37.549829,127.146586,"o","수내담","한식","9.21","restaurant","강동구","명일동"],[37.550539,127.146144,"o","오공김밥 명일점","김밥(도시락)","9.18","restaurant","강동구","명일동"],[37.550989,127.141358,"o","이디야커피 명일로드점","카페","9.14","cafe","강동구","명일동"],[37.550208,127.144104,"c","찰스커피","카페","12.2","cafe","강동구","명일동"],[37.550129,127.146158,"c","코코호도(명일점)","빵집","11.11","bakery","강동구","명일동"],[37.549566,127.146565,"c","바이윤헤어 앤 네일","일반미용업, 네일미용업","9.16","beauty","강동구","명일동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="성북구" data-dong="종암동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">성북구</a> › 종암동</p>
   <h1>종암동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 종암동에서 1곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 3곳으로 가장 많고, 빵집 1곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 40곳, 폐업 20곳으로 가게 수가 20곳 늘었습니다.</li><li>카페만 보면 1년 동안 2곳이 생기고 0곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 7개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">1</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">0</b></div>
-  <div><span>1년 순증감</span><b>+20</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">1</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">0</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+20</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":1,"c30":0,"o365":40,"c365":20,"o":[0,3,2,2,1,2,2,0,19,7,0,1],"c":[0,0,0,1,0,1,0,0,17,0,1,0]},"restaurant":{"o30":0,"c30":0,"o365":24,"c365":13,"o":[0,0,0,2,1,1,0,0,14,6,0,0],"c":[0,0,0,0,0,0,0,0,13,0,0,0]},"cafe":{"o30":0,"c30":0,"o365":8,"c365":4,"o":[0,1,2,0,0,0,1,0,3,1,0,0],"c":[0,0,0,0,0,0,0,0,4,0,0,0]},"bakery":{"o30":1,"c30":0,"o365":4,"c365":0,"o":[0,1,0,0,0,0,1,0,0,0,0,1],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"beauty":{"o30":0,"c30":0,"o365":4,"c365":3,"o":[0,1,0,0,0,1,0,0,2,0,0,0],"c":[0,0,0,1,0,1,0,0,0,0,1,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.597432,127.034878,"o","사르르 고운","빵집","12.2","bakery","성북구","종암동"],[37.601994,127.031675,"o","누아 NOIX","김밥(도시락)","10.30","restaurant","성북구","종암동"],[37.597811,127.032,"o","익투스","한식","10.30","restaurant","성북구","종암동"],[37.600572,127.033459,"o","비비큐(BBQ) 종암북바위점","호프·치킨","10.26","restaurant","성북구","종암동"],[37.590939,127.034601,"o","1847고려대학교교우회관점","카페","10.20","cafe","성북구","종암동"],[37.602669,127.032879,"o","친구","한식","10.19","restaurant","성북구","종암동"],[37.602211,127.031519,"o","양촌","중식","10.19","restaurant","성북구","종암동"],[37.600627,127.036289,"o","더한식","한식","10.1","restaurant","성북구","종암동"],[37.599704,127.033868,"c","어디헤어","미용실","11.2","beauty","성북구","종암동"],[37.600161,127.033674,"c","Bhc종암점","기타 음식점","9.12","restaurant","성북구","종암동"],[37.600801,127.032476,"c","단골집","기타 음식점","9.12","restaurant","성북구","종암동"],[37.601874,127.031813,"c","工(공)식당","한식","9.12","restaurant","성북구","종암동"],[37.598746,127.034068,"c","돈까스짱 종암점","양식","9.12","restaurant","성북구","종암동"],[37.599247,127.033905,"c","청담동말자싸롱","기타 음식점","9.12","restaurant","성북구","종암동"],[37.598746,127.034068,"c","대왕참치","한식","9.12","restaurant","성북구","종암동"],[37.599384,127.033759,"c","양주상회","기타 음식점","9.12","restaurant","성북구","종암동"],[37.59918,127.034135,"c","더(THE)한잔애&컵밥","기타 음식점","9.12","restaurant","성북구","종암동"],[37.600161,127.033674,"c","원조칼국수","기타 음식점","9.12","restaurant","성북구","종암동"],[37.601266,127.032343,"c","종로할머니칼국수","기타 음식점","9.12","restaurant","성북구","종암동"],[37.600172,127.033356,"c","미가","기타 음식점","9.12","restaurant","성북구","종암동"],[37.599122,127.033908,"c","통영장안식당","기타 음식점","9.12","restaurant","성북구","종암동"],[37.601575,127.032023,"c","치킨주막","기타 음식점","9.12","restaurant","성북구","종암동"],[37.602563,127.031202,"c","또와분식","기타 휴게음식점","9.12","cafe","성북구","종암동"],[37.602563,127.031202,"c","아이러브피자","기타 휴게음식점","9.12","cafe","성북구","종암동"],[37.598746,127.034068,"c","엘림분식","기타 휴게음식점","9.12","cafe","성북구","종암동"],[37.601266,127.032343,"c","봉명동내커피 성북점","기타 휴게음식점","9.12","cafe","성북구","종암동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

@@ -167,7 +167,8 @@
   }
 
   // 월별 막대
-  const se = get('series'), fig = document.getElementById('chart');
+  let se = get('series'); const fig = document.getElementById('chart');
+  let redrawChart = () => {};
   if (se && fig) {
     const svg = fig.querySelector('svg');
     const draw = () => {
@@ -190,5 +191,40 @@
       svg.innerHTML = g;
     };
     const ro = new ResizeObserver(draw); ro.observe(svg);
+    redrawChart = (o, c) => { se = { m: se.m, o, c }; draw(); };
+  }
+
+  // 업종별 통계: 칩을 누르면 숫자·막대·표·지도가 그 업종으로 바뀜
+  const IS = get('indstats'), chips = document.querySelector('.indchips');
+  if (IS && chips) {
+    const fmt = n => n.toLocaleString('ko-KR');
+    const setInd = ind => {
+      const d = IS[ind] || IS[''];
+      chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ind === ind));
+      const name = ind ? chips.querySelector(`button[data-ind="${ind}"]`).textContent : '';
+      document.getElementById('f-o30').textContent = fmt(d.o30);
+      document.getElementById('f-c30').textContent = fmt(d.c30);
+      const net = d.o365 - d.c365;
+      document.getElementById('f-net').textContent = (net > 0 ? '+' : '') + fmt(net);
+      document.querySelectorAll('.figind').forEach(e => { e.textContent = name ? `· ${name}` : ''; });
+      redrawChart(d.o, d.c);
+      const ct = document.getElementById('chart-ind'); if (ct) ct.textContent = name ? ` · ${name}` : '';
+      // 표: 업종 숫자로 바꾸고 1년 개업 많은 순으로
+      document.querySelectorAll('tbody').forEach(tb => {
+        const rows = [...tb.querySelectorAll('tr[data-k]')]; if (!rows.length) return;
+        for (const tr of rows) {
+          const k = JSON.parse(tr.dataset.k), v = k[ind] || [0, 0, 0, 0], td = tr.children;
+          for (let i = 0; i < 4; i++) if (td[i + 1]) td[i + 1].textContent = v[i];
+          if (td[5]) { const n = v[2] - v[3]; td[5].innerHTML = ''; const b = document.createElement('b'); b.textContent = (n > 0 ? '+' : '') + n; td[5].appendChild(b); }
+          tr._sort = v[2];
+        }
+        rows.sort((a, b) => b._sort - a._sort).forEach(tr => tb.appendChild(tr));
+      });
+      const mi = document.getElementById('m-ind');
+      if (mi) { mi.value = ind; mi.dispatchEvent(new Event('change')); }
+      try { sessionStorage.setItem('ind', ind); } catch (e) {}
+    };
+    chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setInd(b.dataset.ind); });
+    try { const saved = sessionStorage.getItem('ind'); if (saved && IS[saved]) setInd(saved); } catch (e) {}
   }
 }

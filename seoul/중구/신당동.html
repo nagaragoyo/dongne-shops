@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="중구" data-dong="신당동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">중구</a> › 신당동</p>
   <h1>신당동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 신당동에서 6곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 기타 음식점이 25곳으로 가장 많고, 기타 휴게음식점 5곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 112곳, 폐업 23곳으로 가게 수가 89곳 늘었습니다.</li><li>카페만 보면 1년 동안 7곳이 생기고 0곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 1년 2개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">6</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">0</b></div>
-  <div><span>1년 순증감</span><b>+89</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">6</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">0</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+89</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":6,"c30":0,"o365":112,"c365":23,"o":[1,0,5,13,6,17,13,10,11,25,8,1],"c":[0,0,0,1,1,1,0,1,4,13,1,0]},"restaurant":{"o30":6,"c30":0,"o365":71,"c365":12,"o":[0,0,0,7,3,9,8,7,10,20,6,1],"c":[0,0,0,0,0,0,0,1,2,9,0,0]},"cafe":{"o30":0,"c30":0,"o365":22,"c365":3,"o":[0,0,4,3,2,5,2,0,0,4,1,0],"c":[0,0,0,0,0,0,0,0,0,3,0,0]},"bakery":{"o30":0,"c30":0,"o365":4,"c365":1,"o":[1,0,0,1,0,0,0,1,0,1,0,0],"c":[0,0,0,0,0,1,0,0,0,0,0,0]},"beauty":{"o30":0,"c30":0,"o365":15,"c365":7,"o":[0,0,1,2,1,3,3,2,1,0,1,0],"c":[0,0,0,1,1,0,0,0,2,1,1,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.560496,127.012695,"o","디플리 브런치 바","기타 음식점","11.27","restaurant","중구","신당동"],[37.557261,127.011755,"o","대합실 약수점","외국음식전문점(인도,태국등)","11.18","restaurant","중구","신당동"],[37.562488,127.016511,"o","삼삼 신당점","기타 음식점","11.17","restaurant","중구","신당동"],[37.549014,127.00928,"o","사계절식당","기타 음식점","11.16","restaurant","중구","신당동"],[37.565468,127.018895,"o","바이기(IGGY)","기타 음식점","11.11","restaurant","중구","신당동"],[37.554768,127.01471,"o","손수공방","한식","11.2","restaurant","중구","신당동"],[37.564336,127.020644,"o","황제당 꽈배기","기타 휴게음식점","11.2","cafe","중구","신당동"],[37.560716,127.015137,"o","박공헤어 청구하우스","종합미용","11.2","beauty","중구","신당동"],[37.549014,127.00928,"o","세븐일레븐 남산타운점","기타 휴게음식점","10.29","cafe","중구","신당동"],[37.557366,127.013259,"o","크룰즈","기타 음식점","10.28","restaurant","중구","신당동"],[37.564439,127.021669,"o","헤이웨이브","외국음식전문점(인도,태국등)","10.27","restaurant","중구","신당동"],[37.563424,127.01618,"o","프롤라 신당점","외국음식전문점(인도,태국등)","10.23","restaurant","중구","신당동"],[37.565254,127.022049,"o","에삐 신당점","빵집","10.23","bakery","중구","신당동"],[37.56226,127.012973,"o","시누","기타 음식점","10.22","restaurant","중구","신당동"],[37.563874,127.018754,"o","이유유","기타 음식점","10.21","restaurant","중구","신당동"],[37.563874,127.018754,"o","레펜","기타 음식점","10.21","restaurant","중구","신당동"],[37.563874,127.018754,"o","코쿠너리","기타 음식점","10.21","restaurant","중구","신당동"],[37.563874,127.018754,"o","더비어호프","기타 음식점","10.21","restaurant","중구","신당동"],[37.563874,127.018754,"o","터미날식당","기타 음식점","10.21","restaurant","중구","신당동"],[37.563874,127.018754,"o","남원닭발","기타 음식점","10.21","restaurant","중구","신당동"],[37.563874,127.018754,"o","한방 바베큐","기타 음식점","10.21","restaurant","중구","신당동"],[37.563874,127.018754,"o","골목길","기타 음식점","10.21","restaurant","중구","신당동"],[37.563874,127.018754,"o","아워쿠쿠","기타 휴게음식점","10.21","cafe","중구","신당동"],[37.563874,127.018754,"o","베카롱 베이글 신당점","기타 휴게음식점","10.21","cafe","중구","신당동"],[37.563874,127.018754,"o","기호네곱창","기타 음식점","10.20","restaurant","중구","신당동"],[37.562748,127.01884,"o","미꾸가","기타 음식점","10.20","restaurant","중구","신당동"],[37.562506,127.015397,"o","차이나문 오브 동대문","기타 음식점","10.15","restaurant","중구","신당동"],[37.564831,127.016387,"o","트라타 신당점","양식","10.15","restaurant","중구","신당동"],[37.5592,127.019505,"o","서울중구시니어클럽","기타 휴게음식점","10.15","cafe","중구","신당동"],[37.564829,127.014127,"o","나래족발 동대문직영점","기타 음식점","10.13","restaurant","중구","신당동"],[37.56537,127.019183,"o","옛날닭발포차","기타 음식점","10.8","restaurant","중구","신당동"],[37.552359,127.010905,"o","덕촌 숯불오리","한식","10.6","restaurant","중구","신당동"],[37.5649,127.022531,"o","돼지연구소","기타 음식점","10.1","restaurant","중구","신당동"],[37.565025,127.017587,"o","로우 신당","기타 음식점","9.30","restaurant","중구","신당동"],[37.55816,127.01149,"o","종종","한식","9.28","restaurant","중구","신당동"],[37.565153,127.012473,"o","양문서울","기타 음식점","9.23","restaurant","중구","신당동"],[37.553623,127.01105,"o","담다 막회","기타 음식점","9.17","restaurant","중구","신당동"],[37.562397,127.014702,"o","셀러브레이션(CELEBRATION)","기타 음식점","9.15","restaurant","중구","신당동"],[37.560991,127.01977,"c","그레이스풀","종합미용","10.29","beauty","중구","신당동"],[37.563874,127.018754,"c","이유유","기타 음식점","10.25","restaurant","중구","신당동"],[37.563874,127.018754,"c","레펜","기타 음식점","10.25","restaurant","중구","신당동"],[37.563874,127.018754,"c","코쿠너리","기타 음식점","10.25","restaurant","중구","신당동"],[37.563874,127.018754,"c","더비어호프","기타 음식점","10.25","restaurant","중구","신당동"],[37.563874,127.018754,"c","터미날식당","기타 음식점","10.25","restaurant","중구","신당동"],[37.563874,127.018754,"c","남원닭발","기타 음식점","10.25","restaurant","중구","신당동"],[37.563874,127.018754,"c","한방 바베큐","기타 음식점","10.25","restaurant","중구","신당동"],[37.563874,127.018754,"c","골목길","기타 음식점","10.25","restaurant","중구","신당동"],[37.563874,127.018754,"c","아워쿠쿠","기타 휴게음식점","10.25","cafe","중구","신당동"],[37.563874,127.018754,"c","베카롱 베이글 신당점","기타 휴게음식점","10.25","cafe","중구","신당동"],[37.563874,127.018754,"c","기호네곱창","기타 음식점","10.24","restaurant","중구","신당동"],[37.5592,127.019505,"c","서울중구시니어클럽","기타 휴게음식점","10.17","cafe","중구","신당동"],[37.561807,127.017117,"c","준 익스텐션","종합미용","9.29","beauty","중구","신당동"],[37.552947,127.011718,"c","원조호남순대국","기타 음식점","9.19","restaurant","중구","신당동"],[37.552947,127.011718,"c","까치포차","기타 음식점","9.19","restaurant","중구","신당동"],[37.565468,127.018895,"c","헤어페어","종합미용","9.14","beauty","중구","신당동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

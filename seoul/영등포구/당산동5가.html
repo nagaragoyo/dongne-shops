@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="영등포구" data-dong="당산동5가">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">영등포구</a> › 당산동5가</p>
   <h1>당산동5가 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 당산동5가에서 새로 인허가를 받거나 폐업한 가게는 없었습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 종합미용이 2곳으로 가장 많고, 호프·치킨 1곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 19곳, 폐업 3곳으로 가게 수가 16곳 늘었습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 1년 7개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">0</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">0</b></div>
-  <div><span>1년 순증감</span><b>+16</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">0</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">0</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+16</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":0,"c30":0,"o365":19,"c365":3,"o":[0,1,0,4,0,2,2,2,4,1,2,0],"c":[0,0,1,0,0,0,0,1,0,0,1,0]},"restaurant":{"o30":0,"c30":0,"o365":6,"c365":0,"o":[0,0,0,0,0,1,1,1,1,1,1,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"cafe":{"o30":0,"c30":0,"o365":4,"c365":0,"o":[0,0,0,2,0,0,1,0,1,0,0,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"bakery":{"o30":0,"c30":0,"o365":0,"c365":0,"o":[0,0,0,0,0,0,0,0,0,0,0,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"beauty":{"o30":0,"c30":0,"o365":9,"c365":3,"o":[0,1,0,2,0,1,0,1,2,0,1,0],"c":[0,0,1,0,0,0,0,1,0,0,1,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.533225,126.900561,"o","보드람치킨 당산역점","호프·치킨","11.10","restaurant","영등포구","당산동5가"],[37.533234,126.902268,"o","디오스킨 앤 바디","종합미용","11.10","beauty","영등포구","당산동5가"],[37.533809,126.901209,"o","크레스타운 당산역점","기타 음식점","10.22","restaurant","영등포구","당산동5가"],[37.532358,126.900027,"o","문래한잔 혼술바 서울 당산점","한식","9.15","restaurant","영등포구","당산동5가"],[37.534964,126.899248,"o","더 빛날 에스테틱","종합미용","9.14","beauty","영등포구","당산동5가"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="서대문구" data-dong="남가좌동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">서대문구</a> › 남가좌동</p>
   <h1>남가좌동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 남가좌동에서 6곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 7곳으로 가장 많고, 양식 4곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 55곳, 폐업 8곳으로 가게 수가 47곳 늘었습니다.</li><li>카페만 보면 1년 동안 4곳이 생기고 0곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 1년 5개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">6</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">0</b></div>
-  <div><span>1년 순증감</span><b>+47</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">6</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">0</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+47</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":6,"c30":0,"o365":55,"c365":8,"o":[1,2,3,5,6,4,9,2,8,7,4,3],"c":[0,0,1,0,1,0,0,0,2,0,1,0]},"restaurant":{"o30":4,"c30":0,"o365":35,"c365":2,"o":[0,0,0,4,5,4,5,2,6,4,3,2],"c":[0,0,0,0,1,0,0,0,1,0,0,0]},"cafe":{"o30":0,"c30":0,"o365":9,"c365":1,"o":[1,0,1,0,1,0,3,0,1,1,0,0],"c":[0,0,0,0,0,0,0,0,1,0,0,0]},"bakery":{"o30":0,"c30":0,"o365":2,"c365":1,"o":[0,0,1,0,0,0,0,0,0,1,0,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"beauty":{"o30":2,"c30":0,"o365":9,"c365":4,"o":[0,2,1,1,0,0,1,0,1,1,1,1],"c":[0,0,1,0,0,0,0,0,0,0,1,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.581835,126.924365,"o","큐비 퀵버거 명지대점","양식","12.3","restaurant","서대문구","남가좌동"],[37.578602,126.922825,"o","사아리홈","네일","12.2","beauty","서대문구","남가좌동"],[37.576744,126.923669,"o","푸르(puru)","양식","12.1","restaurant","서대문구","남가좌동"],[37.570736,126.914907,"o","봉평메밀국수 가재울점","한식","11.24","restaurant","서대문구","남가좌동"],[37.575974,126.915659,"o","솥국(가재울 뉴타운점)","한식","11.13","restaurant","서대문구","남가좌동"],[37.570736,126.914907,"o","아뜰리에 스킨","피부관리","11.12","beauty","서대문구","남가좌동"],[37.575714,126.923679,"o","잇는식당","양식","11.4","restaurant","서대문구","남가좌동"],[37.58402,126.922038,"o","저육당 명지대점","한식","10.30","restaurant","서대문구","남가좌동"],[37.576133,126.917483,"o","이지화이트브레드 가재울뉴타운점","빵집","10.27","bakery","서대문구","남가좌동"],[37.569086,126.916316,"o","설 피부샵","피부관리","10.26","beauty","서대문구","남가좌동"],[37.572258,126.917837,"o","숯성","한식","10.22","restaurant","서대문구","남가좌동"],[37.579854,126.925024,"o","오차","일식","10.19","restaurant","서대문구","남가좌동"],[37.573594,126.92294,"o","일레븐피자(eleven pizza)","양식","10.19","restaurant","서대문구","남가좌동"],[37.576133,126.917483,"o","아빵오빵(A-pang O-pang)","카페","10.2","cafe","서대문구","남가좌동"],[37.577009,126.923107,"o","짱치킨&전라도홍어무침","한식","9.22","restaurant","서대문구","남가좌동"],[37.582718,126.923684,"o","행복한 한끼","한식","9.14","restaurant","서대문구","남가좌동"],[37.569086,126.916316,"o","술익는 고을","한식","9.14","restaurant","서대문구","남가좌동"],[37.578047,126.923095,"c","연희뷰티샵","피부관리","11.5","beauty","서대문구","남가좌동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

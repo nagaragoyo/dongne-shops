@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="용산구" data-dong="한남동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">용산구</a> › 한남동</p>
   <h1>한남동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 한남동에서 8곳이 새로 문을 열고 1곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 4곳으로 가장 많고, 기타 음식점 3곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 69곳, 폐업 24곳으로 가게 수가 45곳 늘었습니다.</li><li>카페만 보면 1년 동안 13곳이 생기고 2곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 1년입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">8</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">1</b></div>
-  <div><span>1년 순증감</span><b>+45</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">8</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">1</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+45</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":8,"c30":1,"o365":69,"c365":24,"o":[3,2,2,8,9,12,4,8,5,5,8,2],"c":[2,0,1,2,0,4,3,1,4,5,1,1]},"restaurant":{"o30":5,"c30":0,"o365":37,"c365":5,"o":[0,0,0,6,3,6,3,5,3,4,6,1],"c":[0,0,0,0,0,0,0,0,1,4,0,0]},"cafe":{"o30":0,"c30":0,"o365":18,"c365":11,"o":[1,2,2,0,3,3,0,3,2,1,0,0],"c":[1,0,0,0,0,1,3,1,3,1,1,0]},"bakery":{"o30":1,"c30":0,"o365":1,"c365":3,"o":[0,0,0,0,0,0,0,0,0,0,1,0],"c":[1,0,0,0,0,2,0,0,0,0,0,0]},"beauty":{"o30":2,"c30":1,"o365":13,"c365":5,"o":[2,0,0,2,3,3,1,0,0,0,1,1],"c":[0,0,1,2,0,1,0,0,0,0,0,1]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.53903,127.002056,"o","(정)푸드","기타 음식점","12.9","restaurant","용산구","한남동"],[37.533998,127.009481,"o","더리셋 한남","피부관리","12.8","beauty","용산구","한남동"],[37.534763,127.01026,"o","블루오븐","빵집","11.27","bakery","용산구","한남동"],[37.532456,127.005653,"o","대추나무사랑(jujube tree love)","외국음식전문점(인도,태국등)","11.26","restaurant","용산구","한남동"],[37.537174,127.005579,"o","테이블 온","한식","11.13","restaurant","용산구","한남동"],[37.532116,127.005666,"o","뮤직 바 라이온(Music Bar Lion)","양식","11.12","restaurant","용산구","한남동"],[37.539629,127.003023,"o","리틀넥 한남점","양식","11.12","restaurant","용산구","한남동"],[37.533256,127.004181,"o","덴드네일","네일","11.12","beauty","용산구","한남동"],[37.536289,127.003408,"o","(주)본앤브레드(Moo-Lah korea)","중식","11.2","restaurant","용산구","한남동"],[37.537531,127.002436,"o","카페 조이그라이슨(Cafe Joygryson)","기타 음식점","11.2","restaurant","용산구","한남동"],[37.537203,127.011535,"o","에메랄드","한식","10.19","restaurant","용산구","한남동"],[37.537173,127.012829,"o","모울 Room & Terrace","한식","10.15","restaurant","용산구","한남동"],[37.536289,127.003408,"o","마사미즈(정수)","일식","10.15","restaurant","용산구","한남동"],[37.53322,127.004589,"o","만애옥 용산 한남직영점","한식","10.7","restaurant","용산구","한남동"],[37.536289,127.003408,"o","머스타드 한남","기타 음식점","9.28","restaurant","용산구","한남동"],[37.536783,127.011593,"o","비비디티(BBDT)","양식","9.14","restaurant","용산구","한남동"],[37.533998,127.009481,"c","리셋","피부관리","12.8","beauty","용산구","한남동"],[37.536289,127.003408,"c","모찌네 당고(mochine dango)","기타 휴게음식점","10.31","cafe","용산구","한남동"],[37.537203,127.011535,"c","에메랄드","한식","10.29","restaurant","용산구","한남동"],[37.536289,127.003408,"c","데일리픽스한남","기타 음식점","10.29","restaurant","용산구","한남동"],[37.536289,127.003408,"c","머스타드 한남","기타 음식점","10.10","restaurant","용산구","한남동"],[37.536289,127.003408,"c","벨리풀","기타 음식점","10.8","restaurant","용산구","한남동"],[37.536289,127.003408,"c","옥차방 Okchabang","기타 휴게음식점","9.30","cafe","용산구","한남동"],[37.536289,127.003408,"c","모찌네 당고(mochine dango)","기타 휴게음식점","9.30","cafe","용산구","한남동"],[37.536289,127.003408,"c","봄그림","기타 휴게음식점","9.23","cafe","용산구","한남동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

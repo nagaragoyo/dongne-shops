@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="금천구" data-dong="독산동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">금천구</a> › 독산동</p>
   <h1>독산동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 독산동에서 9곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 8곳으로 가장 많고, 중식 5곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 127곳, 폐업 24곳으로 가게 수가 103곳 늘었습니다.</li><li>카페만 보면 1년 동안 11곳이 생기고 1곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 2년 7개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">9</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">0</b></div>
-  <div><span>1년 순증감</span><b>+103</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">9</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">0</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+103</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":9,"c30":0,"o365":127,"c365":24,"o":[2,9,9,18,14,15,11,7,11,13,8,4],"c":[1,0,4,2,0,2,1,1,6,3,0,0]},"restaurant":{"o30":5,"c30":0,"o365":65,"c365":7,"o":[0,0,0,7,10,11,6,6,9,10,4,2],"c":[0,0,0,0,0,0,1,1,4,1,0,0]},"cafe":{"o30":1,"c30":0,"o365":30,"c365":1,"o":[1,5,3,4,3,1,4,1,2,2,2,0],"c":[0,0,0,0,0,1,0,0,0,0,0,0]},"bakery":{"o30":0,"c30":0,"o365":2,"c365":2,"o":[0,0,0,1,1,0,0,0,0,0,0,0],"c":[0,0,1,0,0,0,0,0,1,0,0,0]},"beauty":{"o30":3,"c30":0,"o365":30,"c365":14,"o":[1,4,6,6,0,3,1,0,0,1,2,2],"c":[1,0,3,2,0,1,0,0,1,2,0,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.470173,126.899124,"o","양만희 삼촌 짜글이","한식","12.2","restaurant","금천구","독산동"],[37.47282,126.901183,"o","명가 밥상","한식","12.1","restaurant","금천구","독산동"],[37.47282,126.901183,"o","박가네양꼬치","중식","11.24","restaurant","금천구","독산동"],[37.475605,126.897557,"o","제니메이드(JENNIE MADE)","종합미용","11.24","beauty","금천구","독산동"],[37.465264,126.903489,"o","경성양꼬치","중식","11.23","restaurant","금천구","독산동"],[37.47408,126.900256,"o","신강무연왕꼬치","중식","11.13","restaurant","금천구","독산동"],[37.471588,126.898791,"o","맥PC카페 독산점","기타 휴게음식점","11.11","cafe","금천구","독산동"],[37.462741,126.903616,"o","만두림","기타 음식점","11.10","restaurant","금천구","독산동"],[37.456521,126.888031,"o","빽다방 독산한신점","카페","11.5","cafe","금천구","독산동"],[37.459972,126.897236,"o","스토크 네일","네일","11.5","beauty","금천구","독산동"],[37.467335,126.893177,"o","맛나국수","한식","10.28","restaurant","금천구","독산동"],[37.461094,126.896799,"o","맨릿 독산점","피부관리","10.26","beauty","금천구","독산동"],[37.467109,126.893284,"o","지에스25 금천예지점","편의점","10.23","cafe","금천구","독산동"],[37.467693,126.896559,"o","비비큐 금천독산점","호프·치킨","10.21","restaurant","금천구","독산동"],[37.469716,126.902806,"o","86통닭","호프·치킨","10.19","restaurant","금천구","독산동"],[37.459972,126.897236,"o","임실면가","한식","10.14","restaurant","금천구","독산동"],[37.457706,126.895059,"o","털보해물탕","한식","10.12","restaurant","금천구","독산동"],[37.476207,126.899006,"o","호랑이떡볶이 서울독산점","분식","10.6","restaurant","금천구","독산동"],[37.461544,126.90005,"o","세븐일레븐 금천한빛점","편의점","10.6","cafe","금천구","독산동"],[37.462741,126.903616,"o","정든포차","기타 음식점","10.2","restaurant","금천구","독산동"],[37.475451,126.89621,"o","정든호프커피","기타 음식점","10.1","restaurant","금천구","독산동"],[37.47928,126.901895,"o","명린","중식","10.1","restaurant","금천구","독산동"],[37.472164,126.890314,"o","만두온반","분식","10.1","restaurant","금천구","독산동"],[37.463728,126.89165,"o","독주","호프·치킨","9.29","restaurant","금천구","독산동"],[37.475801,126.897039,"o","하얼빈 평양냉면","중식","9.21","restaurant","금천구","독산동"],[37.461652,126.899984,"o","제육비책","한식","9.17","restaurant","금천구","독산동"],[37.461652,126.899984,"o","아홉채","한식","9.17","restaurant","금천구","독산동"],[37.473906,126.901257,"o","맛집푸드","기타 음식점","9.17","restaurant","금천구","독산동"],[37.474328,126.903578,"o","떴다 어시장","한식","9.14","restaurant","금천구","독산동"],[37.461094,126.896799,"c","맨릿 독산본점","종합미용","10.21","beauty","금천구","독산동"],[37.457706,126.895059,"c","털보해물탕","한식","10.18","restaurant","금천구","독산동"],[37.479291,126.905817,"c","S_nail8796","네일","10.16","beauty","금천구","독산동"],[37.459972,126.897236,"c","식스파운드","빵집","9.21","bakery","금천구","독산동"],[37.473906,126.901257,"c","향퍼라","중식","9.17","restaurant","금천구","독산동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

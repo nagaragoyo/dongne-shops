@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="은평구" data-dong="대조동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">은평구</a> › 대조동</p>
   <h1>대조동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 대조동에서 13곳이 새로 문을 열고 1곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 기타 음식점이 9곳으로 가장 많고, 기타 휴게음식점 6곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 69곳, 폐업 19곳으로 가게 수가 50곳 늘었습니다.</li><li>카페만 보면 1년 동안 5곳이 생기고 0곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 1년 2개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">13</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">1</b></div>
-  <div><span>1년 순증감</span><b>+50</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">13</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">1</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+50</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":13,"c30":1,"o365":69,"c365":19,"o":[4,1,3,11,3,9,6,6,3,8,9,5],"c":[1,0,0,1,4,3,2,3,2,2,0,1]},"restaurant":{"o30":10,"c30":0,"o365":35,"c365":1,"o":[0,0,0,8,1,4,3,4,2,3,6,4],"c":[0,0,0,0,0,0,0,0,0,1,0,0]},"cafe":{"o30":3,"c30":0,"o365":23,"c365":10,"o":[2,1,1,2,1,3,2,1,1,4,3,1],"c":[0,0,0,0,2,1,2,2,2,1,0,0]},"bakery":{"o30":0,"c30":0,"o365":2,"c365":0,"o":[1,0,0,0,0,1,0,0,0,0,0,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"beauty":{"o30":0,"c30":1,"o365":9,"c365":8,"o":[1,0,2,1,1,1,1,1,0,1,0,0],"c":[1,0,0,1,2,2,0,1,0,0,0,1]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.609721,126.929004,"o","+58(플러스58)","기타 음식점","12.9","restaurant","은평구","대조동"],[37.609477,126.927117,"o","뉴욕호프","호프·치킨","12.7","restaurant","은평구","대조동"],[37.608953,126.930524,"o","주씨네 은평냉면","기타 음식점","12.1","restaurant","은평구","대조동"],[37.61496,126.922038,"o","서재 결","기타 음식점","12.1","restaurant","은평구","대조동"],[37.608936,126.921037,"o","거리 카페","기타 음식점","11.27","restaurant","은평구","대조동"],[37.607068,126.922497,"o","큰손닭강정 역촌역점","기타 음식점","11.26","restaurant","은평구","대조동"],[37.611572,126.922175,"o","디어테이블 컴퍼니","기타 음식점","11.25","restaurant","은평구","대조동"],[37.611572,126.922175,"o","디어테이블","기타 음식점","11.25","restaurant","은평구","대조동"],[37.609721,126.929004,"o","짜장집","중식","11.12","restaurant","은평구","대조동"],[37.612609,126.927239,"o","시골총각","기타 휴게음식점","11.11","cafe","은평구","대조동"],[37.609394,126.927768,"o","씨유불광역삼거리점","기타 휴게음식점","11.11","cafe","은평구","대조동"],[37.610345,126.929907,"o","GS25 불광역점","편의점","10.29","cafe","은평구","대조동"],[37.615115,126.922412,"o","두남푸드","기타 음식점","10.26","restaurant","은평구","대조동"],[37.617881,126.92161,"o","제우스PC 연신내점","기타 휴게음식점","10.23","cafe","은평구","대조동"],[37.610326,126.92841,"o","부엉이네 수육국밥","한식","10.21","restaurant","은평구","대조동"],[37.61828,126.920387,"o","버거킹 연신내역점","기타 휴게음식점","10.16","cafe","은평구","대조동"],[37.617931,126.921328,"o","니코미윤","일식","10.8","restaurant","은평구","대조동"],[37.613199,126.925972,"o","지에스(GS)25 은평KT점","편의점","10.8","cafe","은평구","대조동"],[37.615326,126.924964,"o","비너스라인 에스테틱","종합미용","10.6","beauty","은평구","대조동"],[37.608999,126.927916,"o","흥부가 기가막혀","양식","9.14","restaurant","은평구","대조동"],[37.61357,126.920532,"c","스피드남성커트","미용실","12.3","beauty","은평구","대조동"],[37.609721,126.929004,"c","소복소복","기타 휴게음식점","10.27","cafe","은평구","대조동"],[37.614132,126.920022,"c","빵집,호프,에스프레소","기타 음식점","10.13","restaurant","은평구","대조동"],[37.609721,126.929004,"c","(주)행복생활에프앤비","기타 휴게음식점","9.29","cafe","은평구","대조동"],[37.609721,126.929004,"c","(주)행복생활에프앤비","기타 휴게음식점","9.23","cafe","은평구","대조동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>

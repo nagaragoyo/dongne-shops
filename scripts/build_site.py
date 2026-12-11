@@ -248,13 +248,41 @@ def shop_rows(rs, kind, limit=300, show=10):
 </div>'''
 
 
-def figures(s):
+def ind_pack(rs):
+    """업종별(\"\"=전체) 30일 개업·폐업, 1년 순증감, 월별 막대"""
+    out = {}
+    groups = {"": rs}
+    for k in IND:
+        sub = [r for r in rs if r["ind"] == k]
+        if sub:
+            groups[k] = sub
+    for k, sub in groups.items():
+        st = stats(sub)
+        out[k] = {"o30": len(st["o30"]), "c30": len(st["c30"]), "o365": len(st["o365"]), "c365": len(st["c365"]),
+                  "o": st["series"]["o"], "c": st["series"]["c"]}
+    return out
+
+
+def row_pack(rs):
+    """표 한 줄의 업종별 숫자 [30일 개업, 30일 폐업, 1년 개업, 1년 폐업]"""
+    p = ind_pack(rs)
+    return {k: [v["o30"], v["c30"], v["o365"], v["c365"]] for k, v in p.items()}
+
+
+def figures(s, rs=None):
     net = len(s["o365"]) - len(s["c365"])
-    return f'''<div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">{len(s["o30"]):,}</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">{len(s["c30"]):,}</b></div>
-  <div><span>1년 순증감</span><b>{"+" if net > 0 else ""}{net:,}</b></div>
-</div>'''
+    pack = ind_pack(rs) if rs is not None else None
+    chips = ""
+    if pack and len(pack) > 2:
+        btns = '<button type="button" data-ind="" aria-pressed="true">전체</button>' + "".join(
+            f'<button type="button" data-ind="{k}" aria-pressed="false">{E(IND[k])}</button>' for k in IND if k in pack)
+        chips = f'<div class="indchips" role="group" aria-label="업종별 통계">{btns}</div>'
+    data = f'<script type="application/json" id="indstats">{jsdata(pack)}</script>' if pack else ""
+    return f'''{chips}<div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">{len(s["o30"]):,}</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">{len(s["c30"]):,}</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">{"+" if net > 0 else ""}{net:,}</b></div>
+</div>{data}'''
 
 
 def ind_table(s):
@@ -371,7 +399,7 @@ def viz(s, rs_open, rs_close, center=None, gu_areas=None, dong_areas=None):
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option>{"".join(f'<option value="{k}">{E(v)}</option>' for k, v in IND.items())}</select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{jsdata(md)}</script>
@@ -411,7 +439,7 @@ def main():
     for gu in sorted(by_gu, key=lambda g: GU_ORDER.index(g) if g in GU_ORDER else 99):
         s = gu_stats[gu] = stats(by_gu[gu])
         net = len(s["o365"]) - len(s["c365"])
-        gu_rows.append(f'<tr><td><a href="{href(0, "seoul", gu, "index.html")}">{E(gu)}</a></td><td class="o">{len(s["o30"])}</td>'
+        gu_rows.append(f'<tr data-k=\'{E(jsdata(row_pack(by_gu[gu])))}\'><td><a href="{href(0, "seoul", gu, "index.html")}">{E(gu)}</a></td><td class="o">{len(s["o30"])}</td>'
                        f'<td class="c">{len(s["c30"])}</td><td>{len(s["o365"])}</td><td>{len(s["c365"])}</td>'
                        f'<td><b>{"+" if net > 0 else ""}{net}</b></td></tr>')
 
@@ -438,7 +466,7 @@ def main():
     <ul class="sugg" role="listbox" hidden></ul>
   </div>
   {lead_block("서울", all_s)}
-  {figures(all_s)}
+  {figures(all_s, shops)}
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -471,11 +499,11 @@ def main():
         drow = []
         for dong in sorted(dongs, key=lambda d: len(dong_stats[(gu, d)]["o365"]), reverse=True):
             ds = dong_stats[(gu, dong)]
-            drow.append(f'<tr><td><a href="{href(0, dong + ".html")}">{E(dong)}</a></td><td class="o">{len(ds["o30"])}</td>'
+            drow.append(f'<tr data-k=\'{E(jsdata(row_pack(by_dong[(gu, dong)])))}\'><td><a href="{href(0, dong + ".html")}">{E(dong)}</a></td><td class="o">{len(ds["o30"])}</td>'
                         f'<td class="c">{len(ds["c30"])}</td><td>{len(ds["o365"])}</td><td>{len(ds["c365"])}</td></tr>')
         crumbs = f'<p class="crumbs"><a href="../../index.html">서울</a> › {E(gu)}</p>'
         body = f'''{lead_block(gu, s)}
-  {figures(s)}
+  {figures(s, rs)}
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap">{viz(s, s["o90"], s["c90"], dong_areas=areas([(d, f"seoul/{gu}/{d}.html", by_dong[(gu, d)], dong_stats[(gu, d)]) for d in dongs]))}</div></section>
@@ -498,7 +526,7 @@ def main():
             sib = "".join(f'<a href="{href(0, d + ".html")}">{E(d)}</a>' for d in dongs if d != dong)
             crumbs = f'<p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">{E(gu)}</a> › {E(dong)}</p>'
             body = f'''{lead_block(dong, ds)}
-  {figures(ds)}
+  {figures(ds, by_dong[(gu, dong)])}
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap">{viz(ds, ds["o90"], ds["c90"])}</div></section>

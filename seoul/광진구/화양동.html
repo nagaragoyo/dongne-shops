@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=1f5152a7">
+<link rel="stylesheet" href="../../assets/style.css?v=31546188">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
 <body data-root="../../" data-gu="광진구" data-dong="화양동">
@@ -34,11 +34,11 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">광진구</a> › 화양동</p>
   <h1>화양동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 30일 동안 화양동에서 6곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"><li>최근 석 달 새로 연 곳 가운데는 한식이 8곳으로 가장 많고, 기타 음식점 3곳이 뒤를 잇습니다.</li><li>최근 1년으로 보면 개업 98곳, 폐업 19곳으로 가게 수가 79곳 늘었습니다.</li><li>카페만 보면 1년 동안 10곳이 생기고 0곳이 사라졌습니다.</li><li>최근 1년 사이 문을 닫은 가게들의 평균 영업 기간은 약 2년 6개월입니다.</li></ul>
-  <div class="figs">
-  <div><span>최근 30일 개업</span><b class="o">6</b></div>
-  <div><span>최근 30일 폐업</span><b class="c">0</b></div>
-  <div><span>1년 순증감</span><b>+79</b></div>
-</div>
+  <div class="indchips" role="group" aria-label="업종별 통계"><button type="button" data-ind="" aria-pressed="true">전체</button><button type="button" data-ind="restaurant" aria-pressed="false">음식점</button><button type="button" data-ind="cafe" aria-pressed="false">카페·간편식</button><button type="button" data-ind="bakery" aria-pressed="false">빵집</button><button type="button" data-ind="beauty" aria-pressed="false">미용실·뷰티</button></div><div class="figs">
+  <div><span>최근 30일 개업 <em class="figind"></em></span><b class="o" id="f-o30">6</b></div>
+  <div><span>최근 30일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">0</b></div>
+  <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">+79</b></div>
+</div><script type="application/json" id="indstats">{"":{"o30":6,"c30":0,"o365":98,"c365":19,"o":[6,4,1,11,7,18,13,10,15,2,10,0],"c":[0,1,3,3,1,5,1,1,1,1,0,0]},"restaurant":{"o30":5,"c30":0,"o365":53,"c365":1,"o":[0,0,0,4,4,7,11,8,10,0,9,0],"c":[0,0,0,0,0,0,0,0,0,1,0,0]},"cafe":{"o30":0,"c30":0,"o365":17,"c365":1,"o":[4,2,0,2,2,5,0,1,0,0,0,0],"c":[0,0,0,1,0,0,0,0,0,0,0,0]},"bakery":{"o30":0,"c30":0,"o365":2,"c365":2,"o":[0,0,0,1,0,0,0,0,0,1,0,0],"c":[0,1,0,0,0,1,0,0,0,0,0,0]},"beauty":{"o30":1,"c30":0,"o365":26,"c365":15,"o":[2,2,1,4,1,6,2,1,5,1,1,0],"c":[0,0,3,2,1,4,1,1,1,0,0,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
@@ -48,7 +48,7 @@
     <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
-  <div><h2 class="h3">월별 개업·폐업</h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
   <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
 </div>
 <script type="application/json" id="mapdata">{"pts":[[37.54726,127.067674,"o","김여주피자 광진점","양식","11.30","restaurant","광진구","화양동"],[37.546495,127.075587,"o","컴포즈커피 건대후문점","기타 음식점","11.23","restaurant","광진구","화양동"],[37.542442,127.065497,"o","킴킴(KIM KIM)","호프·치킨","11.18","restaurant","광진구","화양동"],[37.546873,127.074179,"o","모리(MORY)","일반미용업, 네일미용업, 화장ㆍ분장 미용업","11.17","beauty","광진구","화양동"],[37.54781,127.06785,"o","피커스피자 광진점","기타 음식점","11.13","restaurant","광진구","화양동"],[37.542132,127.07081,"o","접시포차 건대직영점","한식","11.12","restaurant","광진구","화양동"],[37.543503,127.0699,"o","피아짜(PIAZZA)","양식","11.4","restaurant","광진구","화양동"],[37.54741,127.071614,"o","루노아(LUNOAH)","한식","11.2","restaurant","광진구","화양동"],[37.542183,127.070987,"o","래쉬플로","메이크업","10.26","beauty","광진구","화양동"],[37.543422,127.067624,"o","온도(ON DOUGH)","빵집","10.19","bakery","광진구","화양동"],[37.545532,127.078018,"o","홍장도 칼집구이 건대점","한식","9.28","restaurant","광진구","화양동"],[37.545532,127.078018,"o","야야할매 김치찜 건대점","한식","9.28","restaurant","광진구","화양동"],[37.545294,127.075705,"o","골목닭","한식","9.22","restaurant","광진구","화양동"],[37.543627,127.066436,"o","무화","한식","9.21","restaurant","광진구","화양동"],[37.545995,127.073992,"o","라프네일(LAF NAIL)","네일미용업, 화장ㆍ분장 미용업","9.21","beauty","광진구","화양동"],[37.542807,127.069414,"o","지원스튜디오(JIWON STUDIO)","종합미용","9.18","beauty","광진구","화양동"],[37.545409,127.078487,"o","후라이드참잘하는집 건대입구점","한식","9.17","restaurant","광진구","화양동"],[37.54151,127.06869,"o","멜루비 건대본점","종합미용","9.17","beauty","광진구","화양동"],[37.545995,127.073992,"o","할렐루야에스테틱","피부관리","9.17","beauty","광진구","화양동"],[37.542875,127.070825,"o","고베규카츠 건대점","일식","9.15","restaurant","광진구","화양동"],[37.545995,127.073992,"c","굴림샤브&콩국수 어린이대공원점","한식","10.6","restaurant","광진구","화양동"],[37.545995,127.073992,"c","밝은네일","네일","9.21","beauty","광진구","화양동"]],"center":null,"gu":[],"dong":[]}</script>
@@ -81,6 +81,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=c9b5767a"></script>
-<script src="../../assets/app.js?v=1b99d5f7"></script>
+<script src="../../assets/app.js?v=73fe5f9e"></script>
 </body>
 </html>
