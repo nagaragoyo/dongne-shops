@@ -22,7 +22,13 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 SINCE = "20250101"                       # 이 날짜 이후의 개업·폐업만 다룸
-MAX_CALLS = int(os.environ.get("MAX_CALLS", "220"))   # 업종별 1회 실행 호출 한도 (하루 2회 실행 → 440 < 500)
+MAX_CALLS = int(os.environ.get("MAX_CALLS", "200"))   # 업종별 1회 실행 호출 한도 (하루 2회 실행 → 400 < 500)
+TIME_BUDGET = int(os.environ.get("TIME_BUDGET", "1200"))   # 실행 1회 최대 시간(초). 넘으면 저장하고 다음 실행에서 이어받음
+_DEADLINE = [time.time() + TIME_BUDGET]   # 업종마다 main()에서 다시 정함
+
+
+def out_of_time():
+    return time.time() > _DEADLINE[0]
 ROWS = 100                               # API 최대값
 BASE = "https://apis.data.go.kr/1741000"
 
@@ -55,13 +61,14 @@ def call(path, params, key):
     for attempt in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "dongne-shops-bot/1.0"})
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=25) as r:
                 raw = r.read().decode("utf-8", errors="replace")
             data = json.loads(raw)
             break
         except json.JSONDecodeError:
             raise RuntimeError(f"JSON이 아닌 응답: {raw[:200]}")
         except Exception as e:
+            print(f"    재시도 {attempt + 1}: {type(e).__name__}: {e}", flush=True)
             if attempt == 2:
                 raise
             time.sleep(3 * (attempt + 1))
@@ -167,9 +174,12 @@ def run_industry(key_name, path, store, st, key):
         if st.get("phase_done", {}).get(name):
             continue
         page = st.setdefault("page", {}).get(name, 1)
-        while calls < MAX_CALLS:
+        while calls < MAX_CALLS and not out_of_time():
+            t0 = time.time()
             items, total = call(path, {**params, "pageNo": page}, key)
             calls += 1
+            if calls == 1 or calls % 25 == 0:
+                print(f"    {key_name}/{name}: {page}쪽 / 전체 {total}건, 응답 {time.time() - t0:.1f}초", flush=True)
             for it in items:
                 rec = record(it)
                 if rec and it.get("MNG_NO"):
@@ -181,8 +191,8 @@ def run_industry(key_name, path, store, st, key):
                 break
             page += 1
             st["page"][name] = page
-        if calls >= MAX_CALLS:
-            print(f"  {key_name}: 호출 한도 도달, '{name}' 단계 {page}쪽부터 다음 실행에서 이어받음")
+        if calls >= MAX_CALLS or out_of_time():
+            print(f"  {key_name}: 호출·시간 한도 도달, '{name}' 단계 {page}쪽부터 다음 실행에서 이어받음")
             return calls, added
     # 3단계: 매일 바뀐 것만
     since = st.get("last_sync")
@@ -190,7 +200,7 @@ def run_industry(key_name, path, store, st, key):
         since = (dt.datetime.now() - dt.timedelta(days=5)).strftime("%Y%m%d000000")
     started = dt.datetime.now().strftime("%Y%m%d%H%M%S")
     page = 1
-    while calls < MAX_CALLS:
+    while calls < MAX_CALLS and not out_of_time():
         items, total = call(path, {**seoul, "cond[DAT_UPDT_PNT::GTE]": since, "pageNo": page}, key)
         calls += 1
         for it in items:
@@ -219,12 +229,13 @@ def main():
         if isinstance(store, dict) and store.get("__sample__"):
             store = {}
         st = state.setdefault(k, {})
+        _DEADLINE[0] = time.time() + TIME_BUDGET / len(INDUSTRIES)   # 업종별로 시간 나눠 쓰기
         try:
             calls, added = run_industry(k, path, store, st, key)
-            print(f"  ✓ {label}: 호출 {calls}회, 갱신 {added}건, 누적 {len(store)}곳")
+            print(f"  ✓ {label}: 호출 {calls}회, 갱신 {added}건, 누적 {len(store)}곳", flush=True)
         except Exception as e:
             msg = f"{label}: {type(e).__name__}: {e}"
-            print(f"  ✗ {msg}", file=sys.stderr)
+            print(f"  ✗ {msg}", flush=True)
             errors.append(msg)
         save(sp, store)
     state["errors"] = errors
