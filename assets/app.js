@@ -112,11 +112,11 @@
       const fo = document.getElementById('m-o'), fc = document.getElementById('m-c'), fi = document.getElementById('m-ind');
       const draw = () => {
         layer.clearLayers();
-        const co = css('--o'), cc = css('--c');
+        const co = css('--o'), cc = css('--c'), ring = css('--bg') || '#fff';
         for (const [lat, lng, k, name, lab, d, ind, gu, dong] of pts) {
           if ((k === 'o' && fo && !fo.checked) || (k === 'c' && fc && !fc.checked)) continue;
           if (fi && fi.value && ind !== fi.value) continue;
-          const m = L.circleMarker([lat, lng], { radius: 6, weight: 1.5, color: '#fff', fillColor: k === 'o' ? co : cc, fillOpacity: .9 });
+          const m = L.circleMarker([lat, lng], { radius: 7, weight: 2, color: ring, fillColor: k === 'o' ? co : cc, fillOpacity: .95 });
           const div = document.createElement('div');
           const b = document.createElement('b'); b.textContent = name;
           const s = document.createElement('div'); s.textContent = `${lab} · ${d} ${k === 'o' ? '개업' : '폐업'}`;
