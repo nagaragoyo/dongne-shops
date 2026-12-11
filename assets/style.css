@@ -159,3 +159,8 @@ td.bar{background:linear-gradient(to left,rgba(255,255,255,.09) var(--w),transpa
 td.bar.o{background-image:linear-gradient(to left,rgba(110,207,140,.18) var(--w),transparent var(--w))}
 td.bar.c{background-image:linear-gradient(to left,rgba(232,124,104,.18) var(--w),transparent var(--w))}
 .rank li{position:relative}
+.indchips{display:block;overflow:visible}
+.indtop,.indsub{display:flex;flex-wrap:wrap;gap:8px}
+.indsub{margin-top:8px;padding:8px 0 0 12px;border-left:3px solid var(--sign)}
+.indsub button{font-size:13px;min-height:34px;border-color:var(--rule)}
+.indtop button{font-size:15px}

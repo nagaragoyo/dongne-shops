@@ -1,3 +1,4 @@
+const GRP = (() => { try { return JSON.parse(document.getElementById('groups').textContent); } catch (e) { return {}; } })();
 /* 동네 찾기, 지도(Leaflet), 월별 막대 그래프 */
 {
   const get = id => { const el = document.getElementById(id); try { return el ? JSON.parse(el.textContent) : null; } catch (e) { return null; } };
@@ -122,7 +123,7 @@
         const co = css('--o'), cc = css('--c'), ring = css('--bg') || '#fff';
         for (const [lat, lng, k, name, lab, d, ind, gu, dong] of pts) {
           if ((k === 'o' && fo && !fo.checked) || (k === 'c' && fc && !fc.checked)) continue;
-          if (fi && fi.value && ind !== fi.value) continue;
+          if (fi && fi.value && (fi.value.startsWith('g:') ? !((GRP[fi.value] || []).includes(ind)) : ind !== fi.value)) continue;
           const m = L.circleMarker([lat, lng], { radius: 7, weight: 2, color: ring, fillColor: k === 'o' ? co : cc, fillOpacity: .95 });
           const div = document.createElement('div');
           const b = document.createElement('b'); b.textContent = name;
@@ -221,8 +222,14 @@
     const fmt = n => n.toLocaleString('ko-KR');
     const setInd = ind => {
       const d = IS[ind] || IS[''];
-      chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ind === ind));
-      const name = ind ? chips.querySelector(`button[data-ind="${ind}"]`).textContent : '';
+      const grp = ind.startsWith('g:') ? ind : (Object.keys(GRP).find(g => GRP[g].includes(ind)) || '');
+      chips.querySelectorAll('.grp').forEach(b => b.setAttribute('aria-pressed', b.dataset.ind === grp));
+      chips.querySelectorAll('.indsub').forEach(r => {
+        r.hidden = r.dataset.g !== grp;
+        r.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ind === ind));
+      });
+      const btn = ind && chips.querySelector(`button[data-ind="${ind}"]`);
+      const name = btn ? btn.textContent : '';
       document.getElementById('f-o30').textContent = fmt(d.o30);
       document.getElementById('f-c30').textContent = fmt(d.c30);
       const fp = document.getElementById('f-pop'); if (fp) fp.textContent = fmt(d.p || 0);

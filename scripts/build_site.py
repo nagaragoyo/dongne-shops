@@ -22,6 +22,11 @@ TODAY = dt.date.today()
 IND = {"restaurant": "음식점", "cafe": "카페·간편식", "bakery": "빵집", "beauty": "미용실·뷰티",
        "side": "반찬·떡·즉석식품", "butcher": "정육점", "laundry": "세탁소", "barber": "이발소", "pharmacy": "약국",
        "optical": "안경점", "fitness": "헬스장", "vet": "동물병원", "petgroom": "반려동물 미용", "pcbang": "PC방"}
+GROUPS = [("food", "먹거리", ["restaurant", "cafe", "bakery", "side", "butcher"]),
+          ("life", "생활", ["beauty", "barber", "laundry", "optical", "pharmacy"]),
+          ("leisure", "건강·여가", ["fitness", "pcbang"]),
+          ("pet", "반려동물", ["vet", "petgroom"])]
+GROUP_OF = {k: g for g, _, ks in GROUPS for k in ks}
 GU_ORDER = ["종로구", "중구", "용산구", "성동구", "광진구", "동대문구", "중랑구", "성북구", "강북구", "도봉구", "노원구", "은평구", "서대문구",
             "마포구", "양천구", "강서구", "구로구", "금천구", "영등포구", "동작구", "관악구", "서초구", "강남구", "송파구", "강동구"]
 
@@ -274,6 +279,10 @@ def ind_pack(rs):
         sub = [r for r in rs if r["ind"] == k]
         if sub:
             groups[k] = sub
+    for g, _, ks in GROUPS:
+        sub = [r for r in rs if r["ind"] in ks]
+        if sub:
+            groups["g:" + g] = sub
     for k, sub in groups.items():
         st = stats(sub)
         out[k] = {"o30": len(st["o30"]), "c30": len(st["c30"]), "o365": len(st["o365"]), "c365": len(st["c365"]), "p": len(st["p90"]),
@@ -292,9 +301,14 @@ def figures(s, rs=None):
     pack = ind_pack(rs) if rs is not None else None
     chips = ""
     if pack and len(pack) > 2:
-        btns = '<button type="button" data-ind="" aria-pressed="true">전체</button>' + "".join(
-            f'<button type="button" data-ind="{k}" aria-pressed="false">{E(IND[k])}</button>' for k in IND if k in pack)
-        chips = f'<div class="indchips" role="group" aria-label="업종별 통계">{btns}</div>'
+        top = '<button type="button" class="grp" data-ind="" aria-pressed="true">전체</button>' + "".join(
+            f'<button type="button" class="grp" data-ind="g:{g}" aria-pressed="false">{E(name)}</button>'
+            for g, name, ks in GROUPS if "g:" + g in pack)
+        subs = "".join(
+            f'<div class="indsub" data-g="g:{g}" hidden>' + "".join(
+                f'<button type="button" data-ind="{k}" aria-pressed="false">{E(IND[k])}</button>' for k in ks if k in pack) + '</div>'
+            for g, name, ks in GROUPS if "g:" + g in pack)
+        chips = f'<div class="indchips" role="group" aria-label="업종별 통계"><div class="indtop">{top}</div>{subs}</div>'
     data = f'<script type="application/json" id="indstats">{jsdata(pack)}</script>' if pack else ""
     return f'''{chips}<div class="figs">
   <div><span>최근 90일 개업 <em class="figind"></em></span><b class="o" id="f-o30">{len(s["o30"]):,}</b></div>
@@ -347,6 +361,7 @@ def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong="", no
 <link rel="stylesheet" href="{a}assets/style.css?v={ASSET_V.get('style.css', '0')}">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
+<script type="application/json" id="groups">{jsdata({"g:" + g: ks for g, _, ks in GROUPS})}</script>
 <body class="{'home' if path_parts == ['index.html'] else ''}" data-root="{a}" data-gu="{E(gu)}" data-dong="{E(dong)}">
 <header class="top"><div class="wrap">
   <a class="logo" href="{a}index.html"><span>동네</span> 가게 소식</a>
@@ -415,7 +430,7 @@ def viz(s, rs_open, rs_close, center=None, gu_areas=None, dong_areas=None):
   <div><div class="mapbar">
     <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
     <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
-    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option>{"".join(f'<option value="{k}">{E(v)}</option>' for k, v in IND.items())}</select>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option>{"".join(f'<optgroup label="{E(n)}"><option value="g:{g}">{E(n)} 전체</option>' + "".join(f'<option value="{k}">{E(IND[k])}</option>' for k in ks) + '</optgroup>' for g, n, ks in GROUPS)}</select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>

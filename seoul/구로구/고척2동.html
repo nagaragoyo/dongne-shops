@@ -12,9 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/style.css?v=663d9ec4">
+<link rel="stylesheet" href="../../assets/style.css?v=720c8e85">
 <!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
 </head>
+<script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
 <body class="" data-root="../../" data-gu="구로구" data-dong="고척2동">
 <header class="top"><div class="wrap">
   <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
@@ -34,19 +35,19 @@
   <p class="crumbs"><a href="../../index.html">서울</a> › <a href="index.html">구로구</a> › 고척2동</p>
   <h1>고척2동 새로 생긴 가게, 문 닫은 가게</h1>
   <p class="lead">최근 90일 동안 고척2동에서 새로 인허가를 받거나 폐업한 가게는 없었습니다.</p><ul class="points"><li>최근 1년으로 보면 개업 0곳, 폐업 0곳으로 가게 수가 그대로입니다.</li></ul>
-  <div class="figs">
+  <div class="indchips" role="group" aria-label="업종별 통계"><div class="indtop"><button type="button" class="grp" data-ind="" aria-pressed="true">전체</button><button type="button" class="grp" data-ind="g:life" aria-pressed="false">생활</button></div><div class="indsub" data-g="g:life" hidden><button type="button" data-ind="pharmacy" aria-pressed="false">약국</button></div></div><div class="figs">
   <div><span>최근 90일 개업 <em class="figind"></em></span><b class="o" id="f-o30">0</b></div>
   <div><span>최근 90일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">0</b></div>
   <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">0</b></div>
   <div><span>최근 90일 팝업·단기 <em class="figind"></em></span><b class="p" id="f-pop">0</b><small class="muted">2개월 안에 닫은 곳</small></div>
-</div><script type="application/json" id="indstats">{"":{"o30":0,"c30":0,"o365":0,"c365":0,"p":0,"o":[0,0,0,0,0,0,0,0,0,0,0,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"pharmacy":{"o30":0,"c30":0,"o365":0,"c365":0,"p":0,"o":[0,0,0,0,0,0,0,0,0,0,0,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]}}</script>
+</div><script type="application/json" id="indstats">{"":{"o30":0,"c30":0,"o365":0,"c365":0,"p":0,"o":[0,0,0,0,0,0,0,0,0,0,0,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"pharmacy":{"o30":0,"c30":0,"o365":0,"c365":0,"p":0,"o":[0,0,0,0,0,0,0,0,0,0,0,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]},"g:life":{"o30":0,"c30":0,"o365":0,"c365":0,"p":0,"o":[0,0,0,0,0,0,0,0,0,0,0,0],"c":[0,0,0,0,0,0,0,0,0,0,0,0]}}</script>
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="viz">
   <div><div class="mapbar">
     <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
     <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
-    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="beauty">미용실·뷰티</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option><option value="laundry">세탁소</option><option value="barber">이발소</option><option value="pharmacy">약국</option><option value="optical">안경점</option><option value="fitness">헬스장</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option><option value="pcbang">PC방</option></select>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><optgroup label="먹거리"><option value="g:food">먹거리 전체</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option></optgroup><optgroup label="생활"><option value="g:life">생활 전체</option><option value="beauty">미용실·뷰티</option><option value="barber">이발소</option><option value="laundry">세탁소</option><option value="optical">안경점</option><option value="pharmacy">약국</option></optgroup><optgroup label="건강·여가"><option value="g:leisure">건강·여가 전체</option><option value="fitness">헬스장</option><option value="pcbang">PC방</option></optgroup><optgroup label="반려동물"><option value="g:pet">반려동물 전체</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option></optgroup></select>
   </div>
   <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
   <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
@@ -66,6 +67,6 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../../assets/places.js?v=6c66cf84"></script>
-<script src="../../assets/app.js?v=cadb56ef"></script>
+<script src="../../assets/app.js?v=0ad5fb5b"></script>
 </body>
 </html>
