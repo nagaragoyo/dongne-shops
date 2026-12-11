@@ -2,6 +2,7 @@
 """
 data/shops/*.json → 정적 사이트 (서울 전체, 구별, 동별 페이지 + 자동 해설)
 - 해설 문장은 HTML에 미리 써 넣어 검색엔진이 그대로 읽게 합니다.
+- 페이지는 public/ 폴더에 만들고 Cloudflare Pages는 이 폴더만 배포합니다(원본 data/는 배포 안 함).
 - 환경변수 SITE_URL로 canonical, sitemap 주소를 정합니다.
 """
 import datetime as dt
@@ -14,7 +15,8 @@ from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-OUT = ROOT
+OUT = os.path.join(ROOT, "public")  # Cloudflare Pages가 배포하는 폴더 (원본 데이터 data/는 배포하지 않음)
+STATIC = ["_headers", "googleddde43124e33ab38.html", "naver5e3018bfb24b4eea9e6ab22090d49f93.html"]
 SITE_URL = (os.environ.get("SITE_URL") or "https://example.com").rstrip("/")
 SITE = "동네 가게 소식"
 E = html.escape
@@ -456,7 +458,10 @@ def faq_html():
 # ------------------------------------------------------------------ 생성
 def main():
     # 이전에 만든 구·동 페이지 지우기
-    shutil.rmtree(os.path.join(OUT, "seoul"), ignore_errors=True)
+    shutil.rmtree(OUT, ignore_errors=True)
+    shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
+    for f in STATIC:
+        shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))
     urls = []
     by_gu = defaultdict(list)
     for r in shops:
