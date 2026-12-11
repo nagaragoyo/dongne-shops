@@ -204,6 +204,7 @@
       const name = ind ? chips.querySelector(`button[data-ind="${ind}"]`).textContent : '';
       document.getElementById('f-o30').textContent = fmt(d.o30);
       document.getElementById('f-c30').textContent = fmt(d.c30);
+      const fp = document.getElementById('f-pop'); if (fp) fp.textContent = fmt(d.p || 0);
       const net = d.o365 - d.c365;
       document.getElementById('f-net').textContent = (net > 0 ? '+' : '') + fmt(net);
       document.querySelectorAll('.figind').forEach(e => { e.textContent = name ? `· ${name}` : ''; });

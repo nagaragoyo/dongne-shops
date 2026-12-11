@@ -158,7 +158,9 @@ def stats(rs):
     mo = Counter((r["od"].year, r["od"].month) for r in opens)
     mc = Counter((r["cd"].year, r["cd"].month) for r in closes)
     life = [(r["cd"] - r["od"]).days for r in c365 if r["od"] and r["cd"] >= r["od"]]
+    pops = sorted([r for r in rs if r.get("popup") and r["od"] >= w90], key=lambda r: r["od"], reverse=True)
     return dict(
+        p90=pops,
         o30=o30, c30=c30, o365=o365, c365=c365,
         o90=sorted([r for r in opens if r["od"] >= w90], key=lambda r: r["od"], reverse=True),
         c90=sorted([r for r in closes if r["cd"] >= w90], key=lambda r: r["cd"], reverse=True),
@@ -232,10 +234,10 @@ def jsdata(obj):
 def shop_rows(rs, kind, limit=300, show=10):
     rows = []
     for i, r in enumerate(rs[:limit]):
-        d = r["od"] if kind == "o" else r["cd"]
+        d = r["cd"] if kind == "c" else r["od"]
         addr = r["addr"].replace("서울특별시 ", "").replace(r["gu"] + " ", "", 1)
         extra = ""
-        if kind == "c" and r["od"]:
+        if kind in ("c", "p") and r["od"] and r["cd"]:
             extra = f'<span class="life">{years_months((r["cd"] - r["od"]).days)} 영업</span>'
         q = f'{r["n"]} {r["lab"]} {IND.get(r["ind"], "")} {r["dong"]} {addr}'.lower()
         rows.append(f'<li data-q="{E(q)}"{" hidden" if i >= show else ""}><time>{sd(d)}</time><div><b>{E(r["n"])}</b> <span class="tag t-{r["ind"]}">{E(r["lab"])}</span>{extra}'
@@ -243,7 +245,7 @@ def shop_rows(rs, kind, limit=300, show=10):
     if not rows:
         return '<p class="muted">해당 기간에 기록이 없습니다.</p>'
     total = len(rs)
-    note = f"최근 90일 {total:,}곳" + (f" 중 최근 {limit:,}곳에서 찾습니다" if total > limit else "")
+    note = f"최근 90일 {total:,}곳" + (" · 문 연 지 2개월 안에 닫은 곳" if kind == "p" else "") + (f" 중 최근 {limit:,}곳에서 찾습니다" if total > limit else "")
     return f'''<div class="shoplist" data-show="{show}">
   <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
   <p class="muted small listnote">{note}</p>
@@ -263,7 +265,7 @@ def ind_pack(rs):
             groups[k] = sub
     for k, sub in groups.items():
         st = stats(sub)
-        out[k] = {"o30": len(st["o30"]), "c30": len(st["c30"]), "o365": len(st["o365"]), "c365": len(st["c365"]),
+        out[k] = {"o30": len(st["o30"]), "c30": len(st["c30"]), "o365": len(st["o365"]), "c365": len(st["c365"]), "p": len(st["p90"]),
                   "o": st["series"]["o"], "c": st["series"]["c"]}
     return out
 
@@ -287,6 +289,7 @@ def figures(s, rs=None):
   <div><span>최근 90일 개업 <em class="figind"></em></span><b class="o" id="f-o30">{len(s["o30"]):,}</b></div>
   <div><span>최근 90일 폐업 <em class="figind"></em></span><b class="c" id="f-c30">{len(s["c30"]):,}</b></div>
   <div><span>1년 순증감 <em class="figind"></em></span><b id="f-net">{"+" if net > 0 else ""}{net:,}</b></div>
+  <div><span>최근 90일 팝업·단기 <em class="figind"></em></span><b class="p" id="f-pop">{len(s["p90"]):,}</b></div>
 </div>{data}'''
 
 
@@ -415,7 +418,7 @@ FAQ = [
     ("개업일과 폐업일은 어떻게 정하나요?", "구청에 영업 인허가를 받은 날짜와 폐업 신고를 한 날짜를 씁니다. 실제로 문을 연 날이나 마지막 영업일과는 며칠에서 몇 주 차이가 날 수 있습니다."),
     ("데이터는 얼마나 자주 바뀌나요?", "공공데이터포털이 매일 갱신하며, 보통 이틀 전 기준입니다. 이 사이트도 매일 자동으로 다시 만들어집니다."),
     ("오래된 가게가 새로 생긴 가게로 나와요.", "주인이 바뀌거나 업종을 바꾸면 구청에 인허가를 새로 받기 때문에 서류상 새 가게가 됩니다. 같은 주소, 같은 이름으로 예전 기록이 있으면 새로 생긴 가게로 세지 않도록 걸러내지만, 이름이 조금 바뀌었거나 예전 기록이 공개 데이터에 없으면 걸러지지 않을 수 있습니다."),
-    ("팝업 매장도 개업·폐업에 들어가나요?", "문을 연 뒤 2개월 안에 닫은 팝업·단기 매장은 동네 상권 변화와 거리가 멀어 개업·폐업 숫자와 목록에서 뺍니다."),
+    ("팝업 매장도 개업·폐업에 들어가나요?", "문을 연 뒤 2개월 안에 닫은 팝업·단기 매장은 동네 상권 변화와 거리가 멀어 개업·폐업 숫자에서 빼고 '팝업·단기 매장' 통계와 목록으로 따로 보여 줍니다."),
     ("어떤 업종을 다루나요?", "음식점, 카페와 간편식, 빵집, 미용실·뷰티, 반찬가게·떡집 같은 즉석식품, 정육점, 세탁소, 이발소, 약국, 안경점, 헬스장, 동물병원, 반려동물 미용, PC방을 다룹니다. 꽃집이나 옷가게처럼 구청 인허가가 필요 없는 업종은 공공데이터에 없어 다루지 못합니다."),
 ]
 
@@ -493,6 +496,7 @@ def main():
   <div><h2>최근 새로 연 가게</h2>{shop_rows(all_s["o90"], "o")}</div>
   <div><h2>최근 문 닫은 가게</h2>{shop_rows(all_s["c90"], "c")}</div>
 </div></section>
+<section class="band"><div class="wrap"><h2>최근 팝업·단기 매장</h2><p class="muted small">백화점 행사·한시적 영업처럼 2개월 안에 문을 닫은 곳입니다. 위 개업·폐업 숫자에는 넣지 않습니다.</p>{shop_rows(all_s["p90"], "p")}</div></section>
 <section class="band"><div class="wrap"><div class="prose">{faq_html()}<div class="ad" id="ad-2"></div></div></div></section>'''
     urls.append(page(["index.html"], "서울 동네별 새로 생긴 가게·문 닫은 가게 | " + SITE,
                      "서울 25개 구, 동네별로 새로 문 연 음식점·카페·빵집·미용실과 문 닫은 가게를 매일 업데이트합니다.",
@@ -521,6 +525,7 @@ def main():
   <div><h2>최근 새로 연 가게</h2>{shop_rows(s["o90"], "o")}</div>
   <div><h2>최근 문 닫은 가게</h2>{shop_rows(s["c90"], "c")}</div>
 </div></section>
+<section class="band"><div class="wrap"><h2>{E(gu)} 팝업·단기 매장</h2><p class="muted small">백화점 행사·한시적 영업처럼 2개월 안에 문을 닫은 곳입니다. 위 개업·폐업 숫자에는 넣지 않습니다.</p>{shop_rows(s["p90"], "p")}</div></section>
 <section class="band"><div class="wrap">{ind_table(s)}</div></section>'''
         urls.append(page(["seoul", gu, "index.html"], f"{gu} 새로 생긴 가게·문 닫은 가게 | {SITE}",
                          f"{gu} 동네별 신규 개업과 폐업 가게, 업종별 추이를 매일 업데이트합니다.",
@@ -540,6 +545,7 @@ def main():
   <div><h2>{E(dong)} 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p>{shop_rows(ds["o90"], "o", 500)}</div>
   <div><h2>{E(dong)} 문 닫은 가게</h2><p class="muted small">최근 90일, 폐업일 기준</p>{shop_rows(ds["c90"], "c", 500)}</div>
 </div></section>
+<section class="band"><div class="wrap"><h2>{E(dong)} 팝업·단기 매장</h2><p class="muted small">백화점 행사·한시적 영업처럼 2개월 안에 문을 닫은 곳입니다. 위 개업·폐업 숫자에는 넣지 않습니다.</p>{shop_rows(ds["p90"], "p")}</div></section>
 <section class="band"><div class="wrap">{ind_table(ds)}
   <div class="ad" id="ad-2"></div>
   <h2>{E(gu)}의 다른 동네</h2><p class="sibs">{sib}</p>
