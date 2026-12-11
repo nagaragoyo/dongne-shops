@@ -49,7 +49,7 @@ def label(ind, sub):
     if ind == "restaurant":
         if "까페" in s or "카페" in s:
             return "카페(음식점)"
-        return {"중국식": "중식", "경양식": "양식", "호프/통닭": "호프·치킨", "기타": "음식점"}.get(s, s or "음식점")
+        return {"중국식": "중식", "경양식": "양식", "호프/통닭": "호프·치킨", "기타": "기타 음식점"}.get(s, s or "기타 음식점")
     if ind == "bakery":
         return "빵집"
     if ind == "beauty":
@@ -64,6 +64,10 @@ try:
 except FileNotFoundError:
     pass
 SAMPLE = bool(state.get("sample"))
+# 처음 전체 받기가 끝나지 않은 업종이 있으면 '수집 중' 안내
+BACKFILL = (not SAMPLE) and any(
+    not (isinstance(v, dict) and v.get("phase_done", {}).get("open") and v.get("phase_done", {}).get("close"))
+    for k, v in state.items() if k in IND)
 
 shops = []
 for ind in IND:
@@ -232,6 +236,7 @@ def page(path_parts, title, desc, h1, body, depth, crumbs=""):
   <nav class="nav"><a href="{a}index.html">서울 전체</a><a href="{a}index.html#gu">구별 보기</a><a href="{a}about.html">소개</a></nav>
 </div></header>
 {'<div class="notice"><div class="wrap">미리보기용 샘플 데이터입니다. 실제 가게가 아니며, 가게 이름은 모두 "샘플"로 시작합니다.</div></div>' if SAMPLE else ''}
+{'<div class="notice"><div class="wrap">처음 데이터를 모으는 중입니다. 며칠 동안은 폐업 수와 순증감이 실제와 다르게 보일 수 있습니다.</div></div>' if BACKFILL else ''}
 <main>
 <section class="hero"><div class="wrap">
   {crumbs}
