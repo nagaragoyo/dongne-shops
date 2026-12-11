@@ -30,7 +30,11 @@ jobs:
       - name: 페이지 생성
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-        run: python scripts/build_site.py
+        run: |
+          # 수집하는 동안 바뀐 최신 코드로 페이지를 만든다
+          git fetch -q origin main
+          git checkout origin/main -- scripts assets .github
+          python scripts/build_site.py
       - name: 커밋
         run: |
           git config user.name "dongne-bot"
