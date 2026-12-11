@@ -102,3 +102,29 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sign);outline-offs
 .map{position:relative}
 .map-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:500;background:rgba(29,27,22,.82);color:#fff;font-size:13px;padding:6px 12px;border-radius:16px;pointer-events:none;white-space:nowrap}
 @media (hover:none){.map-hint{display:none}}
+
+/* 동네 검색 */
+.place-search{position:relative}
+.place-search input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.bigsearch{max-width:620px;margin:0 0 18px}
+.bigsearch input{min-height:54px;font-size:18px;border-width:3px;box-shadow:4px 4px 0 var(--sign)}
+.place-search.mini{flex:1 1 200px;max-width:280px}
+.place-search.mini input{min-height:42px;border-width:1.5px;border-radius:6px}
+.finder .or{font-weight:400;color:var(--mute)}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:1000;list-style:none;margin:0;padding:4px;background:var(--paper);border:2px solid var(--ink);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.sugg li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:6px;cursor:pointer;min-height:44px;align-items:center}
+.sugg li span{color:var(--mute);font-size:13px}
+.sugg li.on,.sugg li:hover{background:var(--sign);color:#1d1b16}.sugg li.on span,.sugg li:hover span{color:#1d1b16}
+.sugg li.none{cursor:default;color:var(--mute)}
+/* 목록 */
+.listq{font:inherit;font-size:16px;width:100%;min-height:42px;padding:0 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);margin:4px 0 2px}
+.listnote{margin:4px 0 6px}
+.shoplist .more{font:inherit;font-weight:800;width:100%;min-height:44px;margin-top:10px;border:1.5px solid var(--ink);border-radius:6px;background:none;color:var(--ink);cursor:pointer}
+.shoplist .more:hover{background:var(--sign);color:#1d1b16}
+/* 지도 묶음 */
+.leaflet-marker-icon.area{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:3px 9px;font:700 13px/1.3 "Noto Sans KR",sans-serif;white-space:nowrap;box-shadow:2px 2px 0 rgba(0,0,0,.25);cursor:pointer;width:auto!important;height:auto!important;transform-origin:center}
+.leaflet-marker-icon.area .ct{display:block;font-size:12px}
+.leaflet-marker-icon.area i{font-style:normal}
+.leaflet-marker-icon.area .o{color:var(--o)}.leaflet-marker-icon.area .c{color:var(--c)}
+.leaflet-marker-icon.area.dong{font-size:12px;padding:2px 7px}
+.leaflet-marker-icon.area:hover{background:var(--sign);color:#1d1b16}

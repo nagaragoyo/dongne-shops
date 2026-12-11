@@ -7,6 +7,68 @@
   const dongUrl = (gu, dong) => `${ROOT}seoul/${enc(gu)}/${enc(dong)}.html`;
   const guUrl = gu => `${ROOT}seoul/${enc(gu)}/index.html`;
 
+  // 동네 검색 (자동완성): 구·동 이름 일부만 입력해도 찾음
+  const norm = t => (t || '').replace(/\s+/g, '').toLowerCase();
+  const INDEX = [];
+  for (const [gu, dongs] of Object.entries(window.PLACES || {})) {
+    INDEX.push({ label: gu, sub: '구 전체', url: () => guUrl(gu), key: norm(gu) });
+    for (const d of dongs) INDEX.push({ label: d, sub: gu, url: () => dongUrl(gu, d), key: norm(d + gu) });
+  }
+  document.querySelectorAll('.place-search').forEach(box => {
+    const inp = box.querySelector('input'), ul = box.querySelector('.sugg');
+    let items = [], cur = -1;
+    const render = () => {
+      const q = norm(inp.value);
+      items = !q ? [] : INDEX.filter(e => e.key.includes(q))
+        .sort((a, b) => (b.key.startsWith(q) - a.key.startsWith(q)) || (b.sub === '구 전체') - (a.sub === '구 전체') || a.label.length - b.label.length)
+        .slice(0, 8);
+      cur = items.length ? 0 : -1;
+      ul.innerHTML = '';
+      items.forEach((e, i) => {
+        const li = document.createElement('li'); li.setAttribute('role', 'option');
+        if (i === cur) li.className = 'on';
+        const b = document.createElement('b'); b.textContent = e.label;
+        const sm = document.createElement('span'); sm.textContent = e.sub;
+        li.append(b, sm);
+        li.addEventListener('mousedown', ev => { ev.preventDefault(); location.href = e.url(); });
+        ul.appendChild(li);
+      });
+      if (q && !items.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = '찾는 동네가 없어요'; ul.appendChild(li); }
+      ul.hidden = !q;
+    };
+    inp.addEventListener('input', render);
+    inp.addEventListener('focus', render);
+    inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; }, 100));
+    inp.addEventListener('keydown', e => {
+      if (!items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); cur = (cur + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        [...ul.children].forEach((li, i) => li.classList.toggle('on', i === cur));
+      } else if (e.key === 'Enter') { e.preventDefault(); location.href = items[Math.max(cur, 0)].url(); }
+      else if (e.key === 'Escape') { ul.hidden = true; }
+    });
+  });
+
+  // 가게 목록: 기본 10곳, 더 보기, 목록 안 검색
+  document.querySelectorAll('.shoplist').forEach(box => {
+    const show = +box.dataset.show || 10, inp = box.querySelector('.listq'), more = box.querySelector('.more'),
+      lis = [...box.querySelectorAll('li')], none = box.querySelector('.nomatch');
+    let limit = show;
+    const apply = () => {
+      const q = (inp.value || '').trim().toLowerCase();
+      let n = 0, matched = 0;
+      for (const li of lis) {
+        const ok = !q || q.split(/\s+/).every(w => li.dataset.q.includes(w));
+        if (ok) matched++;
+        li.hidden = !(ok && n < limit); if (ok && n < limit) n++;
+      }
+      if (more) more.hidden = matched <= limit;
+      none.hidden = matched > 0;
+    };
+    inp.addEventListener('input', () => { limit = inp.value.trim() ? 50 : show; apply(); });
+    if (more) more.addEventListener('click', () => { limit += 20; apply(); });
+  });
+
   // 동네 찾기
   const P = window.PLACES || {}, fGu = document.getElementById('f-gu'), fDong = document.getElementById('f-dong'), finder = document.getElementById('finder');
   if (fGu && fDong) {
@@ -68,9 +130,37 @@
       };
       draw();
       [fo, fc, fi].forEach(el => el && el.addEventListener('change', draw));
+
+      // 구·동 묶음: 멀리서 보면 구/동 단위 숫자, 가까이 가면 가게 점
+      const mkArea = (arr, cls) => {
+        const g = L.layerGroup();
+        for (const [lat, lng, name, path, o, c] of arr) {
+          const html = `<span class="nm"></span><span class="ct"><i class="o">+${o}</i> <i class="c">−${c}</i></span>`;
+          const icon = L.divIcon({ className: 'area ' + cls, html, iconSize: null });
+          const m = L.marker([lat, lng], { icon, title: name, keyboard: true });
+          m.on('add', () => { const el = m.getElement(); if (el) el.querySelector('.nm').textContent = name; });
+          m.on('click', () => { location.href = ROOT + path.split('/').map(enc).join('/'); });
+          g.addLayer(m);
+        }
+        return g;
+      };
+      const guL = mkArea(md.gu || [], 'gu'), dongL = mkArea(md.dong || [], 'dong');
+      const hasGu = (md.gu || []).length, hasDong = (md.dong || []).length;
+      const zoomView = () => {
+        const z = map.getZoom();
+        const showGu = hasGu && z <= 12, showDong = hasDong && !showGu && z <= 14, showPts = !(showGu || showDong);
+        showGu ? guL.addTo(map) : guL.remove();
+        showDong ? dongL.addTo(map) : dongL.remove();
+        showPts ? layer.addTo(map) : layer.remove();
+        const note = document.getElementById('map-mode');
+        if (note) note.textContent = showGu ? '구를 누르면 구 페이지로 가요. 확대하면 동네별로 보여요.' : showDong ? '동네를 누르면 동네 페이지로 가요. 더 확대하면 가게가 보여요.' : '점을 누르면 가게 정보가 보여요.';
+      };
+      map.on('zoomend', zoomView);
       const bounds = pts.map(p => [p[0], p[1]]);
       if (bounds.length) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16 });
       else map.setView(md.center ? [md.center[0], md.center[1]] : [37.5665, 126.978], md.center ? md.center[2] : 12);
+      mapEl.insertAdjacentHTML('afterend', '<p class="map-note" id="map-mode"></p>');
+      zoomView();
       if (!pts.length) mapEl.insertAdjacentHTML('afterend', '<p class="map-note">최근 90일 기록이 없습니다.</p>');
     }
   }

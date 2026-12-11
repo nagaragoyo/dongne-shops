@@ -224,20 +224,28 @@ def jsdata(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def shop_rows(rs, kind, limit=60):
+def shop_rows(rs, kind, limit=300, show=10):
     rows = []
-    for r in rs[:limit]:
+    for i, r in enumerate(rs[:limit]):
         d = r["od"] if kind == "o" else r["cd"]
         addr = r["addr"].replace("서울특별시 ", "").replace(r["gu"] + " ", "", 1)
         extra = ""
         if kind == "c" and r["od"]:
             extra = f'<span class="life">{years_months((r["cd"] - r["od"]).days)} 영업</span>'
-        rows.append(f'<li><time>{sd(d)}</time><div><b>{E(r["n"])}</b> <span class="tag t-{r["ind"]}">{E(r["lab"])}</span>{extra}'
+        q = f'{r["n"]} {r["lab"]} {IND.get(r["ind"], "")} {r["dong"]} {addr}'.lower()
+        rows.append(f'<li data-q="{E(q)}"{" hidden" if i >= show else ""}><time>{sd(d)}</time><div><b>{E(r["n"])}</b> <span class="tag t-{r["ind"]}">{E(r["lab"])}</span>{extra}'
                     f'<small>{E(addr)}</small></div></li>')
     if not rows:
         return '<p class="muted">해당 기간에 기록이 없습니다.</p>'
-    more = f'<p class="muted small">최근 {limit}곳만 보여줍니다.</p>' if len(rs) > limit else ""
-    return f'<ol class="shops {kind}">{"".join(rows)}</ol>{more}'
+    total = len(rs)
+    note = f"최근 90일 {total:,}곳" + (f" 중 최근 {limit:,}곳에서 찾습니다" if total > limit else "")
+    return f'''<div class="shoplist" data-show="{show}">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">{note}</p>
+  <ol class="shops {kind}">{"".join(rows)}</ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  {f'<button type="button" class="more">더 보기</button>' if len(rows) > show else ''}
+</div>'''
 
 
 def figures(s):
@@ -298,7 +306,8 @@ def page(path_parts, title, desc, h1, body, depth, crumbs="", gu="", dong=""):
   <nav class="nav"><a href="{a}index.html">서울 전체</a><a href="{a}index.html#gu">구별 보기</a><a href="{a}about.html">소개</a></nav>
 </div></header>
 <form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
-  <label for="f-gu">동네 찾기</label>
+  <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
+  <label for="f-gu" class="or">또는</label>
   <select id="f-gu" aria-label="구 선택"><option value="">구 선택</option></select>
   <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
   <button type="submit">보기</button>
@@ -333,8 +342,28 @@ def lead_block(place, s):
     return f'<p class="lead">{E(sents[0])}</p><ul class="points">{"".join(f"<li>{E(x)}</li>" for x in sents[1:])}</ul>'
 
 
-def viz(s, rs_open, rs_close, center=None):
-    md = {"pts": mapdata(rs_open, rs_close), "center": center}
+def centroid(rs):
+    pts = [(r["lat"], r["lng"]) for r in rs if r.get("lat")]
+    if not pts:
+        return None
+    pts.sort()
+    lat = pts[len(pts) // 2][0]
+    lng = sorted(p[1] for p in pts)[len(pts) // 2]   # 중앙값이라 멀리 튄 점에 덜 흔들림
+    return round(lat, 5), round(lng, 5)
+
+
+def areas(groups):
+    """groups: [(이름, 경로, 가게들, stats)] -> 지도 묶음 표시용"""
+    out = []
+    for name, path, rs, st in groups:
+        c = centroid(rs)
+        if c:
+            out.append([c[0], c[1], name, path, len(st["o90"]), len(st["c90"])])
+    return out
+
+
+def viz(s, rs_open, rs_close, center=None, gu_areas=None, dong_areas=None):
+    md = {"pts": mapdata(rs_open, rs_close), "center": center, "gu": gu_areas or [], "dong": dong_areas or []}
     return f'''<div class="viz">
   <div><div class="mapbar">
     <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
@@ -404,12 +433,18 @@ def main():
         return f'<ol class="rank">{"".join(li)}</ol>' if li else '<p class="muted">아직 데이터가 없습니다.</p>'
 
     o30, c30 = len(all_s["o30"]), len(all_s["c30"])
-    body = f'''{lead_block("서울", all_s)}
+    body = f'''<div class="bigsearch place-search">
+    <input type="search" placeholder="동네나 구 이름을 입력하세요 (예: 망원동, 성수, 강남구)" aria-label="동네 검색" autocomplete="off">
+    <ul class="sugg" role="listbox" hidden></ul>
+  </div>
+  {lead_block("서울", all_s)}
   {figures(all_s)}
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap">
-  {viz(all_s, all_s["o90"], all_s["c90"], [37.5665, 126.978, 11])}
+  {viz(all_s, all_s["o90"], all_s["c90"], [37.5665, 126.978, 11],
+       gu_areas=areas([(g, f"seoul/{g}/index.html", by_gu[g], gu_stats[g]) for g in gu_stats]),
+       dong_areas=areas([(d, f"seoul/{g}/{d}.html", by_dong[(g, d)], dong_stats[(g, d)]) for (g, d) in dong_stats]))}
 </div></section>
 <section class="band"><div class="wrap two">
   <div><h2>카페가 가장 많이 생긴 동네</h2><p class="muted small">최근 1년 새로 인허가를 받은 카페 수</p>{rank_list(cafe_top, lambda s: s["sub_o"].get("카페", 0))}</div>
@@ -421,8 +456,8 @@ def main():
   <tbody>{"".join(gu_rows)}</tbody></table></div>
 </div></section>
 <section class="band"><div class="wrap two">
-  <div><h2>최근 새로 연 가게</h2>{shop_rows(all_s["o90"], "o", 30)}</div>
-  <div><h2>최근 문 닫은 가게</h2>{shop_rows(all_s["c90"], "c", 30)}</div>
+  <div><h2>최근 새로 연 가게</h2>{shop_rows(all_s["o90"], "o")}</div>
+  <div><h2>최근 문 닫은 가게</h2>{shop_rows(all_s["c90"], "c")}</div>
 </div></section>
 <section class="band"><div class="wrap"><div class="prose">{faq_html()}<div class="ad" id="ad-2"></div></div></div></section>'''
     urls.append(page(["index.html"], "서울 동네별 새로 생긴 가게·문 닫은 가게 | " + SITE,
@@ -443,14 +478,14 @@ def main():
   {figures(s)}
   <div class="ad" id="ad-1"></div>
 </div></section>
-<section class="band"><div class="wrap">{viz(s, s["o90"], s["c90"])}</div></section>
+<section class="band"><div class="wrap">{viz(s, s["o90"], s["c90"], dong_areas=areas([(d, f"seoul/{gu}/{d}.html", by_dong[(gu, d)], dong_stats[(gu, d)]) for d in dongs]))}</div></section>
 <section class="band"><div class="wrap">
   <h2>{E(gu)} 동네별 개업·폐업</h2>
   <div class="scroll"><table><thead><tr><th>동</th><th>30일 개업</th><th>30일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody>{"".join(drow)}</tbody></table></div>
 </div></section>
 <section class="band"><div class="wrap two">
-  <div><h2>최근 새로 연 가게</h2>{shop_rows(s["o90"], "o", 40)}</div>
-  <div><h2>최근 문 닫은 가게</h2>{shop_rows(s["c90"], "c", 40)}</div>
+  <div><h2>최근 새로 연 가게</h2>{shop_rows(s["o90"], "o")}</div>
+  <div><h2>최근 문 닫은 가게</h2>{shop_rows(s["c90"], "c")}</div>
 </div></section>
 <section class="band"><div class="wrap">{ind_table(s)}</div></section>'''
         urls.append(page(["seoul", gu, "index.html"], f"{gu} 새로 생긴 가게·문 닫은 가게 | {SITE}",
@@ -468,8 +503,8 @@ def main():
 </div></section>
 <section class="band"><div class="wrap">{viz(ds, ds["o90"], ds["c90"])}</div></section>
 <section class="band"><div class="wrap two">
-  <div><h2>{E(dong)} 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p>{shop_rows(ds["o90"], "o")}</div>
-  <div><h2>{E(dong)} 문 닫은 가게</h2><p class="muted small">최근 90일, 폐업일 기준</p>{shop_rows(ds["c90"], "c")}</div>
+  <div><h2>{E(dong)} 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p>{shop_rows(ds["o90"], "o", 500)}</div>
+  <div><h2>{E(dong)} 문 닫은 가게</h2><p class="muted small">최근 90일, 폐업일 기준</p>{shop_rows(ds["c90"], "c", 500)}</div>
 </div></section>
 <section class="band"><div class="wrap">{ind_table(ds)}
   <div class="ad" id="ad-2"></div>
