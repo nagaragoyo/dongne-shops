@@ -255,6 +255,17 @@ def shop_rows(rs, kind, limit=300, show=10):
 </div>'''
 
 
+def shop_tabs(st, place, limit=300):
+    tabs = [("o", "새로 연 가게", st["o90"], "최근 90일, 인허가일 기준"),
+            ("c", "문 닫은 가게", st["c90"], "최근 90일, 폐업일 기준"),
+            ("p", "팝업·단기", st["p90"], "백화점 행사·한시적 영업처럼 문 연 지 2개월 안에 닫은 곳입니다. 개업·폐업 숫자에는 넣지 않습니다.")]
+    btn = "".join(f'<button type="button" role="tab" class="{k}" data-tab="{k}" aria-selected="{str(i == 0).lower()}">{t} <em>{len(rs):,}</em></button>'
+                  for i, (k, t, rs, _) in enumerate(tabs))
+    pan = "".join(f'<div role="tabpanel" data-panel="{k}"{" hidden" if i else ""}><p class="muted small">{note}</p>{shop_rows(rs, k, limit)}</div>'
+                  for i, (k, t, rs, note) in enumerate(tabs))
+    return f'<h2>{place} 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist">{btn}</div>{pan}</div>'
+
+
 def ind_pack(rs):
     """업종별(\"\"=전체) 90일 개업·폐업, 1년 순증감, 월별 막대"""
     out = {}
@@ -492,11 +503,7 @@ def main():
   <div class="scroll"><table><thead><tr><th>구</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th><th>1년 순증감</th></tr></thead>
   <tbody>{"".join(gu_rows)}</tbody></table></div>
 </div></section>
-<section class="band"><div class="wrap two">
-  <div><h2>최근 새로 연 가게</h2>{shop_rows(all_s["o90"], "o")}</div>
-  <div><h2>최근 문 닫은 가게</h2>{shop_rows(all_s["c90"], "c")}</div>
-</div></section>
-<section class="band"><div class="wrap"><h2>최근 팝업·단기 매장</h2><p class="muted small">백화점 행사·한시적 영업처럼 2개월 안에 문을 닫은 곳입니다. 위 개업·폐업 숫자에는 넣지 않습니다.</p>{shop_rows(all_s["p90"], "p")}</div></section>
+<section class="band"><div class="wrap">{shop_tabs(all_s, "서울")}</div></section>
 <section class="band"><div class="wrap"><div class="prose">{faq_html()}<div class="ad" id="ad-2"></div></div></div></section>'''
     urls.append(page(["index.html"], "서울 동네별 새로 생긴 가게·문 닫은 가게 | " + SITE,
                      "서울 25개 구, 동네별로 새로 문 연 음식점·카페·빵집·미용실과 문 닫은 가게를 매일 업데이트합니다.",
@@ -521,11 +528,7 @@ def main():
   <h2>{E(gu)} 동네별 개업·폐업</h2>
   <div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody>{"".join(drow)}</tbody></table></div>
 </div></section>
-<section class="band"><div class="wrap two">
-  <div><h2>최근 새로 연 가게</h2>{shop_rows(s["o90"], "o")}</div>
-  <div><h2>최근 문 닫은 가게</h2>{shop_rows(s["c90"], "c")}</div>
-</div></section>
-<section class="band"><div class="wrap"><h2>{E(gu)} 팝업·단기 매장</h2><p class="muted small">백화점 행사·한시적 영업처럼 2개월 안에 문을 닫은 곳입니다. 위 개업·폐업 숫자에는 넣지 않습니다.</p>{shop_rows(s["p90"], "p")}</div></section>
+<section class="band"><div class="wrap">{shop_tabs(s, "{E(gu)}")}</div></section>
 <section class="band"><div class="wrap">{ind_table(s)}</div></section>'''
         urls.append(page(["seoul", gu, "index.html"], f"{gu} 새로 생긴 가게·문 닫은 가게 | {SITE}",
                          f"{gu} 동네별 신규 개업과 폐업 가게, 업종별 추이를 매일 업데이트합니다.",
@@ -541,11 +544,7 @@ def main():
   <div class="ad" id="ad-1"></div>
 </div></section>
 <section class="band"><div class="wrap">{viz(ds, ds["o90"], ds["c90"])}</div></section>
-<section class="band"><div class="wrap two">
-  <div><h2>{E(dong)} 새로 생긴 가게</h2><p class="muted small">최근 90일, 인허가일 기준</p>{shop_rows(ds["o90"], "o", 500)}</div>
-  <div><h2>{E(dong)} 문 닫은 가게</h2><p class="muted small">최근 90일, 폐업일 기준</p>{shop_rows(ds["c90"], "c", 500)}</div>
-</div></section>
-<section class="band"><div class="wrap"><h2>{E(dong)} 팝업·단기 매장</h2><p class="muted small">백화점 행사·한시적 영업처럼 2개월 안에 문을 닫은 곳입니다. 위 개업·폐업 숫자에는 넣지 않습니다.</p>{shop_rows(ds["p90"], "p")}</div></section>
+<section class="band"><div class="wrap">{shop_tabs(ds, "{E(dong)}", 500)}</div></section>
 <section class="band"><div class="wrap">{ind_table(ds)}
   <div class="ad" id="ad-2"></div>
   <h2>{E(gu)}의 다른 동네</h2><p class="sibs">{sib}</p>

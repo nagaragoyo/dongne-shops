@@ -50,6 +50,13 @@
   });
 
   // 가게 목록: 기본 10곳, 더 보기, 목록 안 검색
+  document.querySelectorAll('.shoptabs').forEach(box => {
+    const btns = box.querySelectorAll('[role=tab]');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-selected', x === b));
+      box.querySelectorAll('[role=tabpanel]').forEach(p => { p.hidden = p.dataset.panel !== b.dataset.tab; });
+    }));
+  });
   document.querySelectorAll('.shoplist').forEach(box => {
     const show = +box.dataset.show || 10, inp = box.querySelector('.listq'), more = box.querySelector('.more'),
       lis = [...box.querySelectorAll('li')], none = box.querySelector('.nomatch');

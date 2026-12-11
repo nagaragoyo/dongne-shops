@@ -141,3 +141,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sign);outline-offs
 .map .leaflet-control-zoom a{width:36px;height:36px;line-height:36px;font-size:20px}
 .leaflet-marker-icon.area{box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .figs b.p{color:#b08cd8}.shops.p time{color:#b08cd8}
+[hidden]{display:none!important}
+.shops li{grid-template-columns:5.4em minmax(0,1fr)}
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;border-bottom:3px solid var(--ink);margin:8px 0 10px}
+.tabbar button{font:inherit;font-weight:800;min-height:44px;padding:0 16px;border:1.5px solid var(--rule);border-bottom:0;border-radius:6px 6px 0 0;background:none;color:var(--mute);cursor:pointer}
+.tabbar button em{font-style:normal;font-weight:400;font-size:13px;margin-left:4px}
+.tabbar button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabbar button.o[aria-selected=true]{background:var(--o);border-color:var(--o);color:#1d1b16}
+.tabbar button.c[aria-selected=true]{background:var(--c);border-color:var(--c);color:#1d1b16}
+.tabbar button.p[aria-selected=true]{background:#b08cd8;border-color:#b08cd8;color:#1d1b16}
