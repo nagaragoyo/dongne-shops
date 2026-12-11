@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>양천구 미용실·뷰티 개업·폐업 현황 | 동네 가게 소식</title>
+<meta name="claude:search" content="서울 동네별로 새로 문 연 가게와 문 닫은 가게를 인허가 공공데이터로 보여주는 동네 소식 페이지입니다. 자동 작성된 요약 문장, 개업과 폐업 위치를 점으로 찍은 지도, 월별 개업·폐업 막대 그래프, 최근 개업·폐업 목록이 있습니다. 동네 소식지나 상권 정보 사이트와 비슷합니다.">
+<meta name="description" content="양천구 미용실·뷰티의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<meta property="og:title" content="양천구 미용실·뷰티 개업·폐업 현황 | 동네 가게 소식">
+<meta property="og:description" content="양천구 미용실·뷰티의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<link rel="canonical" href="https://dongne-shops.pages.dev/seoul/%EC%96%91%EC%B2%9C%EA%B5%AC/beauty.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=a3f96e4a">
+<!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
+</head>
+<script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
+<body class="" data-root="../../" data-gu="seoul/양천구" data-dong="">
+<header class="top"><div class="wrap">
+  <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
+  <nav class="nav"><a href="../../index.html">서울</a><a href="../../about.html">소개</a></nav>
+</div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
+  <label for="f-gu" class="or">또는</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
+
+<div class="notice"><div class="wrap">서울 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">양천구</a> › 미용실·뷰티</p>
+  <h1>양천구 미용실·뷰티, 최근 1년 78곳 열고 63곳 닫아</h1>
+  <p class="lead">최근 1년 동안 양천구에서 미용실·뷰티 78곳이 새로 문을 열고 63곳이 문을 닫았습니다.</p><ul class="points"><li>최근 1년 사이 문을 닫은 미용실·뷰티의 평균 영업 기간은 약 5년 8개월입니다.</li></ul>
+  <div class="figs">
+  <div><span>최근 90일 개업</span><b class="o">13</b></div>
+  <div><span>최근 90일 폐업</span><b class="c">12</b></div>
+  <div><span>1년 안에 닫은 비율</span><b>–</b></div>
+  </div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="viz">
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><optgroup label="먹거리"><option value="g:food">먹거리 전체</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option></optgroup><optgroup label="생활"><option value="g:life">생활 전체</option><option value="beauty">미용실·뷰티</option><option value="barber">이발소</option><option value="laundry">세탁소</option><option value="optical">안경점</option><option value="pharmacy">약국</option></optgroup><optgroup label="건강·여가"><option value="g:leisure">건강·여가 전체</option><option value="fitness">헬스장</option><option value="pcbang">PC방</option></optgroup><optgroup label="반려동물"><option value="g:pet">반려동물 전체</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option></optgroup></select>
+  </div>
+  <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
+</div>
+<script type="application/json" id="mapdata">{"pts":[[37.520417,126.858631,"o","르엔뷰티 Le.N Beauty","피부관리","26.12.3","beauty","seoul/양천구","신정동"],[37.518125,126.837831,"o","큐사랑 신월시영점","미용실","26.12.3","beauty","seoul/양천구","신월동"],[37.521489,126.85387,"o","오아시헤어","미용실","26.11.25","beauty","seoul/양천구","신정동"],[37.524696,126.860058,"o","목동 눈썹문신&속눈썹 바하브로우","종합미용","26.11.5","beauty","seoul/양천구","신정동"],[37.533065,126.863975,"o","로이드밤헤어 목동사거리점","종합미용","26.11.2","beauty","seoul/양천구","목동"],[37.516594,126.841907,"o","오브리래쉬스튜디오","종합미용","26.10.27","beauty","seoul/양천구","신월동"],[37.549026,126.864485,"o","YJ헤어","미용실","26.10.22","beauty","seoul/양천구","목동"],[37.532825,126.864162,"o","헤어-보보","종합미용","26.10.16","beauty","seoul/양천구","목동"],[37.5248,126.874956,"o","YJ Beauty Studio","피부미용업, 화장ㆍ분장 미용업","26.10.1","beauty","seoul/양천구","목동"],[37.539153,126.866339,"o","스킨포디엄 에스테틱 목동본점","피부관리","26.10.1","beauty","seoul/양천구","목동"],[37.528037,126.870627,"o","메이크업스튜디오 시온","메이크업","26.9.29","beauty","seoul/양천구","목동"],[37.515309,126.862318,"o","Painkiller Lounge","종합미용","26.9.16","beauty","seoul/양천구","신정동"],[37.516171,126.872139,"c","나 다운 헤어","미용실","26.12.7","beauty","seoul/양천구","신정동"],[37.529647,126.834717,"c","가위손 프로헤어","미용실","26.12.2","beauty","seoul/양천구","신월동"],[37.539145,126.827839,"c","정통피부관리","피부관리","26.11.10","beauty","seoul/양천구","신월동"],[37.534642,126.884816,"c","아이피부","피부관리","26.11.10","beauty","seoul/양천구","목동"],[37.533065,126.863975,"c","플랜에이치 목동사거리점","미용실","26.10.31","beauty","seoul/양천구","목동"],[37.524696,126.860058,"c","바하브로우","메이크업","26.10.27","beauty","seoul/양천구","신정동"],[37.549505,126.866906,"c","미코르뷰티","피부관리","26.10.27","beauty","seoul/양천구","목동"],[37.54753,126.8639,"c","와이제이헤어","미용실","26.10.22","beauty","seoul/양천구","목동"],[37.539153,126.866339,"c","거꾸로가는시간","피부관리","26.10.1","beauty","seoul/양천구","목동"],[37.525391,126.860374,"c","다니다네일","네일","26.9.22","beauty","seoul/양천구","신정동"],[37.529168,126.87355,"c","에스비에스헤어샵","미용실","26.9.18","beauty","seoul/양천구","목동"],[37.546159,126.873307,"c","샤론뷰티","피부관리","26.9.17","beauty","seoul/양천구","목동"]],"center":null,"gu":[],"dong":[]}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[4,8,7,18,4,8,1,4,11,5,4,2],"c":[2,5,7,6,4,5,4,4,9,5,2,2]}</script></div></section>
+<section class="band"><div class="wrap"><h2>양천구 미용실·뷰티 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>13</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>12</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>0</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 13곳</p>
+  <ol class="shops o"><li data-q="르엔뷰티 le.n beauty 피부관리 미용실·뷰티 신정동 신월로36길 15, 101호 (신정동)" data-m="르엔뷰티 Le.N Beauty 신정동"><time>26.12.3</time><div><b>르엔뷰티 Le.N Beauty</b> <span class="tag t-beauty">피부관리</span><small>신월로36길 15, 101호 (신정동)</small></div></li><li data-q="큐사랑 신월시영점 미용실 미용실·뷰티 신월동 지양로 16, 지하층 1-1호 (신월동)" data-m="큐사랑 신월시영점 신월동"><time>26.12.3</time><div><b>큐사랑 신월시영점</b> <span class="tag t-beauty">미용실</span><small>지양로 16, 지하층 1-1호 (신월동)</small></div></li><li data-q="오아시헤어 미용실 미용실·뷰티 신정동 신월로 295, 2층 201호 (신정동)" data-m="오아시헤어 신정동"><time>26.11.25</time><div><b>오아시헤어</b> <span class="tag t-beauty">미용실</span><small>신월로 295, 2층 201호 (신정동)</small></div></li><li data-q="민살롱 미용실 미용실·뷰티 목동 등촌로 142, 1층 107호 (목동)" data-m="민살롱 목동"><time>26.11.6</time><div><b>민살롱</b> <span class="tag t-beauty">미용실</span><small>등촌로 142, 1층 107호 (목동)</small></div></li><li data-q="목동 눈썹문신&amp;속눈썹 바하브로우 종합미용 미용실·뷰티 신정동 목동로19길 40, 1층 우측상가호 (신정동)" data-m="목동 눈썹문신&amp;속눈썹 바하브로우 신정동"><time>26.11.5</time><div><b>목동 눈썹문신&amp;속눈썹 바하브로우</b> <span class="tag t-beauty">종합미용</span><small>목동로19길 40, 1층 우측상가호 (신정동)</small></div></li><li data-q="로이드밤헤어 목동사거리점 종합미용 미용실·뷰티 목동 등촌로 34, 2층 (목동)" data-m="로이드밤헤어 목동사거리점 목동"><time>26.11.2</time><div><b>로이드밤헤어 목동사거리점</b> <span class="tag t-beauty">종합미용</span><small>등촌로 34, 2층 (목동)</small></div></li><li data-q="오브리래쉬스튜디오 종합미용 미용실·뷰티 신월동 남부순환로83길 17, 제상가동 지하1층 1-41호 (신월동, 목동 센트럴 아이파크 위브 1단지)" data-m="오브리래쉬스튜디오 신월동"><time>26.10.27</time><div><b>오브리래쉬스튜디오</b> <span class="tag t-beauty">종합미용</span><small>남부순환로83길 17, 제상가동 지하1층 1-41호 (신월동, 목동 센트럴 아이파크 위브 1단지)</small></div></li><li data-q="yj헤어 미용실 미용실·뷰티 목동 목동중앙북로 7, 1층 108호 (목동, 목동신한)" data-m="YJ헤어 목동"><time>26.10.22</time><div><b>YJ헤어</b> <span class="tag t-beauty">미용실</span><small>목동중앙북로 7, 1층 108호 (목동, 목동신한)</small></div></li><li data-q="헤어-보보 종합미용 미용실·뷰티 목동 등촌로 32, 목동 태영프라자 110호 (목동)" data-m="헤어-보보 목동"><time>26.10.16</time><div><b>헤어-보보</b> <span class="tag t-beauty">종합미용</span><small>등촌로 32, 목동 태영프라자 110호 (목동)</small></div></li><li data-q="yj beauty studio 피부미용업, 화장ㆍ분장 미용업 미용실·뷰티 목동 오목로 337, 3층 5호 (목동)" data-m="YJ Beauty Studio 목동"><time>26.10.1</time><div><b>YJ Beauty Studio</b> <span class="tag t-beauty">피부미용업, 화장ㆍ분장 미용업</span><small>오목로 337, 3층 5호 (목동)</small></div></li><li data-q="스킨포디엄 에스테틱 목동본점 피부관리 미용실·뷰티 목동 목동중앙본로7길 45, 206-2호 (목동, 목동보미리즌빌)" data-m="스킨포디엄 에스테틱 목동본점 목동" hidden><time>26.10.1</time><div><b>스킨포디엄 에스테틱 목동본점</b> <span class="tag t-beauty">피부관리</span><small>목동중앙본로7길 45, 206-2호 (목동, 목동보미리즌빌)</small></div></li><li data-q="메이크업스튜디오 시온 메이크업 미용실·뷰티 목동 목동서로 213, 세신비젼프라자 3층 318호 (목동)" data-m="메이크업스튜디오 시온 목동" hidden><time>26.9.29</time><div><b>메이크업스튜디오 시온</b> <span class="tag t-beauty">메이크업</span><small>목동서로 213, 세신비젼프라자 3층 318호 (목동)</small></div></li><li data-q="painkiller lounge 종합미용 미용실·뷰티 신정동 목동동로 63, 대영프라자 601호 (신정동)" data-m="Painkiller Lounge 신정동" hidden><time>26.9.16</time><div><b>Painkiller Lounge</b> <span class="tag t-beauty">종합미용</span><small>목동동로 63, 대영프라자 601호 (신정동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  <button type="button" class="more">더 보기</button>
+</div></div><div role="tabpanel" data-panel="c" hidden><p class="muted small">최근 90일, 폐업일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 12곳</p>
+  <ol class="shops c"><li data-q="나 다운 헤어 미용실 미용실·뷰티 신정동 목동동로8길 31-4, 1층 101호 (신정동)"><time>26.12.7</time><div><b>나 다운 헤어</b> <span class="tag t-beauty">미용실</span><span class="life">11년 4개월 영업</span><small>목동동로8길 31-4, 1층 101호 (신정동)</small></div></li><li data-q="가위손 프로헤어 미용실 미용실·뷰티 신월동 곰달래로 20, 1층 101호 (신월동)"><time>26.12.2</time><div><b>가위손 프로헤어</b> <span class="tag t-beauty">미용실</span><span class="life">10년 8개월 영업</span><small>곰달래로 20, 1층 101호 (신월동)</small></div></li><li data-q="정통피부관리 피부관리 미용실·뷰티 신월동 화곡로 54, 2층 1호 (신월동)"><time>26.11.10</time><div><b>정통피부관리</b> <span class="tag t-beauty">피부관리</span><span class="life">4년 1개월 영업</span><small>화곡로 54, 2층 1호 (신월동)</small></div></li><li data-q="아이피부 피부관리 미용실·뷰티 목동 목동동로 430, 상가동 2층 212호 (목동, 목동신시가지아파트6단지)"><time>26.11.10</time><div><b>아이피부</b> <span class="tag t-beauty">피부관리</span><span class="life">5년 영업</span><small>목동동로 430, 상가동 2층 212호 (목동, 목동신시가지아파트6단지)</small></div></li><li data-q="플랜에이치 목동사거리점 미용실 미용실·뷰티 목동 등촌로 34, 2층 (목동)"><time>26.10.31</time><div><b>플랜에이치 목동사거리점</b> <span class="tag t-beauty">미용실</span><span class="life">5년 영업</span><small>등촌로 34, 2층 (목동)</small></div></li><li data-q="바하브로우 메이크업 미용실·뷰티 신정동 목동로19길 40, 1층 우측상가호 (신정동)"><time>26.10.27</time><div><b>바하브로우</b> <span class="tag t-beauty">메이크업</span><span class="life">9개월 영업</span><small>목동로19길 40, 1층 우측상가호 (신정동)</small></div></li><li data-q="미코르뷰티 피부관리 미용실·뷰티 목동 공항대로 552, 목동대우마이빌 2층 204호 (목동)"><time>26.10.27</time><div><b>미코르뷰티</b> <span class="tag t-beauty">피부관리</span><span class="life">12년 7개월 영업</span><small>공항대로 552, 목동대우마이빌 2층 204호 (목동)</small></div></li><li data-q="와이제이헤어 미용실 미용실·뷰티 목동 목동중앙북로8나길 29, 1층 107호 (목동)"><time>26.10.22</time><div><b>와이제이헤어</b> <span class="tag t-beauty">미용실</span><span class="life">2년 영업</span><small>목동중앙북로8나길 29, 1층 107호 (목동)</small></div></li><li data-q="거꾸로가는시간 피부관리 미용실·뷰티 목동 목동중앙본로7길 45, 206-2호 (목동, 목동보미리즌빌)"><time>26.10.1</time><div><b>거꾸로가는시간</b> <span class="tag t-beauty">피부관리</span><span class="life">11년 4개월 영업</span><small>목동중앙본로7길 45, 206-2호 (목동, 목동보미리즌빌)</small></div></li><li data-q="다니다네일 네일 미용실·뷰티 신정동 오목로 206, 1층 (신정동)"><time>26.9.22</time><div><b>다니다네일</b> <span class="tag t-beauty">네일</span><span class="life">3년 1개월 영업</span><small>오목로 206, 1층 (신정동)</small></div></li><li data-q="에스비에스헤어샵 미용실 미용실·뷰티 목동 목동서로 161, sbs방송국 지하 1층 (목동)" hidden><time>26.9.18</time><div><b>에스비에스헤어샵</b> <span class="tag t-beauty">미용실</span><span class="life">7년 3개월 영업</span><small>목동서로 161, SBS방송국 지하 1층 (목동)</small></div></li><li data-q="샤론뷰티 피부관리 미용실·뷰티 목동 목동중앙북로14길 1, 2층 (목동)" hidden><time>26.9.17</time><div><b>샤론뷰티</b> <span class="tag t-beauty">피부관리</span><span class="life">9년 영업</span><small>목동중앙북로14길 1, 2층 (목동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  <button type="button" class="more">더 보기</button>
+</div></div><div role="tabpanel" data-panel="p" hidden><p class="muted small">백화점 행사·한시적 영업처럼 문 연 지 2개월 안에 닫은 곳입니다. 개업·폐업 숫자에는 넣지 않습니다.</p><p class="muted">해당 기간에 기록이 없습니다.</p></div></div></div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>동네별 미용실·뷰티</h2><div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody><tr><td><a href="%EB%AA%A9%EB%8F%99.html">목동</a></td><td class="o">7</td><td class="c">7</td><td>29</td><td>31</td></tr><tr><td><a href="%EC%8B%A0%EC%A0%95%EB%8F%99.html">신정동</a></td><td class="o">4</td><td class="c">3</td><td>28</td><td>21</td></tr><tr><td><a href="%EC%8B%A0%EC%9B%94%EB%8F%99.html">신월동</a></td><td class="o">2</td><td class="c">2</td><td>21</td><td>11</td></tr></tbody></table></div></div>
+  <div><h2>많이 생긴 브랜드</h2><p class="muted small">최근 1년, 이름에 지점이 붙은 가게 기준</p><p class="muted">아직 집계할 만큼 기록이 없습니다.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="ad" id="ad-2"></div><h2>양천구의 다른 업종</h2><p class="sibs"><a href="restaurant.html">음식점</a><a href="cafe.html">카페·간편식</a></p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>출처: 행정안전부 지방행정 인허가 데이터(공공데이터포털). 인허가·폐업 신고 기준이라 실제 개업·폐업 날짜와 다를 수 있습니다. 데이터 기준 2026년 12월 11일.</p>
+  <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js?v=feb9283e"></script>
+<script src="../../assets/app.js?v=cb457541"></script>
+</body>
+</html>

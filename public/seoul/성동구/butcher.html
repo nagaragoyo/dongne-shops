@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성동구 정육점 개업·폐업 현황 | 동네 가게 소식</title>
+<meta name="claude:search" content="서울 동네별로 새로 문 연 가게와 문 닫은 가게를 인허가 공공데이터로 보여주는 동네 소식 페이지입니다. 자동 작성된 요약 문장, 개업과 폐업 위치를 점으로 찍은 지도, 월별 개업·폐업 막대 그래프, 최근 개업·폐업 목록이 있습니다. 동네 소식지나 상권 정보 사이트와 비슷합니다.">
+<meta name="description" content="성동구 정육점의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<meta property="og:title" content="성동구 정육점 개업·폐업 현황 | 동네 가게 소식">
+<meta property="og:description" content="성동구 정육점의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<link rel="canonical" href="https://dongne-shops.pages.dev/seoul/%EC%84%B1%EB%8F%99%EA%B5%AC/butcher.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=a3f96e4a">
+<!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
+</head>
+<script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
+<body class="" data-root="../../" data-gu="seoul/성동구" data-dong="">
+<header class="top"><div class="wrap">
+  <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
+  <nav class="nav"><a href="../../index.html">서울</a><a href="../../about.html">소개</a></nav>
+</div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
+  <label for="f-gu" class="or">또는</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
+
+<div class="notice"><div class="wrap">서울 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">성동구</a> › 정육점</p>
+  <h1>성동구 정육점, 최근 1년 62곳 열고 53곳 닫아</h1>
+  <p class="lead">최근 1년 동안 성동구에서 정육점 62곳이 새로 문을 열고 53곳이 문을 닫았습니다.</p><ul class="points"><li>최근 1년 사이 문을 닫은 정육점의 평균 영업 기간은 약 12년 7개월입니다.</li></ul>
+  <div class="figs">
+  <div><span>최근 90일 개업</span><b class="o">14</b></div>
+  <div><span>최근 90일 폐업</span><b class="c">11</b></div>
+  <div><span>1년 안에 닫은 비율</span><b>–</b></div>
+  </div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="viz">
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><optgroup label="먹거리"><option value="g:food">먹거리 전체</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option></optgroup><optgroup label="생활"><option value="g:life">생활 전체</option><option value="beauty">미용실·뷰티</option><option value="barber">이발소</option><option value="laundry">세탁소</option><option value="optical">안경점</option><option value="pharmacy">약국</option></optgroup><optgroup label="건강·여가"><option value="g:leisure">건강·여가 전체</option><option value="fitness">헬스장</option><option value="pcbang">PC방</option></optgroup><optgroup label="반려동물"><option value="g:pet">반려동물 전체</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option></optgroup></select>
+  </div>
+  <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
+</div>
+<script type="application/json" id="mapdata">{"pts":[[37.56809,127.044976,"o","(주)안심푸드비앤알","정육점","26.11.27","butcher","seoul/성동구","마장동"],[37.569314,127.040533,"o","대흥축산Ⅱ","정육점","26.11.26","butcher","seoul/성동구","마장동"],[37.569166,127.040613,"o","대흥축산Ⅲ","정육점","26.11.26","butcher","seoul/성동구","마장동"],[37.545416,127.046584,"o","챌린지퍼스트 주식회사","정육점","26.11.23","butcher","seoul/성동구","성수동1가"],[37.565554,127.030725,"o","(주)안심푸드","정육점","26.11.19","butcher","seoul/성동구","홍익동"],[37.56946,127.042548,"o","청계한우","정육점","26.11.19","butcher","seoul/성동구","마장동"],[37.568875,127.037923,"o","(주)효성미트","정육점","26.11.2","butcher","seoul/성동구","마장동"],[37.569596,127.035119,"o","다보한우","정육점","26.10.22","butcher","seoul/성동구","마장동"],[37.567424,127.037521,"o","(주)범진축산","정육점","26.10.22","butcher","seoul/성동구","마장동"],[37.568819,127.039843,"o","(주)정주축산물","정육점","26.10.7","butcher","seoul/성동구","마장동"],[37.569178,127.039757,"o","한진육가공","정육점","26.10.7","butcher","seoul/성동구","마장동"],[37.554767,127.070819,"o","(주)트리플에스글로벌","정육점","26.10.2","butcher","seoul/성동구","송정동"],[37.570357,127.039674,"o","한우농가","정육점","26.9.18","butcher","seoul/성동구","마장동"],[37.568881,127.038844,"c","대길유통","정육점","26.12.8","butcher","seoul/성동구","마장동"],[37.56809,127.044976,"c","(주)안심푸드","정육점","26.11.26","butcher","seoul/성동구","마장동"],[37.569967,127.037833,"c","(주)산동축산","정육점","26.11.19","butcher","seoul/성동구","마장동"],[37.567125,127.033977,"c","(주)피케이푸드","정육점","26.11.19","butcher","seoul/성동구","마장동"],[37.56911,127.038922,"c","한우햇빛촌","정육점","26.10.30","butcher","seoul/성동구","마장동"],[37.569879,127.03955,"c","인성물산","정육점","26.10.29","butcher","seoul/성동구","마장동"],[37.569855,127.041121,"c","청보축산","정육점","26.9.18","butcher","seoul/성동구","마장동"]],"center":null,"gu":[],"dong":[]}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[6,4,5,11,5,5,1,4,5,5,8,0],"c":[3,2,6,5,2,9,6,5,4,2,7,1]}</script></div></section>
+<section class="band"><div class="wrap"><h2>성동구 정육점 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>14</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>11</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>0</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 14곳</p>
+  <ol class="shops o"><li data-q="(주)안심푸드비앤알 정육점 정육점 마장동 마장로35길 114-64, 1층 (마장동)" data-m="(주)안심푸드비앤알 마장동"><time>26.11.27</time><div><b>(주)안심푸드비앤알</b> <span class="tag t-butcher">정육점</span><small>마장로35길 114-64, 1층 (마장동)</small></div></li><li data-q="대흥축산ⅱ 정육점 정육점 마장동 마장로35다길 12, 1층 (마장동)" data-m="대흥축산Ⅱ 마장동"><time>26.11.26</time><div><b>대흥축산Ⅱ</b> <span class="tag t-butcher">정육점</span><small>마장로35다길 12, 1층 (마장동)</small></div></li><li data-q="대흥축산ⅲ 정육점 정육점 마장동 마장로35다길 16, 지층 (마장동)" data-m="대흥축산Ⅲ 마장동"><time>26.11.26</time><div><b>대흥축산Ⅲ</b> <span class="tag t-butcher">정육점</span><small>마장로35다길 16, 지층 (마장동)</small></div></li><li data-q="챌린지퍼스트 주식회사 정육점 정육점 성수동1가 왕십리로4가길 13, 4층 (성수동1가)" data-m="챌린지퍼스트 주식회사 성수동1가"><time>26.11.23</time><div><b>챌린지퍼스트 주식회사</b> <span class="tag t-butcher">정육점</span><small>왕십리로4가길 13, 4층 (성수동1가)</small></div></li><li data-q="(주)안심푸드 정육점 정육점 홍익동 왕십리로30길 13, 준빌딩 1층 (홍익동)" data-m="(주)안심푸드 홍익동"><time>26.11.19</time><div><b>(주)안심푸드</b> <span class="tag t-butcher">정육점</span><small>왕십리로30길 13, 준빌딩 1층 (홍익동)</small></div></li><li data-q="청계한우 정육점 정육점 마장동 마장로35길 76, 현대아파트 상가동 3층 312호 (마장동)" data-m="청계한우 마장동"><time>26.11.19</time><div><b>청계한우</b> <span class="tag t-butcher">정육점</span><small>마장로35길 76, 현대아파트 상가동 3층 312호 (마장동)</small></div></li><li data-q="더감 정육점 정육점 성수동2가 동일로 91, 금별빌딩 4층 401호 (성수동2가)" data-m="더감 성수동2가"><time>26.11.12</time><div><b>더감</b> <span class="tag t-butcher">정육점</span><small>동일로 91, 금별빌딩 4층 401호 (성수동2가)</small></div></li><li data-q="(주)효성미트 정육점 정육점 마장동 마장로31길 29-1, 지층, 1층 (마장동)" data-m="(주)효성미트 마장동"><time>26.11.2</time><div><b>(주)효성미트</b> <span class="tag t-butcher">정육점</span><small>마장로31길 29-1, 지층, 1층 (마장동)</small></div></li><li data-q="다보한우 정육점 정육점 마장동 청계천로10다길 34-6, 1층 (마장동)" data-m="다보한우 마장동"><time>26.10.22</time><div><b>다보한우</b> <span class="tag t-butcher">정육점</span><small>청계천로10다길 34-6, 1층 (마장동)</small></div></li><li data-q="(주)범진축산 정육점 정육점 마장동 마장로31길 11-1, 1층 (마장동)" data-m="(주)범진축산 마장동"><time>26.10.22</time><div><b>(주)범진축산</b> <span class="tag t-butcher">정육점</span><small>마장로31길 11-1, 1층 (마장동)</small></div></li><li data-q="(주)정주축산물 정육점 정육점 마장동 마장로35나길 3, 1층 (마장동)" data-m="(주)정주축산물 마장동" hidden><time>26.10.7</time><div><b>(주)정주축산물</b> <span class="tag t-butcher">정육점</span><small>마장로35나길 3, 1층 (마장동)</small></div></li><li data-q="한진육가공 정육점 정육점 마장동 마장로35길 40, 동창상가 지층 (마장동)" data-m="한진육가공 마장동" hidden><time>26.10.7</time><div><b>한진육가공</b> <span class="tag t-butcher">정육점</span><small>마장로35길 40, 동창상가 지층 (마장동)</small></div></li><li data-q="(주)트리플에스글로벌 정육점 정육점 송정동 동일로 259, 소영빌딩 3층 (송정동)" data-m="(주)트리플에스글로벌 송정동" hidden><time>26.10.2</time><div><b>(주)트리플에스글로벌</b> <span class="tag t-butcher">정육점</span><small>동일로 259, 소영빌딩 3층 (송정동)</small></div></li><li data-q="한우농가 정육점 정육점 마장동 고산자로26길 18, 4층 401호 (마장동)" data-m="한우농가 마장동" hidden><time>26.9.18</time><div><b>한우농가</b> <span class="tag t-butcher">정육점</span><small>고산자로26길 18, 4층 401호 (마장동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  <button type="button" class="more">더 보기</button>
+</div></div><div role="tabpanel" data-panel="c" hidden><p class="muted small">최근 90일, 폐업일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 11곳</p>
+  <ol class="shops c"><li data-q="대길유통 정육점 정육점 마장동 고산자로22길 14, 1층 (마장동)"><time>26.12.8</time><div><b>대길유통</b> <span class="tag t-butcher">정육점</span><span class="life">1년 3개월 영업</span><small>고산자로22길 14, 1층 (마장동)</small></div></li><li data-q="(주)안심푸드 정육점 정육점 마장동 마장로35길 114-64, 1층 (마장동)"><time>26.11.26</time><div><b>(주)안심푸드</b> <span class="tag t-butcher">정육점</span><span class="life">8년 6개월 영업</span><small>마장로35길 114-64, 1층 (마장동)</small></div></li><li data-q="(주)산동축산 정육점 정육점 마장동 고산자로 342, 1층 (마장동)"><time>26.11.19</time><div><b>(주)산동축산</b> <span class="tag t-butcher">정육점</span><span class="life">11개월 영업</span><small>고산자로 342, 1층 (마장동)</small></div></li><li data-q="(주)피케이푸드 정육점 정육점 마장동 마장로27길 11, 1층 (마장동)"><time>26.11.19</time><div><b>(주)피케이푸드</b> <span class="tag t-butcher">정육점</span><span class="life">13년 6개월 영업</span><small>마장로27길 11, 1층 (마장동)</small></div></li><li data-q="농업회사법인 육감축산 주식회사 정육점 정육점 마장동 마장로31길 44, 302호 (마장동)"><time>26.11.12</time><div><b>농업회사법인 육감축산 주식회사</b> <span class="tag t-butcher">정육점</span><span class="life">20년 1개월 영업</span><small>마장로31길 44, 302호 (마장동)</small></div></li><li data-q="주주코리아 정육점 정육점 마장동 마장로33길 75, 남일빌딩 201호 (마장동)"><time>26.11.6</time><div><b>주주코리아</b> <span class="tag t-butcher">정육점</span><span class="life">4년 7개월 영업</span><small>마장로33길 75, 남일빌딩 201호 (마장동)</small></div></li><li data-q="미소유통 정육점 정육점 하왕십리동 왕십리로31나길 18, 1층 112호 (하왕십리동, 한신무학아파트)"><time>26.11.6</time><div><b>미소유통</b> <span class="tag t-butcher">정육점</span><span class="life">7년 8개월 영업</span><small>왕십리로31나길 18, 1층 112호 (하왕십리동, 한신무학아파트)</small></div></li><li data-q="하모니마트 응봉점 정육점 정육점 응봉동 독서당로 434 (응봉동)"><time>26.11.6</time><div><b>하모니마트 응봉점</b> <span class="tag t-butcher">정육점</span><span class="life">22년 8개월 영업</span><small>독서당로 434 (응봉동)</small></div></li><li data-q="한우햇빛촌 정육점 정육점 마장동 고산자로22길 13-1, 2층 (마장동)"><time>26.10.30</time><div><b>한우햇빛촌</b> <span class="tag t-butcher">정육점</span><span class="life">12년 6개월 영업</span><small>고산자로22길 13-1, 2층 (마장동)</small></div></li><li data-q="인성물산 정육점 정육점 마장동 고산자로24길 17, 202호 (마장동)"><time>26.10.29</time><div><b>인성물산</b> <span class="tag t-butcher">정육점</span><span class="life">14년 2개월 영업</span><small>고산자로24길 17, 202호 (마장동)</small></div></li><li data-q="청보축산 정육점 정육점 마장동 마장로35라길 16, 103호 (마장동)" hidden><time>26.9.18</time><div><b>청보축산</b> <span class="tag t-butcher">정육점</span><span class="life">25년 9개월 영업</span><small>마장로35라길 16, 103호 (마장동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  <button type="button" class="more">더 보기</button>
+</div></div><div role="tabpanel" data-panel="p" hidden><p class="muted small">백화점 행사·한시적 영업처럼 문 연 지 2개월 안에 닫은 곳입니다. 개업·폐업 숫자에는 넣지 않습니다.</p><p class="muted">해당 기간에 기록이 없습니다.</p></div></div></div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>동네별 정육점</h2><div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody><tr><td><a href="%EB%A7%88%EC%9E%A5%EB%8F%99.html">마장동</a></td><td class="o">10</td><td class="c">9</td><td>50</td><td>40</td></tr><tr><td><a href="%EC%84%B1%EC%88%98%EB%8F%992%EA%B0%80.html">성수동2가</a></td><td class="o">1</td><td class="c">0</td><td>5</td><td>3</td></tr><tr><td><a href="%EC%84%B1%EC%88%98%EB%8F%991%EA%B0%80.html">성수동1가</a></td><td class="o">1</td><td class="c">0</td><td>2</td><td>1</td></tr><tr><td><a href="%ED%99%8D%EC%9D%B5%EB%8F%99.html">홍익동</a></td><td class="o">1</td><td class="c">0</td><td>1</td><td>1</td></tr><tr><td><a href="%EC%86%A1%EC%A0%95%EB%8F%99.html">송정동</a></td><td class="o">1</td><td class="c">0</td><td>1</td><td>1</td></tr><tr><td><a href="%EC%9A%A9%EB%8B%B5%EB%8F%99.html">용답동</a></td><td class="o">0</td><td class="c">0</td><td>1</td><td>2</td></tr><tr><td><a href="%ED%96%89%EB%8B%B9%EB%8F%99.html">행당동</a></td><td class="o">0</td><td class="c">0</td><td>1</td><td>0</td></tr><tr><td><a href="%EB%8F%84%EC%84%A0%EB%8F%99.html">도선동</a></td><td class="o">0</td><td class="c">0</td><td>1</td><td>1</td></tr><tr><td><a href="%ED%95%98%EC%99%95%EC%8B%AD%EB%A6%AC%EB%8F%99.html">하왕십리동</a></td><td class="o">0</td><td class="c">1</td><td>0</td><td>3</td></tr><tr><td><a href="%EC%9D%91%EB%B4%89%EB%8F%99.html">응봉동</a></td><td class="o">0</td><td class="c">1</td><td>0</td><td>1</td></tr></tbody></table></div></div>
+  <div><h2>많이 생긴 브랜드</h2><p class="muted small">최근 1년, 이름에 지점이 붙은 가게 기준</p><p class="muted">아직 집계할 만큼 기록이 없습니다.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="ad" id="ad-2"></div><h2>성동구의 다른 업종</h2><p class="sibs"><a href="restaurant.html">음식점</a><a href="cafe.html">카페·간편식</a><a href="bakery.html">빵집</a><a href="beauty.html">미용실·뷰티</a><a href="side.html">반찬·떡·즉석식품</a></p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>출처: 행정안전부 지방행정 인허가 데이터(공공데이터포털). 인허가·폐업 신고 기준이라 실제 개업·폐업 날짜와 다를 수 있습니다. 데이터 기준 2026년 12월 11일.</p>
+  <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js?v=feb9283e"></script>
+<script src="../../assets/app.js?v=cb457541"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>금천구 카페·간편식 개업·폐업 현황 | 동네 가게 소식</title>
+<meta name="claude:search" content="서울 동네별로 새로 문 연 가게와 문 닫은 가게를 인허가 공공데이터로 보여주는 동네 소식 페이지입니다. 자동 작성된 요약 문장, 개업과 폐업 위치를 점으로 찍은 지도, 월별 개업·폐업 막대 그래프, 최근 개업·폐업 목록이 있습니다. 동네 소식지나 상권 정보 사이트와 비슷합니다.">
+<meta name="description" content="금천구 카페·간편식의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<meta property="og:title" content="금천구 카페·간편식 개업·폐업 현황 | 동네 가게 소식">
+<meta property="og:description" content="금천구 카페·간편식의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<link rel="canonical" href="https://dongne-shops.pages.dev/seoul/%EA%B8%88%EC%B2%9C%EA%B5%AC/cafe.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=a3f96e4a">
+<!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
+</head>
+<script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
+<body class="" data-root="../../" data-gu="seoul/금천구" data-dong="">
+<header class="top"><div class="wrap">
+  <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
+  <nav class="nav"><a href="../../index.html">서울</a><a href="../../about.html">소개</a></nav>
+</div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
+  <label for="f-gu" class="or">또는</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
+
+<div class="notice"><div class="wrap">서울 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">금천구</a> › 카페·간편식</p>
+  <h1>금천구 카페·간편식, 최근 1년 76곳 열고 13곳 닫아</h1>
+  <p class="lead">최근 1년 동안 금천구에서 카페·간편식 76곳이 새로 문을 열고 13곳이 문을 닫았습니다.</p><ul class="points"><li>최근 1년 사이 문을 닫은 카페·간편식의 평균 영업 기간은 약 1년입니다.</li></ul>
+  <div class="figs">
+  <div><span>최근 90일 개업</span><b class="o">13</b></div>
+  <div><span>최근 90일 폐업</span><b class="c">6</b></div>
+  <div><span>1년 안에 닫은 비율</span><b>–</b></div>
+  </div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="viz">
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><optgroup label="먹거리"><option value="g:food">먹거리 전체</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option></optgroup><optgroup label="생활"><option value="g:life">생활 전체</option><option value="beauty">미용실·뷰티</option><option value="barber">이발소</option><option value="laundry">세탁소</option><option value="optical">안경점</option><option value="pharmacy">약국</option></optgroup><optgroup label="건강·여가"><option value="g:leisure">건강·여가 전체</option><option value="fitness">헬스장</option><option value="pcbang">PC방</option></optgroup><optgroup label="반려동물"><option value="g:pet">반려동물 전체</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option></optgroup></select>
+  </div>
+  <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
+</div>
+<script type="application/json" id="mapdata">{"pts":[[37.451629,126.908376,"o","버거킹 금천시흥점","패스트푸드","26.12.7","cafe","seoul/금천구","시흥동"],[37.479492,126.881523,"o","버거킹 가산디지털점","패스트푸드","26.11.18","cafe","seoul/금천구","가산동"],[37.475464,126.890888,"o","우지커피 가산센트럴점","카페","26.11.13","cafe","seoul/금천구","가산동"],[37.471588,126.898791,"o","맥PC카페 독산점","기타 휴게음식점","26.11.11","cafe","seoul/금천구","독산동"],[37.456521,126.888031,"o","빽다방 독산한신점","카페","26.11.5","cafe","seoul/금천구","독산동"],[37.457401,126.903102,"o","자연애 곳간","기타 휴게음식점","26.11.5","cafe","seoul/금천구","시흥동"],[37.467109,126.893284,"o","지에스25 금천예지점","편의점","26.10.23","cafe","seoul/금천구","독산동"],[37.450385,126.901153,"o","필비(Pilvi)","기타 휴게음식점","26.10.22","cafe","seoul/금천구","시흥동"],[37.45034,126.914542,"o","89cafe(팔아줘구해줘)","카페","26.10.7","cafe","seoul/금천구","시흥동"],[37.461544,126.90005,"o","세븐일레븐 금천한빛점","편의점","26.10.6","cafe","seoul/금천구","독산동"],[37.48073,126.880701,"o","배스킨라빈스 가산디지털단지역점","아이스크림","26.10.1","cafe","seoul/금천구","가산동"],[37.478731,126.881616,"o","바로끼니","기타 휴게음식점","26.9.22","cafe","seoul/금천구","가산동"],[37.454787,126.899907,"o","와플사이","기타 휴게음식점","26.9.15","cafe","seoul/금천구","시흥동"],[37.480966,126.879395,"c","발도스커피 가산 DK점","카페","26.12.9","cafe","seoul/금천구","가산동"],[37.480966,126.879395,"c","밀도식당 덮밥&덮죽 가산디지털단지역점","기타 휴게음식점","26.12.8","cafe","seoul/금천구","가산동"],[37.451629,126.908376,"c","투썸플레이스 은행나무사거리점","카페","26.12.7","cafe","seoul/금천구","시흥동"],[37.478731,126.881616,"c","바로끼니","기타 휴게음식점","26.12.3","cafe","seoul/금천구","가산동"],[37.465264,126.903489,"c","요아정 독산정훈단지점","아이스크림","26.11.19","cafe","seoul/금천구","독산동"],[37.477582,126.889084,"c","복당","기타 휴게음식점","26.9.29","cafe","seoul/금천구","가산동"]],"center":null,"gu":[],"dong":[]}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[4,9,7,6,8,5,9,7,5,5,5,1],"c":[0,0,3,1,0,1,0,0,2,0,1,4]}</script></div></section>
+<section class="band"><div class="wrap"><h2>금천구 카페·간편식 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>13</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>6</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>6</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 13곳</p>
+  <ol class="shops o"><li data-q="버거킹 금천시흥점 패스트푸드 카페·간편식 시흥동 금하로 705 (주)남성프라자 1층 (시흥동)" data-m="버거킹 금천시흥점 시흥동"><time>26.12.7</time><div><b>버거킹 금천시흥점</b> <span class="tag t-cafe">패스트푸드</span><small>금하로 705 (주)남성프라자 1층 (시흥동)</small></div></li><li data-q="버거킹 가산디지털점 패스트푸드 카페·간편식 가산동 가산디지털1로 159, 이랜드가산동사옥 1층 102호 (가산동)" data-m="버거킹 가산디지털점 가산동"><time>26.11.18</time><div><b>버거킹 가산디지털점</b> <span class="tag t-cafe">패스트푸드</span><small>가산디지털1로 159, 이랜드가산동사옥 1층 102호 (가산동)</small></div></li><li data-q="우지커피 가산센트럴점 카페 카페·간편식 가산동 디지털로10길 69, 가산 센트럴 푸르지오 시티 1동 지하1층 g09호 (가산동)" data-m="우지커피 가산센트럴점 가산동"><time>26.11.13</time><div><b>우지커피 가산센트럴점</b> <span class="tag t-cafe">카페</span><small>디지털로10길 69, 가산 센트럴 푸르지오 시티 1동 지하1층 G09호 (가산동)</small></div></li><li data-q="맥pc카페 독산점 기타 휴게음식점 카페·간편식 독산동 시흥대로 426, 영진빌딩 지하2층 (독산동)" data-m="맥PC카페 독산점 독산동"><time>26.11.11</time><div><b>맥PC카페 독산점</b> <span class="tag t-cafe">기타 휴게음식점</span><small>시흥대로 426, 영진빌딩 지하2층 (독산동)</small></div></li><li data-q="빽다방 독산한신점 카페 카페·간편식 독산동 한내로 62, 상가동 1110호 (독산동, 한신아파트)" data-m="빽다방 독산한신점 독산동"><time>26.11.5</time><div><b>빽다방 독산한신점</b> <span class="tag t-cafe">카페</span><small>한내로 62, 상가동 1110호 (독산동, 한신아파트)</small></div></li><li data-q="자연애 곳간 기타 휴게음식점 카페·간편식 시흥동 독산로39길 55, 1층 (시흥동)" data-m="자연애 곳간 시흥동"><time>26.11.5</time><div><b>자연애 곳간</b> <span class="tag t-cafe">기타 휴게음식점</span><small>독산로39길 55, 1층 (시흥동)</small></div></li><li data-q="지에스25 금천예지점 편의점 카페·간편식 독산동 범안로15길 12, 1층 (독산동)" data-m="지에스25 금천예지점 독산동"><time>26.10.23</time><div><b>지에스25 금천예지점</b> <span class="tag t-cafe">편의점</span><small>범안로15길 12, 1층 (독산동)</small></div></li><li data-q="필비(pilvi) 기타 휴게음식점 카페·간편식 시흥동 시흥대로41길 76, 1층 (시흥동)" data-m="필비(Pilvi) 시흥동"><time>26.10.22</time><div><b>필비(Pilvi)</b> <span class="tag t-cafe">기타 휴게음식점</span><small>시흥대로41길 76, 1층 (시흥동)</small></div></li><li data-q="89cafe(팔아줘구해줘) 카페 카페·간편식 시흥동 금하로 763, 벽산중심상가 108호, 109호 (시흥동)" data-m="89cafe(팔아줘구해줘) 시흥동"><time>26.10.7</time><div><b>89cafe(팔아줘구해줘)</b> <span class="tag t-cafe">카페</span><small>금하로 763, 벽산중심상가 108호, 109호 (시흥동)</small></div></li><li data-q="세븐일레븐 금천한빛점 편의점 카페·간편식 독산동 시흥대로88가길 15, 예수동산교회 1층 (독산동)" data-m="세븐일레븐 금천한빛점 독산동"><time>26.10.6</time><div><b>세븐일레븐 금천한빛점</b> <span class="tag t-cafe">편의점</span><small>시흥대로88가길 15, 예수동산교회 1층 (독산동)</small></div></li><li data-q="배스킨라빈스 가산디지털단지역점 아이스크림 카페·간편식 가산동 가산디지털1로 171, 가산 sk v1 center 1층 110호 (가산동)" data-m="배스킨라빈스 가산디지털단지역점 가산동" hidden><time>26.10.1</time><div><b>배스킨라빈스 가산디지털단지역점</b> <span class="tag t-cafe">아이스크림</span><small>가산디지털1로 171, 가산 SK V1 center 1층 110호 (가산동)</small></div></li><li data-q="바로끼니 기타 휴게음식점 카페·간편식 가산동 가산디지털1로 149, 신한이노플렉스 3층 303디-21호 (가산동)" data-m="바로끼니 가산동" hidden><time>26.9.22</time><div><b>바로끼니</b> <span class="tag t-cafe">기타 휴게음식점</span><small>가산디지털1로 149, 신한이노플렉스 3층 303디-21호 (가산동)</small></div></li><li data-q="와플사이 기타 휴게음식점 카페·간편식 시흥동 금하로 617-2, 1층 (시흥동)" data-m="와플사이 시흥동" hidden><time>26.9.15</time><div><b>와플사이</b> <span class="tag t-cafe">기타 휴게음식점</span><small>금하로 617-2, 1층 (시흥동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  <button type="button" class="more">더 보기</button>
+</div></div><div role="tabpanel" data-panel="c" hidden><p class="muted small">최근 90일, 폐업일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 6곳</p>
+  <ol class="shops c"><li data-q="발도스커피 가산 dk점 카페 카페·간편식 가산동 가산디지털2로 144, b1층 b131호 (가산동)"><time>26.12.9</time><div><b>발도스커피 가산 DK점</b> <span class="tag t-cafe">카페</span><span class="life">1년 9개월 영업</span><small>가산디지털2로 144, B1층 B131호 (가산동)</small></div></li><li data-q="밀도식당 덮밥&amp;덮죽 가산디지털단지역점 기타 휴게음식점 카페·간편식 가산동 가산디지털2로 144, 현대 테라타워 가산dk 제지하1층 제비 127호 (가산동)"><time>26.12.8</time><div><b>밀도식당 덮밥&amp;덮죽 가산디지털단지역점</b> <span class="tag t-cafe">기타 휴게음식점</span><span class="life">1년 1개월 영업</span><small>가산디지털2로 144, 현대 테라타워 가산DK 제지하1층 제비 127호 (가산동)</small></div></li><li data-q="투썸플레이스 은행나무사거리점 카페 카페·간편식 시흥동 금하로 705 (주)남성프라자 1동 103호 (시흥동)"><time>26.12.7</time><div><b>투썸플레이스 은행나무사거리점</b> <span class="tag t-cafe">카페</span><span class="life">1년 9개월 영업</span><small>금하로 705 (주)남성프라자 1동 103호 (시흥동)</small></div></li><li data-q="바로끼니 기타 휴게음식점 카페·간편식 가산동 가산디지털1로 149, 신한이노플렉스 3층 303디-21호 (가산동)"><time>26.12.3</time><div><b>바로끼니</b> <span class="tag t-cafe">기타 휴게음식점</span><span class="life">2개월 영업</span><small>가산디지털1로 149, 신한이노플렉스 3층 303디-21호 (가산동)</small></div></li><li data-q="요아정 독산정훈단지점 아이스크림 카페·간편식 독산동 독산로64길 15, 나무빌딩 지상1층 104호 (독산동)"><time>26.11.19</time><div><b>요아정 독산정훈단지점</b> <span class="tag t-cafe">아이스크림</span><span class="life">1년 9개월 영업</span><small>독산로64길 15, 나무빌딩 지상1층 104호 (독산동)</small></div></li><li data-q="복당 기타 휴게음식점 카페·간편식 가산동 디지털로10길 9, 현대시티아울렛 가산점 6층 일부호 (가산동)"><time>26.9.29</time><div><b>복당</b> <span class="tag t-cafe">기타 휴게음식점</span><span class="life">1년 2개월 영업</span><small>디지털로10길 9, 현대시티아울렛 가산점 6층 일부호 (가산동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  
+</div></div><div role="tabpanel" data-panel="p" hidden><p class="muted small">백화점 행사·한시적 영업처럼 문 연 지 2개월 안에 닫은 곳입니다. 개업·폐업 숫자에는 넣지 않습니다.</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 6곳 · 문 연 지 2개월 안에 닫은 곳</p>
+  <ol class="shops p"><li data-q="더수청이야기 기타 휴게음식점 카페·간편식 가산동 디지털로10길 9, 현대시티아울렛 가산점 1층 일부호 (가산동)" data-m="더수청이야기 가산동"><time>26.11.12</time><div><b>더수청이야기</b> <span class="tag t-cafe">기타 휴게음식점</span><span class="life">0개월 영업</span><small>디지털로10길 9, 현대시티아울렛 가산점 1층 일부호 (가산동)</small></div></li><li data-q="르퐁당 카페 카페·간편식 가산동 범안로 1138, 고려테크온 101호 (가산동)" data-m="르퐁당 가산동"><time>26.11.6</time><div><b>르퐁당</b> <span class="tag t-cafe">카페</span><span class="life">1개월 영업</span><small>범안로 1138, 고려테크온 101호 (가산동)</small></div></li><li data-q="서울키친(어랑사랑) 기타 휴게음식점 카페·간편식 가산동 디지털로10길 9, 현대시티아울렛 가산점 1층 일부호 (가산동)" data-m="서울키친(어랑사랑) 가산동"><time>26.10.26</time><div><b>서울키친(어랑사랑)</b> <span class="tag t-cafe">기타 휴게음식점</span><span class="life">1개월 영업</span><small>디지털로10길 9, 현대시티아울렛 가산점 1층 일부호 (가산동)</small></div></li><li data-q="주식회사 토담 기타 휴게음식점 카페·간편식 가산동 디지털로10길 9, 현대시티아울렛 가산점 1층 (가산동)" data-m="주식회사 토담 가산동"><time>26.10.14</time><div><b>주식회사 토담</b> <span class="tag t-cafe">기타 휴게음식점</span><span class="life">2개월 영업</span><small>디지털로10길 9, 현대시티아울렛 가산점 1층 (가산동)</small></div></li><li data-q="브라운트리 치즈케이크&amp;백육십도 기타 휴게음식점 카페·간편식 가산동 디지털로10길 9, 현대시티아울렛 가산점 (가산동)" data-m="브라운트리 치즈케이크&amp;백육십도 가산동"><time>26.10.13</time><div><b>브라운트리 치즈케이크&amp;백육십도</b> <span class="tag t-cafe">기타 휴게음식점</span><span class="life">1개월 영업</span><small>디지털로10길 9, 현대시티아울렛 가산점 (가산동)</small></div></li><li data-q="정남미명과 현대송도점 카페 카페·간편식 가산동 디지털로10길 9, 현대시티아울렛 가산점 1층 일부호 (가산동)" data-m="정남미명과 현대송도점 가산동"><time>26.9.16</time><div><b>정남미명과 현대송도점</b> <span class="tag t-cafe">카페</span><span class="life">0개월 영업</span><small>디지털로10길 9, 현대시티아울렛 가산점 1층 일부호 (가산동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  
+</div></div></div></div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>동네별 카페·간편식</h2><div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody><tr><td><a href="%EB%8F%85%EC%82%B0%EB%8F%99.html">독산동</a></td><td class="o">4</td><td class="c">1</td><td>30</td><td>3</td></tr><tr><td><a href="%EA%B0%80%EC%82%B0%EB%8F%99.html">가산동</a></td><td class="o">4</td><td class="c">4</td><td>27</td><td>9</td></tr><tr><td><a href="%EC%8B%9C%ED%9D%A5%EB%8F%99.html">시흥동</a></td><td class="o">5</td><td class="c">1</td><td>19</td><td>1</td></tr></tbody></table></div></div>
+  <div><h2>많이 생긴 브랜드</h2><p class="muted small">최근 1년, 이름에 지점이 붙은 가게 기준</p><ol class="rank brand"><li><span>CU <small>편의점</small></span><b>6</b><i style="width:100%"></i></li><li><span>세븐일레븐 <small>편의점</small></span><b>4</b><i style="width:67%"></i></li><li><span>메가MGC커피 <small>카페</small></span><b>3</b><i style="width:50%"></i></li><li><span>버거킹 <small>패스트푸드</small></span><b>2</b><i style="width:33%"></i></li><li><span>이마트24 <small>편의점</small></span><b>2</b><i style="width:33%"></i></li><li><span>커피사피엔스 <small>카페</small></span><b>2</b><i style="width:33%"></i></li></ol></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="ad" id="ad-2"></div><h2>금천구의 다른 업종</h2><p class="sibs"><a href="restaurant.html">음식점</a></p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>출처: 행정안전부 지방행정 인허가 데이터(공공데이터포털). 인허가·폐업 신고 기준이라 실제 개업·폐업 날짜와 다를 수 있습니다. 데이터 기준 2026년 12월 11일.</p>
+  <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js?v=feb9283e"></script>
+<script src="../../assets/app.js?v=cb457541"></script>
+</body>
+</html>

@@ -552,6 +552,10 @@ def build_region(rk, rname, short, rs, urls, active):
   <div><h2>카페가 가장 많이 생긴 동네</h2><p class="muted small">최근 1년 새로 인허가를 받은 카페 수</p>{rank_list(cafe_top, lambda s: s["sub_o"].get("카페", 0))}</div>
   <div><h2>요즘 가게가 늘어나는 동네</h2><p class="muted small">최근 90일 개업 수 − 폐업 수</p>{rank_list(hot, lambda s: len(s["o90"]) - len(s["c90"]))}</div>
 </div></section>
+<section class="band"><div class="wrap"><ul class="topics">
+  <li><a href="{"" if rk == "seoul" else ""}franchise.html"><b>요즘 많이 생기는 프랜차이즈</b><span>최근 1년·90일 새로 문 연 브랜드 순위</span></a></li>
+  <li><a href="reports/index.html"><b>월간 리포트</b><span>달마다 개업·폐업, 많이 생긴 동네·업종·브랜드</span></a></li>
+</ul></div></section>
 <section class="band" id="gu"><div class="wrap">
   <h2>{unit}별 개업·폐업</h2>
   <div class="scroll"><table><thead><tr><th>{unit}</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th><th>1년 순증감</th></tr></thead>
@@ -606,6 +610,198 @@ def build_region(rk, rname, short, rs, urls, active):
                              f"{full} {dong}에 새로 문 연 가게와 문 닫은 가게 목록, 지도, 월별 추이를 매일 업데이트합니다.",
                              f"{dong} 새로 생긴 가게, 문 닫은 가게", body, 2, crumbs, gu=gp, dong=dong, rk=rk,
                              noindex=len(by_dong[(gp, dong)]) < 20))
+    build_extras(rk, short, rs, by_gu, order, urls)
+
+
+# ------------------------------------------------------------------ 추가 페이지: 구×업종, 프랜차이즈, 월간 리포트
+def brand_of(name):
+    """'메가MGC커피 망원역점' -> '메가MGC커피'. 지점 표시가 없으면 None"""
+    n = re.sub(r"\(.*?\)|\[.*?\]|주식회사|㈜", "", name or "").strip()
+    t = n.split()
+    if len(t) >= 2 and t[-1].endswith("점") and len(t[-1]) >= 2:
+        b = " ".join(t[:-1]).strip()
+        return b if len(b) >= 2 else None
+    return None
+
+
+BRAND_ALIAS = {"씨유": "CU", "cu": "CU", "지에스25": "GS25", "gs25": "GS25", "메가엠지씨커피": "메가MGC커피", "메가커피": "메가MGC커피",
+               "메가mgc커피": "메가MGC커피", "매머드커피익스프레스": "매머드익스프레스", "매머드커피": "매머드익스프레스",
+               "세븐일레븐": "세븐일레븐", "이마트24": "이마트24", "비비큐": "BBQ", "bbq": "BBQ", "파리바게트": "파리바게뜨"}
+
+
+def franchise_rank(rs, since, top=30, min_n=3):
+    c, labs = Counter(), defaultdict(Counter)
+    for r in rs:
+        if r["od"] and r["od"] >= since and not r.get("relic") and not r.get("popup"):
+            b = brand_of(r["n"])
+            if b:
+                key = re.sub(r"\s+", "", b).lower()
+                if key in BRAND_ALIAS:
+                    b = BRAND_ALIAS[key]
+                    key = b.lower()
+                c[key] += 1
+                labs[key][b] += 3 if key in {v.lower() for v in BRAND_ALIAS.values()} and b in BRAND_ALIAS.values() else 1
+                labs[key]["__lab__" + r["lab"]] += 1
+    out = []
+    for key, n in c.most_common():
+        if n < min_n or len(out) >= top:
+            continue
+        name = max((k for k in labs[key] if not k.startswith("__lab__")), key=lambda k: labs[key][k])
+        lab = max((k for k in labs[key] if k.startswith("__lab__")), key=lambda k: labs[key][k])[7:]
+        out.append((name, lab, n))
+    return out
+
+
+def franchise_html(rank, depth_note=""):
+    if not rank:
+        return '<p class="muted">아직 집계할 만큼 기록이 없습니다.</p>'
+    mx = rank[0][2]
+    li = "".join(f'<li><span>{E(n)} <small>{E(lab)}</small></span><b>{k:,}</b><i style="width:{k / mx * 100:.0f}%"></i></li>' for n, lab, k in rank)
+    return f'<ol class="rank brand">{li}</ol>{depth_note}'
+
+
+def industry_page(rk, short, gp, nm, ind, sub, urls):
+    s = stats(sub)
+    lab = IND[ind]
+    full = nm if rk == "seoul" else f"{short} {nm}"
+    life = [(r["cd"] - r["od"]).days for r in s["c365"] if r["od"] and r["cd"] >= r["od"]]
+    early = sum(1 for d in life if d < 365) / len(life) if life and not BACKFILL.get(rk) else None   # 첫 수집 중엔 치우치므로 숨김
+    sents = [f"최근 1년 동안 {full}에서 {lab} {len(s['o365']):,}곳이 새로 문을 열고 {len(s['c365']):,}곳이 문을 닫았습니다."]
+    if life:
+        sents.append(f"최근 1년 사이 문을 닫은 {lab}의 평균 영업 기간은 약 {years_months(sum(life) / len(life))}입니다.")
+        if early is not None:
+            sents.append(f"그중 1년을 채우지 못하고 닫은 곳은 {early * 100:.0f}%입니다.")
+    by_d = defaultdict(list)
+    for r in sub:
+        by_d[r["dong"]].append(r)
+    drow = []
+    for d, rr in sorted(by_d.items(), key=lambda kv: -len(stats(kv[1])["o365"])):
+        ds = stats(rr)
+        if not (ds["o365"] or ds["c365"]):
+            continue
+        drow.append(f'<tr><td><a href="{href(0, d + ".html")}">{E(d)}</a></td><td class="o">{len(ds["o90"]):,}</td><td class="c">{len(ds["c90"]):,}</td>'
+                    f'<td>{len(ds["o365"]):,}</td><td>{len(ds["c365"]):,}</td></tr>')
+    brands = franchise_rank(sub, window(365), 10, 2)
+    others = "".join(f'<a href="{k}.html">{E(IND[k])}</a>' for k in IND if k != ind and os.path.exists(os.path.join(OUT, *gp.split("/"), f"{k}.html")))
+    body = f'''<p class="lead">{E(fix_josa(sents[0]))}</p><ul class="points">{"".join(f"<li>{E(fix_josa(x))}</li>" for x in sents[1:])}</ul>
+  <div class="figs">
+  <div><span>최근 90일 개업</span><b class="o">{len(s["o30"]):,}</b></div>
+  <div><span>최근 90일 폐업</span><b class="c">{len(s["c30"]):,}</b></div>
+  <div><span>1년 안에 닫은 비율</span><b>{"–" if early is None else f"{early * 100:.0f}%"}</b></div>
+  </div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap">{viz(s, s["o90"], s["c90"])}</div></section>
+<section class="band"><div class="wrap">{shop_tabs(s, E(nm + " " + lab), 300)}</div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>동네별 {E(lab)}</h2><div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody>{"".join(drow)}</tbody></table></div></div>
+  <div><h2>많이 생긴 브랜드</h2><p class="muted small">최근 1년, 이름에 지점이 붙은 가게 기준</p>{franchise_html(brands)}</div>
+</div></section>
+<section class="band"><div class="wrap"><div class="ad" id="ad-2"></div><h2>{E(nm)}의 다른 업종</h2><p class="sibs">{others}</p></div></section>'''
+    crumbs = f'<p class="crumbs"><a href="index.html">{E(nm)}</a> › {E(lab)}</p>'
+    urls.append(page([*gp.split("/"), f"{ind}.html"], f"{full} {lab} 개업·폐업 현황 | {SITE}",
+                     f"{full} {lab}의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.",
+                     f"{full} {lab}, 최근 1년 {len(s['o365']):,}곳 열고 {len(s['c365']):,}곳 닫아", body, 2, crumbs, gu=gp, rk=rk))
+
+
+MONTHS_BACK = 6
+
+
+def build_extras(rk, short, rs, by_gu, order, urls):
+    base = [] if rk == "seoul" else [rk]
+    d0 = len(base)
+    # 1) 구×업종 페이지: 1년 기록이 30곳 이상인 조합만
+    links = defaultdict(list)
+    for gp in order:
+        nm = gp.split("/", 1)[1].replace("-", " ")
+        for ind in IND:
+            sub = [r for r in by_gu[gp] if r["ind"] == ind]
+            st = stats(sub)
+            if len(st["o365"]) + len(st["c365"]) >= 30:
+                links[gp].append(ind)
+        for ind in links[gp]:
+            industry_page(rk, short, gp, nm, ind, [r for r in by_gu[gp] if r["ind"] == ind], urls)
+        # 구 페이지에 업종 페이지 링크 붙이기
+        if links[gp]:
+            p = os.path.join(OUT, *gp.split("/"), "index.html")
+            h = open(p, encoding="utf-8").read()
+            chips = '<section class="band"><div class="wrap"><h2>업종별로 자세히</h2><p class="sibs">' + "".join(
+                f'<a href="{k}.html">{E(IND[k])}</a>' for k in links[gp]) + '</p></div></section>'
+            h = h.replace("</main>", chips + "\n</main>", 1)
+            open(p, "w", encoding="utf-8").write(h)
+    # 2) 프랜차이즈 순위
+    rank = franchise_rank(rs, window(365), 50, 3)
+    rank90 = franchise_rank(rs, window(90), 20, 2)
+    body = f'''<p class="lead">최근 1년 동안 {E(short)}에 새로 문을 연 가게 가운데, 이름에 '○○점'처럼 지점이 붙은 곳을 브랜드별로 묶어 셌습니다.</p>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>최근 1년 많이 생긴 브랜드</h2>{franchise_html(rank)}</div>
+  <div><h2>최근 90일</h2>{franchise_html(rank90)}</div>
+</div></section>
+<section class="band"><div class="wrap"><div class="prose"><h2>어떻게 셌나요</h2><p>구청 인허가 데이터의 가게 이름 끝이 '○○점'인 경우 앞부분을 브랜드 이름으로 보고 묶었습니다. 띄어쓰기가 다른 이름은 같은 브랜드로 셌습니다. 이름에 지점 표시가 없는 가맹점, 브랜드 표기가 제각각인 경우는 빠질 수 있어 실제 출점 수와 다를 수 있습니다. 재등록과 팝업 매장은 뺐습니다.</p></div><div class="ad" id="ad-2"></div></div></section>'''
+    urls.append(page([*base, "franchise.html"], f"{short} 요즘 많이 생기는 프랜차이즈 순위 | {SITE}",
+                     f"최근 1년, 90일 동안 {short}에 새로 문을 연 프랜차이즈 브랜드 순위를 인허가 데이터로 매일 업데이트합니다.",
+                     f"{short}에 요즘 많이 생기는 프랜차이즈", body, d0, rk=rk))
+    # 3) 월간 리포트 (끝난 달 기준 최근 6개월)
+    months = []
+    y, m = TODAY.year, TODAY.month
+    for _ in range(MONTHS_BACK):
+        y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+        months.append((y, m))
+    months.reverse()
+    cards = []
+    opens = [r for r in rs if r["od"] and not r.get("relic") and not r.get("popup")]
+    closes = [r for r in rs if r["cd"] and not r.get("handover") and not r.get("popup")]
+    for i, (y, m) in enumerate(months):
+        in_m = lambda d: d and d.year == y and d.month == m
+        py, pm = (y, m - 1) if m > 1 else (y - 1, 12)
+        in_p = lambda d: d and d.year == py and d.month == pm
+        mo, mc = [r for r in opens if in_m(r["od"])], [r for r in closes if in_m(r["cd"])]
+        po, pc = sum(1 for r in opens if in_p(r["od"])), sum(1 for r in closes if in_p(r["cd"]))
+        dong_o = Counter((r["gp"], r["dong"]) for r in mo)
+        labs = Counter(r["lab"] for r in mo)
+        gu_net = Counter()
+        for r in mo:
+            gu_net[r["gp"]] += 1
+        for r in mc:
+            gu_net[r["gp"]] -= 1
+        br = franchise_rank(mo, dt.date(y, m, 1), 10, 2)
+        diff = lambda a, b: f"{'+' if a - b > 0 else ''}{a - b:,}" if b else "–"
+        top_d = "".join(f'<li><a href="{"../" * (d0 + 1)}{"/".join(urllib.parse.quote(x) for x in gp.split("/"))}/{urllib.parse.quote(d)}.html">{E(d)} <small>{E(gp.split("/", 1)[1].replace("-", " "))}</small></a><b>{n:,}</b></li>' for (gp, d), n in dong_o.most_common(10))
+        top_l = "".join(f"<li><span>{E(k)}</span><b>{n:,}</b></li>" for k, n in labs.most_common(8))
+        gu_rows = "".join(f'<tr><td>{E(gp.split("/", 1)[1].replace("-", " "))}</td><td><b>{"+" if n > 0 else ""}{n:,}</b></td></tr>' for gp, n in gu_net.most_common(5))
+        best = dong_o.most_common(1)
+        h1 = f"{y}년 {m}월 {short} 가게 소식: {len(mo):,}곳 열고 {len(mc):,}곳 닫아"
+        lead = (f"{y}년 {m}월 {short}에서 새로 인허가를 받은 가게는 {len(mo):,}곳으로 전달보다 {diff(len(mo), po)}곳, "
+                f"폐업은 {len(mc):,}곳으로 전달보다 {diff(len(mc), pc)}곳 달라졌습니다.")
+        if best:
+            lead += f" 가장 많이 문을 연 동네는 {best[0][0][1]}({best[0][1]:,}곳)입니다."
+        if labs:
+            lead += f" 업종별로는 {labs.most_common(1)[0][0]}이(가) 가장 많았습니다."
+        prev_l = f'<a href="{months[i - 1][0]}-{months[i - 1][1]:02d}.html">← {months[i - 1][1]}월</a>' if i else "<span></span>"
+        next_l = f'<a href="{months[i + 1][0]}-{months[i + 1][1]:02d}.html">{months[i + 1][1]}월 →</a>' if i + 1 < len(months) else ""
+        body = f'''<p class="lead">{E(fix_josa(lead))}</p>
+  <div class="figs"><div><span>{m}월 개업</span><b class="o">{len(mo):,}</b></div><div><span>{m}월 폐업</span><b class="c">{len(mc):,}</b></div><div><span>순증감</span><b>{"+" if len(mo) - len(mc) > 0 else ""}{len(mo) - len(mc):,}</b></div></div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>가장 많이 문을 연 동네</h2><ol class="rank">{top_d}</ol></div>
+  <div><h2>많이 생긴 업종</h2><ol class="rank">{top_l}</ol><h2>가게가 가장 많이 늘어난 곳</h2><div class="scroll"><table><tbody>{gu_rows}</tbody></table></div></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>이달 많이 생긴 브랜드</h2>{franchise_html(br)}</div>
+  <div><div class="ad" id="ad-2"></div><p class="weeknav">{prev_l}{next_l}</p><p class="muted small">인허가일·폐업일 기준이며 재등록과 팝업·단기 매장은 뺐습니다.</p></div>
+</div></section>'''
+        crumbs = f'<p class="crumbs"><a href="index.html">월간 리포트</a> › {y}년 {m}월</p>'
+        urls.append(page([*base, "reports", f"{y}-{m:02d}.html"], f"{y}년 {m}월 {short} 개업·폐업 리포트 | {SITE}",
+                         fix_josa(lead)[:150], h1, body, d0 + 1, crumbs, rk=rk))
+        cards.append(f'<li><a href="{y}-{m:02d}.html"><b>{y}년 {m}월</b><span>{len(mo):,}곳 열고 {len(mc):,}곳 닫아</span></a></li>')
+    body = f'''<p class="lead">{E(short)}의 한 달 동안 개업·폐업을 매달 자동으로 정리합니다.</p>
+</div></section><section class="band"><div class="wrap"><ul class="topics">{"".join(cards[::-1])}</ul></div></section>'''
+    urls.append(page([*base, "reports", "index.html"], f"{short} 월간 개업·폐업 리포트 | {SITE}",
+                     f"{short} 동네 가게의 월별 개업·폐업, 많이 생긴 업종과 브랜드를 매달 정리합니다.",
+                     f"{short} 월간 리포트", body, d0 + 1, rk=rk))
 
 
 # ------------------------------------------------------------------ 생성

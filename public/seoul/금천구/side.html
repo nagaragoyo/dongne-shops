@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>금천구 반찬·떡·즉석식품 개업·폐업 현황 | 동네 가게 소식</title>
+<meta name="claude:search" content="서울 동네별로 새로 문 연 가게와 문 닫은 가게를 인허가 공공데이터로 보여주는 동네 소식 페이지입니다. 자동 작성된 요약 문장, 개업과 폐업 위치를 점으로 찍은 지도, 월별 개업·폐업 막대 그래프, 최근 개업·폐업 목록이 있습니다. 동네 소식지나 상권 정보 사이트와 비슷합니다.">
+<meta name="description" content="금천구 반찬·떡·즉석식품의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<meta property="og:title" content="금천구 반찬·떡·즉석식품 개업·폐업 현황 | 동네 가게 소식">
+<meta property="og:description" content="금천구 반찬·떡·즉석식품의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<link rel="canonical" href="https://dongne-shops.pages.dev/seoul/%EA%B8%88%EC%B2%9C%EA%B5%AC/side.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=a3f96e4a">
+<!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
+</head>
+<script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
+<body class="" data-root="../../" data-gu="seoul/금천구" data-dong="">
+<header class="top"><div class="wrap">
+  <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
+  <nav class="nav"><a href="../../index.html">서울</a><a href="../../about.html">소개</a></nav>
+</div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
+  <label for="f-gu" class="or">또는</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
+
+<div class="notice"><div class="wrap">서울 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">금천구</a> › 반찬·떡·즉석식품</p>
+  <h1>금천구 반찬·떡·즉석식품, 최근 1년 30곳 열고 5곳 닫아</h1>
+  <p class="lead">최근 1년 동안 금천구에서 반찬·떡·즉석식품 30곳이 새로 문을 열고 5곳이 문을 닫았습니다.</p><ul class="points"><li>최근 1년 사이 문을 닫은 반찬·떡·즉석식품의 평균 영업 기간은 약 8개월입니다.</li></ul>
+  <div class="figs">
+  <div><span>최근 90일 개업</span><b class="o">6</b></div>
+  <div><span>최근 90일 폐업</span><b class="c">1</b></div>
+  <div><span>1년 안에 닫은 비율</span><b>–</b></div>
+  </div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="viz">
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><optgroup label="먹거리"><option value="g:food">먹거리 전체</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option></optgroup><optgroup label="생활"><option value="g:life">생활 전체</option><option value="beauty">미용실·뷰티</option><option value="barber">이발소</option><option value="laundry">세탁소</option><option value="optical">안경점</option><option value="pharmacy">약국</option></optgroup><optgroup label="건강·여가"><option value="g:leisure">건강·여가 전체</option><option value="fitness">헬스장</option><option value="pcbang">PC방</option></optgroup><optgroup label="반려동물"><option value="g:pet">반려동물 전체</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option></optgroup></select>
+  </div>
+  <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
+</div>
+<script type="application/json" id="mapdata">{"pts":[[37.476787,126.880607,"o","세미콜론;","반찬·즉석식품","26.11.20","side","seoul/금천구","가산동"],[37.450278,126.908358,"o","허가네 김치·전","반찬·즉석식품","26.10.28","side","seoul/금천구","시흥동"],[37.472549,126.902232,"o","다맛나 반찬","반찬·즉석식품","26.10.15","side","seoul/금천구","독산동"],[37.458098,126.903904,"o","현대전","반찬·즉석식품","26.10.1","side","seoul/금천구","시흥동"],[37.457743,126.903217,"o","류장군 족발","반찬·즉석식품","26.10.1","side","seoul/금천구","시흥동"],[37.473443,126.900868,"o","텐텐옛날가마솥누룽지","반찬·즉석식품","26.9.28","side","seoul/금천구","독산동"],[37.465735,126.888404,"c","르퐁당","반찬·즉석식품","26.12.1","side","seoul/금천구","가산동"]],"center":null,"gu":[],"dong":[]}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[1,4,2,5,0,3,3,5,2,4,1,0],"c":[0,2,0,1,0,0,0,0,1,0,0,1]}</script></div></section>
+<section class="band"><div class="wrap"><h2>금천구 반찬·떡·즉석식품 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>6</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>1</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>14</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 6곳</p>
+  <ol class="shops o"><li data-q="세미콜론; 반찬·즉석식품 반찬·떡·즉석식품 가산동 가산디지털2로 98, it캐슬 1층 110-1일부호 (가산동)" data-m="세미콜론; 가산동"><time>26.11.20</time><div><b>세미콜론;</b> <span class="tag t-side">반찬·즉석식품</span><small>가산디지털2로 98, IT캐슬 1층 110-1일부호 (가산동)</small></div></li><li data-q="허가네 김치·전 반찬·즉석식품 반찬·떡·즉석식품 시흥동 금하로24길 16, 1층 일부호 (시흥동)" data-m="허가네 김치·전 시흥동"><time>26.10.28</time><div><b>허가네 김치·전</b> <span class="tag t-side">반찬·즉석식품</span><small>금하로24길 16, 1층 일부호 (시흥동)</small></div></li><li data-q="다맛나 반찬 반찬·즉석식품 반찬·떡·즉석식품 독산동 독산로85길 16, 1층 일부호 (독산동)" data-m="다맛나 반찬 독산동"><time>26.10.15</time><div><b>다맛나 반찬</b> <span class="tag t-side">반찬·즉석식품</span><small>독산로85길 16, 1층 일부호 (독산동)</small></div></li><li data-q="현대전 반찬·즉석식품 반찬·떡·즉석식품 시흥동 독산로39길 33-1, 지하1층 102호 (시흥동)" data-m="현대전 시흥동"><time>26.10.1</time><div><b>현대전</b> <span class="tag t-side">반찬·즉석식품</span><small>독산로39길 33-1, 지하1층 102호 (시흥동)</small></div></li><li data-q="류장군 족발 반찬·즉석식품 반찬·떡·즉석식품 시흥동 독산로39길 48, 1층 (시흥동)" data-m="류장군 족발 시흥동"><time>26.10.1</time><div><b>류장군 족발</b> <span class="tag t-side">반찬·즉석식품</span><small>독산로39길 48, 1층 (시흥동)</small></div></li><li data-q="텐텐옛날가마솥누룽지 반찬·즉석식품 반찬·떡·즉석식품 독산동 시흥대로144길 26, 1층 (독산동)" data-m="텐텐옛날가마솥누룽지 독산동"><time>26.9.28</time><div><b>텐텐옛날가마솥누룽지</b> <span class="tag t-side">반찬·즉석식품</span><small>시흥대로144길 26, 1층 (독산동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  
+</div></div><div role="tabpanel" data-panel="c" hidden><p class="muted small">최근 90일, 폐업일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 1곳</p>
+  <ol class="shops c"><li data-q="르퐁당 반찬·즉석식품 반찬·떡·즉석식품 가산동 범안로 1138, 고려테크온 1층 101일부호 (가산동)"><time>26.12.1</time><div><b>르퐁당</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">8개월 영업</span><small>범안로 1138, 고려테크온 1층 101일부호 (가산동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  
+</div></div><div role="tabpanel" data-panel="p" hidden><p class="muted small">백화점 행사·한시적 영업처럼 문 연 지 2개월 안에 닫은 곳입니다. 개업·폐업 숫자에는 넣지 않습니다.</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 14곳 · 문 연 지 2개월 안에 닫은 곳</p>
+  <ol class="shops p"><li data-q="더블에스푸드 반찬·즉석식품 반찬·떡·즉석식품 가산동 디지털로10길 9, 현대시티아울렛 가산점 1층 일부호 (가산동)" data-m="더블에스푸드 가산동"><time>26.11.10</time><div><b>더블에스푸드</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">0개월 영업</span><small>디지털로10길 9, 현대시티아울렛 가산점 1층 일부호 (가산동)</small></div></li><li data-q="에이치투 반찬·즉석식품 반찬·떡·즉석식품 독산동 두산로 71, 롯데마트 맥스 금천점 2층 일부호 (독산동)" data-m="에이치투 독산동"><time>26.11.3</time><div><b>에이치투</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">1개월 영업</span><small>두산로 71, 롯데마트 맥스 금천점 2층 일부호 (독산동)</small></div></li><li data-q="주식회사 동명에스티유 반찬·즉석식품 반찬·떡·즉석식품 독산동 시흥대로 391, 홈플러스 금천점 2층 (독산동)" data-m="주식회사 동명에스티유 독산동"><time>26.11.3</time><div><b>주식회사 동명에스티유</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">1개월 영업</span><small>시흥대로 391, 홈플러스 금천점 2층 (독산동)</small></div></li><li data-q="주식회사 현승에프앤디 반찬·즉석식품 반찬·떡·즉석식품 독산동 시흥대로 291, 지하1층 일부호 (독산동, 금천롯데캐슬골드파크3차)" data-m="주식회사 현승에프앤디 독산동"><time>26.10.28</time><div><b>주식회사 현승에프앤디</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">1개월 영업</span><small>시흥대로 291, 지하1층 일부호 (독산동, 금천롯데캐슬골드파크3차)</small></div></li><li data-q="달새븟 반찬·즉석식품 반찬·떡·즉석식품 가산동 가산디지털1로 171, 가산 sk v1 center 야외광장 (가산동)" data-m="달새븟 가산동"><time>26.10.27</time><div><b>달새븟</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">0개월 영업</span><small>가산디지털1로 171, 가산 SK V1 center 야외광장 (가산동)</small></div></li><li data-q="(주)두성유통 반찬·즉석식품 반찬·떡·즉석식품 가산동 디지털로10길 9, 현대시티아울렛 가산점 6층 (가산동)" data-m="(주)두성유통 가산동"><time>26.10.19</time><div><b>(주)두성유통</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">0개월 영업</span><small>디지털로10길 9, 현대시티아울렛 가산점 6층 (가산동)</small></div></li><li data-q="삼부자 반찬·즉석식품 반찬·떡·즉석식품 시흥동 시흥대로64길 13, 2층 일부호 (시흥동)" data-m="삼부자 시흥동"><time>26.10.13</time><div><b>삼부자</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">0개월 영업</span><small>시흥대로64길 13, 2층 일부호 (시흥동)</small></div></li><li data-q="주식회사 아이프레시 반찬·즉석식품 반찬·떡·즉석식품 독산동 시흥대로 291, 지하1층 일부호 (독산동, 금천롯데캐슬골드파크3차)" data-m="주식회사 아이프레시 독산동"><time>26.10.8</time><div><b>주식회사 아이프레시</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">1개월 영업</span><small>시흥대로 291, 지하1층 일부호 (독산동, 금천롯데캐슬골드파크3차)</small></div></li><li data-q="현승에프앤디 반찬·즉석식품 반찬·떡·즉석식품 독산동 두산로 71, 롯데마트 맥스 금천점 2층 일부호 (독산동)" data-m="현승에프앤디 독산동"><time>26.10.6</time><div><b>현승에프앤디</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">1개월 영업</span><small>두산로 71, 롯데마트 맥스 금천점 2층 일부호 (독산동)</small></div></li><li data-q="(주)동명에스티유 반찬·즉석식품 반찬·떡·즉석식품 독산동 시흥대로 391, 홈플러스 금천점 2층 (독산동)" data-m="(주)동명에스티유 독산동"><time>26.10.6</time><div><b>(주)동명에스티유</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">1개월 영업</span><small>시흥대로 391, 홈플러스 금천점 2층 (독산동)</small></div></li><li data-q="미스터 카스테라 반찬·즉석식품 반찬·떡·즉석식품 가산동 디지털로10길 9, 현대시티아울렛 가산점 1층 (가산동)" data-m="미스터 카스테라 가산동" hidden><time>26.10.1</time><div><b>미스터 카스테라</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">0개월 영업</span><small>디지털로10길 9, 현대시티아울렛 가산점 1층 (가산동)</small></div></li><li data-q="오에스푸드 반찬·즉석식품 반찬·떡·즉석식품 독산동 시흥대로 391, 홈플러스 금천점 지상2층 일부호 (독산동)" data-m="오에스푸드 독산동" hidden><time>26.9.29</time><div><b>오에스푸드</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">0개월 영업</span><small>시흥대로 391, 홈플러스 금천점 지상2층 일부호 (독산동)</small></div></li><li data-q="(주)맛사랑 반찬·즉석식품 반찬·떡·즉석식품 독산동 시흥대로 291, 금천롯데캐슬골드파크3차 지하1층 일부호 (독산동, 금천롯데캐슬골드파크3차)" data-m="(주)맛사랑 독산동" hidden><time>26.9.28</time><div><b>(주)맛사랑</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">1개월 영업</span><small>시흥대로 291, 금천롯데캐슬골드파크3차 지하1층 일부호 (독산동, 금천롯데캐슬골드파크3차)</small></div></li><li data-q="주식회사 동명에스티유 반찬·즉석식품 반찬·떡·즉석식품 독산동 시흥대로 391, 홈플러스 금천점 2층 일부호 (독산동)" data-m="주식회사 동명에스티유 독산동" hidden><time>26.9.14</time><div><b>주식회사 동명에스티유</b> <span class="tag t-side">반찬·즉석식품</span><span class="life">1개월 영업</span><small>시흥대로 391, 홈플러스 금천점 2층 일부호 (독산동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  <button type="button" class="more">더 보기</button>
+</div></div></div></div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>동네별 반찬·떡·즉석식품</h2><div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody><tr><td><a href="%EC%8B%9C%ED%9D%A5%EB%8F%99.html">시흥동</a></td><td class="o">3</td><td class="c">0</td><td>14</td><td>2</td></tr><tr><td><a href="%EB%8F%85%EC%82%B0%EB%8F%99.html">독산동</a></td><td class="o">2</td><td class="c">0</td><td>9</td><td>1</td></tr><tr><td><a href="%EA%B0%80%EC%82%B0%EB%8F%99.html">가산동</a></td><td class="o">1</td><td class="c">1</td><td>7</td><td>2</td></tr></tbody></table></div></div>
+  <div><h2>많이 생긴 브랜드</h2><p class="muted small">최근 1년, 이름에 지점이 붙은 가게 기준</p><p class="muted">아직 집계할 만큼 기록이 없습니다.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="ad" id="ad-2"></div><h2>금천구의 다른 업종</h2><p class="sibs"><a href="restaurant.html">음식점</a><a href="cafe.html">카페·간편식</a><a href="beauty.html">미용실·뷰티</a></p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>출처: 행정안전부 지방행정 인허가 데이터(공공데이터포털). 인허가·폐업 신고 기준이라 실제 개업·폐업 날짜와 다를 수 있습니다. 데이터 기준 2026년 12월 11일.</p>
+  <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js?v=feb9283e"></script>
+<script src="../../assets/app.js?v=cb457541"></script>
+</body>
+</html>

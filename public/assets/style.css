@@ -168,3 +168,9 @@ td.bar.c{background-image:linear-gradient(to left,rgba(232,124,104,.18) var(--w)
 .regnav a{font-weight:800;padding:6px 16px;border:1.5px solid var(--ink);border-radius:20px;text-decoration:none;color:var(--ink)}
 .regnav a[aria-current=page]{background:var(--sign);border-color:var(--sign);color:#1d1b16}
 .maplinks{display:flex;gap:10px;font-size:12px;margin-top:2px}.maplinks a{color:var(--mute)}.maplinks a:hover{color:var(--ink)}
+.rank.brand li{position:relative;display:flex;justify-content:space-between;gap:10px}
+.rank.brand li i{position:absolute;left:0;bottom:0;height:3px;background:var(--o);opacity:.6}
+.topics{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.topics a{display:grid;gap:4px;padding:14px 16px;border:1.5px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink)}
+.topics a:hover{border-color:var(--ink)}.topics span{font-size:13px;color:var(--mute)}
+.rank.brand li span{flex:1;text-align:left;margin-left:10px}

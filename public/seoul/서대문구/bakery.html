@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서대문구 빵집 개업·폐업 현황 | 동네 가게 소식</title>
+<meta name="claude:search" content="서울 동네별로 새로 문 연 가게와 문 닫은 가게를 인허가 공공데이터로 보여주는 동네 소식 페이지입니다. 자동 작성된 요약 문장, 개업과 폐업 위치를 점으로 찍은 지도, 월별 개업·폐업 막대 그래프, 최근 개업·폐업 목록이 있습니다. 동네 소식지나 상권 정보 사이트와 비슷합니다.">
+<meta name="description" content="서대문구 빵집의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<meta property="og:title" content="서대문구 빵집 개업·폐업 현황 | 동네 가게 소식">
+<meta property="og:description" content="서대문구 빵집의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<link rel="canonical" href="https://dongne-shops.pages.dev/seoul/%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC/bakery.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=a3f96e4a">
+<!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
+</head>
+<script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
+<body class="" data-root="../../" data-gu="seoul/서대문구" data-dong="">
+<header class="top"><div class="wrap">
+  <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
+  <nav class="nav"><a href="../../index.html">서울</a><a href="../../about.html">소개</a></nav>
+</div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
+  <label for="f-gu" class="or">또는</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
+
+<div class="notice"><div class="wrap">서울 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">서대문구</a> › 빵집</p>
+  <h1>서대문구 빵집, 최근 1년 26곳 열고 12곳 닫아</h1>
+  <p class="lead">최근 1년 동안 서대문구에서 빵집 26곳이 새로 문을 열고 12곳이 문을 닫았습니다.</p><ul class="points"><li>최근 1년 사이 문을 닫은 빵집의 평균 영업 기간은 약 3년 9개월입니다.</li></ul>
+  <div class="figs">
+  <div><span>최근 90일 개업</span><b class="o">14</b></div>
+  <div><span>최근 90일 폐업</span><b class="c">4</b></div>
+  <div><span>1년 안에 닫은 비율</span><b>–</b></div>
+  </div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="viz">
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><optgroup label="먹거리"><option value="g:food">먹거리 전체</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option></optgroup><optgroup label="생활"><option value="g:life">생활 전체</option><option value="beauty">미용실·뷰티</option><option value="barber">이발소</option><option value="laundry">세탁소</option><option value="optical">안경점</option><option value="pharmacy">약국</option></optgroup><optgroup label="건강·여가"><option value="g:leisure">건강·여가 전체</option><option value="fitness">헬스장</option><option value="pcbang">PC방</option></optgroup><optgroup label="반려동물"><option value="g:pet">반려동물 전체</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option></optgroup></select>
+  </div>
+  <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
+</div>
+<script type="application/json" id="mapdata">{"pts":[[37.556157,126.935884,"o","성북동 빵공장","빵집","26.12.8","bakery","seoul/서대문구","창천동"],[37.557656,126.955121,"o","파파브레드","빵집","26.11.30","bakery","seoul/서대문구","북아현동"],[37.567453,126.964767,"o","버터리클럽( Buttery Club)","빵집","26.11.19","bakery","seoul/서대문구","냉천동"],[37.574611,126.927432,"o","애니브(ANNIV)","빵집","26.11.13","bakery","seoul/서대문구","연희동"],[37.557638,126.946513,"o","베이커리 사일런트도우","빵집","26.11.10","bakery","seoul/서대문구","대현동"],[37.556541,126.934874,"o","가례원","빵집","26.11.2","bakery","seoul/서대문구","창천동"],[37.556157,126.935884,"o","가례원","빵집","26.11.2","bakery","seoul/서대문구","창천동"],[37.57137,126.933751,"o","아이덴티티커피랩","빵집","26.10.30","bakery","seoul/서대문구","연희동"],[37.576133,126.917483,"o","이지화이트브레드 가재울뉴타운점","빵집","26.10.27","bakery","seoul/서대문구","남가좌동"],[37.576523,126.931132,"o","케이크공","빵집","26.10.22","bakery","seoul/서대문구","연희동"],[37.581563,126.927197,"o","당희","빵집","26.10.21","bakery","seoul/서대문구","홍은동"],[37.587184,126.944216,"o","빵호 베이커리","빵집","26.10.20","bakery","seoul/서대문구","홍제동"],[37.567783,126.929608,"o","베어 브레드.(BARE BREAD.)","빵집","26.10.19","bakery","seoul/서대문구","연희동"],[37.581791,126.908797,"o","해프닝","빵집","26.9.21","bakery","seoul/서대문구","북가좌동"],[37.57814,126.932842,"c","당희","빵집","26.10.21","bakery","seoul/서대문구","연희동"],[37.557061,126.935166,"c","더파이홀2","빵집","26.10.7","bakery","seoul/서대문구","창천동"],[37.558421,126.956571,"c","굿베이커리","빵집","26.10.1","bakery","seoul/서대문구","북아현동"],[37.580097,126.925246,"c","크레페허브","빵집","26.9.28","bakery","seoul/서대문구","홍은동"]],"center":null,"gu":[],"dong":[]}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[2,0,3,0,0,1,0,2,4,6,6,1],"c":[0,0,2,1,1,0,1,1,1,3,0,0]}</script></div></section>
+<section class="band"><div class="wrap"><h2>서대문구 빵집 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>14</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>4</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>2</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 14곳</p>
+  <ol class="shops o"><li data-q="성북동 빵공장 빵집 빵집 창천동 신촌로 83, 현대백화점신촌점 지하1층 일부호 (창천동)" data-m="성북동 빵공장 창천동"><time>26.12.8</time><div><b>성북동 빵공장</b> <span class="tag t-bakery">빵집</span><small>신촌로 83, 현대백화점신촌점 지하1층 일부호 (창천동)</small></div></li><li data-q="파파브레드 빵집 빵집 북아현동 신촌로33안길 24, 1층 (북아현동)" data-m="파파브레드 북아현동"><time>26.11.30</time><div><b>파파브레드</b> <span class="tag t-bakery">빵집</span><small>신촌로33안길 24, 1층 (북아현동)</small></div></li><li data-q="버터리클럽( buttery club) 빵집 빵집 냉천동 통일로 149, 1, 2층 (냉천동)" data-m="버터리클럽( Buttery Club) 냉천동"><time>26.11.19</time><div><b>버터리클럽( Buttery Club)</b> <span class="tag t-bakery">빵집</span><small>통일로 149, 1, 2층 (냉천동)</small></div></li><li data-q="애니브(anniv) 빵집 빵집 연희동 증가로 80, 지층 (연희동)" data-m="애니브(ANNIV) 연희동"><time>26.11.13</time><div><b>애니브(ANNIV)</b> <span class="tag t-bakery">빵집</span><small>증가로 80, 지층 (연희동)</small></div></li><li data-q="베이커리 사일런트도우 빵집 빵집 대현동 이화여대2나길 5, 1층 (대현동)" data-m="베이커리 사일런트도우 대현동"><time>26.11.10</time><div><b>베이커리 사일런트도우</b> <span class="tag t-bakery">빵집</span><small>이화여대2나길 5, 1층 (대현동)</small></div></li><li data-q="가례원 빵집 빵집 창천동 연세로5다길 12, 1층 (창천동)" data-m="가례원 창천동"><time>26.11.2</time><div><b>가례원</b> <span class="tag t-bakery">빵집</span><small>연세로5다길 12, 1층 (창천동)</small></div></li><li data-q="가례원 빵집 빵집 창천동 신촌로 83, 현대백화점신촌점 지하1층 일부호 (창천동)" data-m="가례원 창천동"><time>26.11.2</time><div><b>가례원</b> <span class="tag t-bakery">빵집</span><small>신촌로 83, 현대백화점신촌점 지하1층 일부호 (창천동)</small></div></li><li data-q="아이덴티티커피랩 빵집 빵집 연희동 연희로25길 45, 1층 (연희동)" data-m="아이덴티티커피랩 연희동"><time>26.10.30</time><div><b>아이덴티티커피랩</b> <span class="tag t-bakery">빵집</span><small>연희로25길 45, 1층 (연희동)</small></div></li><li data-q="이지화이트브레드 가재울뉴타운점 빵집 빵집 남가좌동 거북골로 100, 상가동 지하3층 9호 (남가좌동, 래미안 루센티아)" data-m="이지화이트브레드 가재울뉴타운점 남가좌동"><time>26.10.27</time><div><b>이지화이트브레드 가재울뉴타운점</b> <span class="tag t-bakery">빵집</span><small>거북골로 100, 상가동 지하3층 9호 (남가좌동, 래미안 루센티아)</small></div></li><li data-q="케이크공 빵집 빵집 연희동 홍연길 82, 1층 (연희동)" data-m="케이크공 연희동"><time>26.10.22</time><div><b>케이크공</b> <span class="tag t-bakery">빵집</span><small>홍연길 82, 1층 (연희동)</small></div></li><li data-q="당희 빵집 빵집 홍은동 가좌로 98, 5층 (홍은동)" data-m="당희 홍은동" hidden><time>26.10.21</time><div><b>당희</b> <span class="tag t-bakery">빵집</span><small>가좌로 98, 5층 (홍은동)</small></div></li><li data-q="빵호 베이커리 빵집 빵집 홍제동 통일로37길 23, 1층 (홍제동)" data-m="빵호 베이커리 홍제동" hidden><time>26.10.20</time><div><b>빵호 베이커리</b> <span class="tag t-bakery">빵집</span><small>통일로37길 23, 1층 (홍제동)</small></div></li><li data-q="베어 브레드.(bare bread.) 빵집 빵집 연희동 연희로11길 29, 1층 (연희동)" data-m="베어 브레드.(BARE BREAD.) 연희동" hidden><time>26.10.19</time><div><b>베어 브레드.(BARE BREAD.)</b> <span class="tag t-bakery">빵집</span><small>연희로11길 29, 1층 (연희동)</small></div></li><li data-q="해프닝 빵집 빵집 북가좌동 불광천길 146, 1층 (북가좌동)" data-m="해프닝 북가좌동" hidden><time>26.9.21</time><div><b>해프닝</b> <span class="tag t-bakery">빵집</span><small>불광천길 146, 1층 (북가좌동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  <button type="button" class="more">더 보기</button>
+</div></div><div role="tabpanel" data-panel="c" hidden><p class="muted small">최근 90일, 폐업일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 4곳</p>
+  <ol class="shops c"><li data-q="당희 빵집 빵집 연희동 홍제천로 178, 현희빌딩 2층 (연희동)"><time>26.10.21</time><div><b>당희</b> <span class="tag t-bakery">빵집</span><span class="life">5년 10개월 영업</span><small>홍제천로 178, 현희빌딩 2층 (연희동)</small></div></li><li data-q="더파이홀2 빵집 빵집 창천동 연세로5나길 18, 3층 (창천동)"><time>26.10.7</time><div><b>더파이홀2</b> <span class="tag t-bakery">빵집</span><span class="life">5년 3개월 영업</span><small>연세로5나길 18, 3층 (창천동)</small></div></li><li data-q="굿베이커리 빵집 빵집 북아현동 북아현로 12, 1층 (북아현동)"><time>26.10.1</time><div><b>굿베이커리</b> <span class="tag t-bakery">빵집</span><span class="life">9년 3개월 영업</span><small>북아현로 12, 1층 (북아현동)</small></div></li><li data-q="크레페허브 빵집 빵집 홍은동 거북골로 21-5, 1층 (홍은동)"><time>26.9.28</time><div><b>크레페허브</b> <span class="tag t-bakery">빵집</span><span class="life">10개월 영업</span><small>거북골로 21-5, 1층 (홍은동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  
+</div></div><div role="tabpanel" data-panel="p" hidden><p class="muted small">백화점 행사·한시적 영업처럼 문 연 지 2개월 안에 닫은 곳입니다. 개업·폐업 숫자에는 넣지 않습니다.</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 2곳 · 문 연 지 2개월 안에 닫은 곳</p>
+  <ol class="shops p"><li data-q="헤비베어 빵집 빵집 창천동 신촌로 83, 현대백화점신촌점 지하1층 식품관 (창천동)" data-m="헤비베어 창천동"><time>26.10.22</time><div><b>헤비베어</b> <span class="tag t-bakery">빵집</span><span class="life">0개월 영업</span><small>신촌로 83, 현대백화점신촌점 지하1층 식품관 (창천동)</small></div></li><li data-q="moussy moussy(무시무시) 빵집 빵집 현저동 통일로 251, 서대문 독립공원 방문자센터 앞 (현저동)" data-m="Moussy Moussy(무시무시) 현저동"><time>26.9.30</time><div><b>Moussy Moussy(무시무시)</b> <span class="tag t-bakery">빵집</span><span class="life">0개월 영업</span><small>통일로 251, 서대문 독립공원 방문자센터 앞 (현저동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  
+</div></div></div></div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>동네별 빵집</h2><div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody><tr><td><a href="%EC%97%B0%ED%9D%AC%EB%8F%99.html">연희동</a></td><td class="o">4</td><td class="c">1</td><td>7</td><td>3</td></tr><tr><td><a href="%EC%B0%BD%EC%B2%9C%EB%8F%99.html">창천동</a></td><td class="o">3</td><td class="c">1</td><td>4</td><td>3</td></tr><tr><td><a href="%EB%8C%80%ED%98%84%EB%8F%99.html">대현동</a></td><td class="o">1</td><td class="c">0</td><td>4</td><td>0</td></tr><tr><td><a href="%ED%99%8D%EC%9D%80%EB%8F%99.html">홍은동</a></td><td class="o">1</td><td class="c">1</td><td>3</td><td>1</td></tr><tr><td><a href="%EB%82%A8%EA%B0%80%EC%A2%8C%EB%8F%99.html">남가좌동</a></td><td class="o">1</td><td class="c">0</td><td>2</td><td>1</td></tr><tr><td><a href="%ED%99%8D%EC%A0%9C%EB%8F%99.html">홍제동</a></td><td class="o">1</td><td class="c">0</td><td>2</td><td>1</td></tr><tr><td><a href="%EB%B6%81%EC%95%84%ED%98%84%EB%8F%99.html">북아현동</a></td><td class="o">1</td><td class="c">1</td><td>1</td><td>1</td></tr><tr><td><a href="%EB%83%89%EC%B2%9C%EB%8F%99.html">냉천동</a></td><td class="o">1</td><td class="c">0</td><td>1</td><td>0</td></tr><tr><td><a href="%EB%B6%81%EA%B0%80%EC%A2%8C%EB%8F%99.html">북가좌동</a></td><td class="o">1</td><td class="c">0</td><td>1</td><td>1</td></tr><tr><td><a href="%EC%98%A5%EC%B2%9C%EB%8F%99.html">옥천동</a></td><td class="o">0</td><td class="c">0</td><td>1</td><td>0</td></tr><tr><td><a href="%EC%8B%A0%EC%B4%8C%EB%8F%99.html">신촌동</a></td><td class="o">0</td><td class="c">0</td><td>0</td><td>1</td></tr></tbody></table></div></div>
+  <div><h2>많이 생긴 브랜드</h2><p class="muted small">최근 1년, 이름에 지점이 붙은 가게 기준</p><p class="muted">아직 집계할 만큼 기록이 없습니다.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="ad" id="ad-2"></div><h2>서대문구의 다른 업종</h2><p class="sibs"><a href="restaurant.html">음식점</a><a href="cafe.html">카페·간편식</a></p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>출처: 행정안전부 지방행정 인허가 데이터(공공데이터포털). 인허가·폐업 신고 기준이라 실제 개업·폐업 날짜와 다를 수 있습니다. 데이터 기준 2026년 12월 11일.</p>
+  <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js?v=feb9283e"></script>
+<script src="../../assets/app.js?v=cb457541"></script>
+</body>
+</html>

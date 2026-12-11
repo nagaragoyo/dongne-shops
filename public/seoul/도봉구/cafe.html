@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도봉구 카페·간편식 개업·폐업 현황 | 동네 가게 소식</title>
+<meta name="claude:search" content="서울 동네별로 새로 문 연 가게와 문 닫은 가게를 인허가 공공데이터로 보여주는 동네 소식 페이지입니다. 자동 작성된 요약 문장, 개업과 폐업 위치를 점으로 찍은 지도, 월별 개업·폐업 막대 그래프, 최근 개업·폐업 목록이 있습니다. 동네 소식지나 상권 정보 사이트와 비슷합니다.">
+<meta name="description" content="도봉구 카페·간편식의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<meta property="og:title" content="도봉구 카페·간편식 개업·폐업 현황 | 동네 가게 소식">
+<meta property="og:description" content="도봉구 카페·간편식의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<link rel="canonical" href="https://dongne-shops.pages.dev/seoul/%EB%8F%84%EB%B4%89%EA%B5%AC/cafe.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=a3f96e4a">
+<!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
+</head>
+<script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
+<body class="" data-root="../../" data-gu="seoul/도봉구" data-dong="">
+<header class="top"><div class="wrap">
+  <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
+  <nav class="nav"><a href="../../index.html">서울</a><a href="../../about.html">소개</a></nav>
+</div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
+  <label for="f-gu" class="or">또는</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
+
+<div class="notice"><div class="wrap">서울 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">도봉구</a> › 카페·간편식</p>
+  <h1>도봉구 카페·간편식, 최근 1년 75곳 열고 12곳 닫아</h1>
+  <p class="lead">최근 1년 동안 도봉구에서 카페·간편식 75곳이 새로 문을 열고 12곳이 문을 닫았습니다.</p><ul class="points"><li>최근 1년 사이 문을 닫은 카페·간편식의 평균 영업 기간은 약 1년 1개월입니다.</li></ul>
+  <div class="figs">
+  <div><span>최근 90일 개업</span><b class="o">19</b></div>
+  <div><span>최근 90일 폐업</span><b class="c">4</b></div>
+  <div><span>1년 안에 닫은 비율</span><b>–</b></div>
+  </div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="viz">
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><optgroup label="먹거리"><option value="g:food">먹거리 전체</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option></optgroup><optgroup label="생활"><option value="g:life">생활 전체</option><option value="beauty">미용실·뷰티</option><option value="barber">이발소</option><option value="laundry">세탁소</option><option value="optical">안경점</option><option value="pharmacy">약국</option></optgroup><optgroup label="건강·여가"><option value="g:leisure">건강·여가 전체</option><option value="fitness">헬스장</option><option value="pcbang">PC방</option></optgroup><optgroup label="반려동물"><option value="g:pet">반려동물 전체</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option></optgroup></select>
+  </div>
+  <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
+</div>
+<script type="application/json" id="mapdata">{"pts":[[37.648666,127.034322,"o","뻥튀기공장","기타 휴게음식점","26.12.9","cafe","seoul/도봉구","쌍문동"],[37.669033,127.044734,"o","캣앤독","기타 휴게음식점","26.12.8","cafe","seoul/도봉구","방학동"],[37.662552,127.03114,"o","매머드커피방학점","카페","26.12.8","cafe","seoul/도봉구","방학동"],[37.655485,127.014896,"o","형제떡집떡볶이","일반조리판매","26.12.8","cafe","seoul/도봉구","쌍문동"],[37.648385,127.028929,"o","씨유샛별쌍문점","편의점","26.12.7","cafe","seoul/도봉구","쌍문동"],[37.669773,127.042305,"o","서울은마꽈배기방학점","기타 휴게음식점","26.11.27","cafe","seoul/도봉구","방학동"],[37.65163,127.02343,"o","씨유쌍문꽃동네점","편의점","26.11.25","cafe","seoul/도봉구","쌍문동"],[37.638935,127.038099,"o","우지커피신창시장점","카페","26.11.23","cafe","seoul/도봉구","창동"],[37.653378,127.047682,"o","테라로사창동역점","카페","26.11.23","cafe","seoul/도봉구","창동"],[37.653378,127.047682,"o","투썸플레이스창동역사점","카페","26.11.20","cafe","seoul/도봉구","창동"],[37.670024,127.040006,"o","로또네분식","일반조리판매","26.11.19","cafe","seoul/도봉구","도봉동"],[37.658564,127.031201,"o","씨유쌍문현대점","편의점","26.11.3","cafe","seoul/도봉구","쌍문동"],[37.654403,127.045498,"o","큰집닭강정","일반조리판매","26.10.27","cafe","seoul/도봉구","창동"],[37.643484,127.03954,"o","이마트24창동대우점","편의점","26.10.26","cafe","seoul/도봉구","창동"],[37.653378,127.047682,"o","도비당","카페","26.10.22","cafe","seoul/도봉구","창동"],[37.643501,127.03873,"o","컴포즈커피창동대우점","카페","26.10.12","cafe","seoul/도봉구","창동"],[37.653385,127.049711,"o","꽈백최선생","기타 휴게음식점","26.10.6","cafe","seoul/도봉구","창동"],[37.660398,127.024288,"o","씨유방학신동아점","편의점","26.10.1","cafe","seoul/도봉구","방학동"],[37.668706,127.0471,"o","팰리스에비뉴","푸드트럭","26.9.17","cafe","seoul/도봉구","방학동"],[37.654777,127.050803,"c","엠와이유통","일반조리판매","26.11.23","cafe","seoul/도봉구","창동"],[37.655498,127.04896,"c","카페포토세마","카페","26.10.21","cafe","seoul/도봉구","창동"],[37.658564,127.031201,"c","씨유쌍문현대점","편의점","26.9.30","cafe","seoul/도봉구","쌍문동"]],"center":null,"gu":[],"dong":[]}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[4,6,6,2,7,8,8,6,4,6,7,5],"c":[1,1,0,1,1,1,0,0,2,1,2,0]}</script></div></section>
+<section class="band"><div class="wrap"><h2>도봉구 카페·간편식 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>19</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>4</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>0</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 19곳</p>
+  <ol class="shops o"><li data-q="뻥튀기공장 기타 휴게음식점 카페·간편식 쌍문동 도봉로 479, 1층 (쌍문동)" data-m="뻥튀기공장 쌍문동"><time>26.12.9</time><div><b>뻥튀기공장</b> <span class="tag t-cafe">기타 휴게음식점</span><small>도봉로 479, 1층 (쌍문동)</small></div></li><li data-q="캣앤독 기타 휴게음식점 카페·간편식 방학동 도봉로152길 16, 북한산현대렉시온오피스텔 102호 (방학동)" data-m="캣앤독 방학동"><time>26.12.8</time><div><b>캣앤독</b> <span class="tag t-cafe">기타 휴게음식점</span><small>도봉로152길 16, 북한산현대렉시온오피스텔 102호 (방학동)</small></div></li><li data-q="매머드커피방학점 카페 카페·간편식 방학동 방학로12길 6, 1층 (방학동)" data-m="매머드커피방학점 방학동"><time>26.12.8</time><div><b>매머드커피방학점</b> <span class="tag t-cafe">카페</span><small>방학로12길 6, 1층 (방학동)</small></div></li><li data-q="형제떡집떡볶이 일반조리판매 카페·간편식 쌍문동 삼양로154길 30, 1층 (쌍문동)" data-m="형제떡집떡볶이 쌍문동"><time>26.12.8</time><div><b>형제떡집떡볶이</b> <span class="tag t-cafe">일반조리판매</span><small>삼양로154길 30, 1층 (쌍문동)</small></div></li><li data-q="씨유샛별쌍문점 편의점 카페·간편식 쌍문동 도봉로109길 98, 제이드림 1층 (쌍문동)" data-m="씨유샛별쌍문점 쌍문동"><time>26.12.7</time><div><b>씨유샛별쌍문점</b> <span class="tag t-cafe">편의점</span><small>도봉로109길 98, 제이드림 1층 (쌍문동)</small></div></li><li data-q="서울은마꽈배기방학점 기타 휴게음식점 카페·간편식 방학동 도당로29길 58, 1층 101호 (방학동)" data-m="서울은마꽈배기방학점 방학동"><time>26.11.27</time><div><b>서울은마꽈배기방학점</b> <span class="tag t-cafe">기타 휴게음식점</span><small>도당로29길 58, 1층 101호 (방학동)</small></div></li><li data-q="씨유쌍문꽃동네점 편의점 카페·간편식 쌍문동 우이천로38길 51, 1층 (쌍문동)" data-m="씨유쌍문꽃동네점 쌍문동"><time>26.11.25</time><div><b>씨유쌍문꽃동네점</b> <span class="tag t-cafe">편의점</span><small>우이천로38길 51, 1층 (쌍문동)</small></div></li><li data-q="우지커피신창시장점 카페 카페·간편식 창동 덕릉로 235, 1층 (창동)" data-m="우지커피신창시장점 창동"><time>26.11.23</time><div><b>우지커피신창시장점</b> <span class="tag t-cafe">카페</span><small>덕릉로 235, 1층 (창동)</small></div></li><li data-q="테라로사창동역점 카페 카페·간편식 창동 마들로11가길 6-8, 3층 3244~3246,3256~3261,3266~3268호 (창동)" data-m="테라로사창동역점 창동"><time>26.11.23</time><div><b>테라로사창동역점</b> <span class="tag t-cafe">카페</span><small>마들로11가길 6-8, 3층 3244~3246,3256~3261,3266~3268호 (창동)</small></div></li><li data-q="투썸플레이스창동역사점 카페 카페·간편식 창동 마들로11길 77, 창동역 3153~3155, 3162~3167호 (창동)" data-m="투썸플레이스창동역사점 창동"><time>26.11.20</time><div><b>투썸플레이스창동역사점</b> <span class="tag t-cafe">카페</span><small>마들로11길 77, 창동역 3153~3155, 3162~3167호 (창동)</small></div></li><li data-q="로또네분식 일반조리판매 카페·간편식 도봉동 도봉로153길 58-3, 1층 (도봉동)" data-m="로또네분식 도봉동" hidden><time>26.11.19</time><div><b>로또네분식</b> <span class="tag t-cafe">일반조리판매</span><small>도봉로153길 58-3, 1층 (도봉동)</small></div></li><li data-q="씨유쌍문현대점 편의점 카페·간편식 쌍문동 해등로 242-18, 상가1층 5,6,7호 (쌍문동, 현대아파트)" data-m="씨유쌍문현대점 쌍문동" hidden><time>26.11.3</time><div><b>씨유쌍문현대점</b> <span class="tag t-cafe">편의점</span><small>해등로 242-18, 상가1층 5,6,7호 (쌍문동, 현대아파트)</small></div></li><li data-q="큰집닭강정 일반조리판매 카페·간편식 창동 해등로16길 104, 지상1층 (창동)" data-m="큰집닭강정 창동" hidden><time>26.10.27</time><div><b>큰집닭강정</b> <span class="tag t-cafe">일반조리판매</span><small>해등로16길 104, 지상1층 (창동)</small></div></li><li data-q="이마트24창동대우점 편의점 카페·간편식 창동 덕릉로63가길 15, 1층 (창동)" data-m="이마트24창동대우점 창동" hidden><time>26.10.26</time><div><b>이마트24창동대우점</b> <span class="tag t-cafe">편의점</span><small>덕릉로63가길 15, 1층 (창동)</small></div></li><li data-q="도비당 카페 카페·간편식 창동 마들로11가길 6-8, 경원선 창동민자역사 3층 3201~3203, 3235~3237호 (창동)" data-m="도비당 창동" hidden><time>26.10.22</time><div><b>도비당</b> <span class="tag t-cafe">카페</span><small>마들로11가길 6-8, 경원선 창동민자역사 3층 3201~3203, 3235~3237호 (창동)</small></div></li><li data-q="컴포즈커피창동대우점 카페 카페·간편식 창동 덕릉로63가길 30, 1층 (창동)" data-m="컴포즈커피창동대우점 창동" hidden><time>26.10.12</time><div><b>컴포즈커피창동대우점</b> <span class="tag t-cafe">카페</span><small>덕릉로63가길 30, 1층 (창동)</small></div></li><li data-q="꽈백최선생 기타 휴게음식점 카페·간편식 창동 마들로11길 65, 유진빌딩 지상1층 108호 (창동)" data-m="꽈백최선생 창동" hidden><time>26.10.6</time><div><b>꽈백최선생</b> <span class="tag t-cafe">기타 휴게음식점</span><small>마들로11길 65, 유진빌딩 지상1층 108호 (창동)</small></div></li><li data-q="씨유방학신동아점 편의점 카페·간편식 방학동 방학로15길 25, 지상1층 (방학동)" data-m="씨유방학신동아점 방학동" hidden><time>26.10.1</time><div><b>씨유방학신동아점</b> <span class="tag t-cafe">편의점</span><small>방학로15길 25, 지상1층 (방학동)</small></div></li><li data-q="팰리스에비뉴 푸드트럭 카페·간편식 방학동 마들로 656, 도봉구청 (방학동)" data-m="팰리스에비뉴 방학동" hidden><time>26.9.17</time><div><b>팰리스에비뉴</b> <span class="tag t-cafe">푸드트럭</span><small>마들로 656, 도봉구청 (방학동)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  <button type="button" class="more">더 보기</button>
+</div></div><div role="tabpanel" data-panel="c" hidden><p class="muted small">최근 90일, 폐업일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 4곳</p>
+  <ol class="shops c"><li data-q="엠와이유통 일반조리판매 카페·간편식 창동 마들로11길 20, 농협창동유통센타 1층 안내데스크 앞호 (창동)"><time>26.11.23</time><div><b>엠와이유통</b> <span class="tag t-cafe">일반조리판매</span><span class="life">9개월 영업</span><small>마들로11길 20, 농협창동유통센타 1층 안내데스크 앞호 (창동)</small></div></li><li data-q="포케담 기타 휴게음식점 카페·간편식 창동 덕릉로 241, 1층 (창동)"><time>26.11.9</time><div><b>포케담</b> <span class="tag t-cafe">기타 휴게음식점</span><span class="life">1년 6개월 영업</span><small>덕릉로 241, 1층 (창동)</small></div></li><li data-q="카페포토세마 카페 카페·간편식 창동 마들로13길 68, 서울시립사진미술관 1층 (창동)"><time>26.10.21</time><div><b>카페포토세마</b> <span class="tag t-cafe">카페</span><span class="life">1년 5개월 영업</span><small>마들로13길 68, 서울시립사진미술관 1층 (창동)</small></div></li><li data-q="씨유쌍문현대점 편의점 카페·간편식 쌍문동 해등로 242-12, 현대아파트 상가 1층 6, 7호 (쌍문동, 현대아파트)"><time>26.9.30</time><div><b>씨유쌍문현대점</b> <span class="tag t-cafe">편의점</span><span class="life">1년 6개월 영업</span><small>해등로 242-12, 현대아파트 상가 1층 6, 7호 (쌍문동, 현대아파트)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  
+</div></div><div role="tabpanel" data-panel="p" hidden><p class="muted small">백화점 행사·한시적 영업처럼 문 연 지 2개월 안에 닫은 곳입니다. 개업·폐업 숫자에는 넣지 않습니다.</p><p class="muted">해당 기간에 기록이 없습니다.</p></div></div></div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>동네별 카페·간편식</h2><div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody><tr><td><a href="%EC%B0%BD%EB%8F%99.html">창동</a></td><td class="o">8</td><td class="c">3</td><td>28</td><td>5</td></tr><tr><td><a href="%EC%8C%8D%EB%AC%B8%EB%8F%99.html">쌍문동</a></td><td class="o">5</td><td class="c">1</td><td>22</td><td>4</td></tr><tr><td><a href="%EB%B0%A9%ED%95%99%EB%8F%99.html">방학동</a></td><td class="o">5</td><td class="c">0</td><td>16</td><td>1</td></tr><tr><td><a href="%EB%8F%84%EB%B4%89%EB%8F%99.html">도봉동</a></td><td class="o">1</td><td class="c">0</td><td>9</td><td>2</td></tr></tbody></table></div></div>
+  <div><h2>많이 생긴 브랜드</h2><p class="muted small">최근 1년, 이름에 지점이 붙은 가게 기준</p><ol class="rank brand"><li><span>우지커피 <small>카페</small></span><b>2</b><i style="width:100%"></i></li></ol></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="ad" id="ad-2"></div><h2>도봉구의 다른 업종</h2><p class="sibs"><a href="restaurant.html">음식점</a></p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>출처: 행정안전부 지방행정 인허가 데이터(공공데이터포털). 인허가·폐업 신고 기준이라 실제 개업·폐업 날짜와 다를 수 있습니다. 데이터 기준 2026년 12월 11일.</p>
+  <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js?v=feb9283e"></script>
+<script src="../../assets/app.js?v=cb457541"></script>
+</body>
+</html>
