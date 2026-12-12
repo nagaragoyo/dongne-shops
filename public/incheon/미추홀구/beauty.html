@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인천 미추홀구 미용실·뷰티 개업·폐업 현황 | 동네 가게 소식</title>
+<meta name="claude:search" content="서울 동네별로 새로 문 연 가게와 문 닫은 가게를 인허가 공공데이터로 보여주는 동네 소식 페이지입니다. 자동 작성된 요약 문장, 개업과 폐업 위치를 점으로 찍은 지도, 월별 개업·폐업 막대 그래프, 최근 개업·폐업 목록이 있습니다. 동네 소식지나 상권 정보 사이트와 비슷합니다.">
+<meta name="description" content="인천 미추홀구 미용실·뷰티의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="동네 가게 소식">
+<meta property="og:title" content="인천 미추홀구 미용실·뷰티 개업·폐업 현황">
+<meta property="og:description" content="인천 미추홀구 미용실·뷰티, 최근 1년 32곳 열고 0곳 닫아 · 인천 미추홀구 미용실·뷰티의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<meta property="og:url" content="https://dongne-shops.pages.dev/incheon/%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC/beauty.html">
+<meta property="og:image" content="https://dongne-shops.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dongne-shops.pages.dev/incheon/%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC/beauty.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=0a62f552">
+<!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
+</head>
+<script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
+<body class="" data-root="../../" data-gu="incheon/미추홀구" data-dong="">
+<header class="top"><div class="wrap">
+  <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
+  <nav class="nav"><a href="../../index.html">서울</a><a href="../../incheon/index.html">인천</a><a href="../../gyeonggi/index.html">경기</a><a href="../../about.html">소개</a></nav>
+</div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
+  <label for="f-gu" class="or">또는</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
+
+<div class="notice"><div class="wrap">인천 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">미추홀구</a> › 미용실·뷰티</p>
+  <h1>인천 미추홀구 미용실·뷰티, 최근 1년 32곳 열고 0곳 닫아</h1>
+  <p class="lead">최근 1년 동안 인천 미추홀구에서 미용실·뷰티 32곳이 새로 문을 열고 0곳이 문을 닫았습니다.</p><ul class="points"></ul>
+  <div class="figs">
+  <div><span>최근 90일 개업</span><b class="o">24</b></div>
+  <div><span>최근 90일 폐업</span><b class="c">0</b></div>
+  <div><span>1년 안에 닫은 비율</span><b>–</b></div>
+  </div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="viz">
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><optgroup label="먹거리"><option value="g:food">먹거리 전체</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option></optgroup><optgroup label="생활"><option value="g:life">생활 전체</option><option value="beauty">미용실·뷰티</option><option value="barber">이발소</option><option value="laundry">세탁소</option><option value="optical">안경점</option><option value="pharmacy">약국</option></optgroup><optgroup label="건강·여가"><option value="g:leisure">건강·여가 전체</option><option value="fitness">헬스장</option><option value="pcbang">PC방</option></optgroup><optgroup label="반려동물"><option value="g:pet">반려동물 전체</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option></optgroup></select>
+  </div>
+  <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
+</div>
+<script type="application/json" id="mapdata">{"pts":[[37.444535,126.656741,"o","미미헤어","미용실","26.12.2","beauty","incheon/미추홀구","학익동"],[37.465684,126.677739,"o","이지컬헤어","미용실","26.11.30","beauty","incheon/미추홀구","주안동"],[37.442755,126.693798,"o","러블리헤어·두피탈모","종합미용","26.11.26","beauty","incheon/미추홀구","관교동"],[37.459822,126.678003,"o","성지피부","피부관리","26.11.24","beauty","incheon/미추홀구","주안동"],[37.461968,126.679805,"o","여울헤어","미용실","26.11.23","beauty","incheon/미추홀구","주안동"],[37.463661,126.68174,"o","루미랑네일","네일","26.11.20","beauty","incheon/미추홀구","주안동"],[37.444247,126.652395,"o","아브리르","메이크업","26.11.17","beauty","incheon/미추홀구","학익동"],[37.453157,126.638864,"o","네일,유오프","네일","26.11.2","beauty","incheon/미추홀구","용현동"],[37.460014,126.639687,"o","담윤에스테틱","피부관리","26.11.2","beauty","incheon/미추홀구","용현동"],[37.440157,126.668545,"o","온케어(ON Care)","피부관리","26.10.29","beauty","incheon/미추홀구","학익동"],[37.462031,126.68382,"o","수피부","피부관리","26.10.23","beauty","incheon/미추홀구","주안동"],[37.469121,126.663475,"o","무트헤어 도화앨리웨이점","미용실","26.10.20","beauty","incheon/미추홀구","도화동"],[37.463661,126.68174,"o","츄잇네일","종합미용","26.10.19","beauty","incheon/미추홀구","주안동"],[37.447592,126.68763,"o","헤어라이브","미용실","26.10.16","beauty","incheon/미추홀구","주안동"],[37.439241,126.67553,"o","리프레쉬아이","종합미용","26.10.12","beauty","incheon/미추홀구","학익동"],[37.467646,126.686898,"o","순헤어","미용실","26.10.2","beauty","incheon/미추홀구","주안동"],[37.452274,126.635555,"o","디엘헤어","미용실","26.10.1","beauty","incheon/미추홀구","용현동"]],"center":null,"gu":[],"dong":[]}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[0,0,0,0,0,0,0,3,7,8,12,2],"c":[0,0,0,0,0,0,0,0,0,0,0,0]}</script></div></section>
+<section class="band"><div class="wrap"><h2>미추홀구 미용실·뷰티 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>24</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>0</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>0</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 24곳</p>
+  <ol class="shops o"><li data-q="제리쁨 피부미용업, 화장ㆍ분장 미용업 미용실·뷰티 학익동 학익로80번길 11, 361동 c-b104호 (학익동, 시티오씨엘 3단지)" data-m="제리쁨 학익동"><time>26.12.3</time><div><b>제리쁨</b> <span class="tag t-beauty">피부미용업, 화장ㆍ분장 미용업</span><small>학익로80번길 11, 361동 C-B104호 (학익동, 시티오씨엘 3단지)</small></div></li><li data-q="미미헤어 미용실 미용실·뷰티 학익동 소성로 76, 장미상가 1층 15호 (학익동)" data-m="미미헤어 학익동"><time>26.12.2</time><div><b>미미헤어</b> <span class="tag t-beauty">미용실</span><small>소성로 76, 장미상가 1층 15호 (학익동)</small></div></li><li data-q="이지컬헤어 미용실 미용실·뷰티 주안동 염창로 38, 드림시티 1층 110호 (주안동, 드림시티)" data-m="이지컬헤어 주안동"><time>26.11.30</time><div><b>이지컬헤어</b> <span class="tag t-beauty">미용실</span><small>염창로 38, 드림시티 1층 110호 (주안동, 드림시티)</small></div></li><li data-q="러블리헤어·두피탈모 종합미용 미용실·뷰티 관교동 경원대로658번길 21-4, 1층 101호 (관교동)" data-m="러블리헤어·두피탈모 관교동"><time>26.11.26</time><div><b>러블리헤어·두피탈모</b> <span class="tag t-beauty">종합미용</span><small>경원대로658번길 21-4, 1층 101호 (관교동)</small></div></li><li data-q="성지피부 피부관리 미용실·뷰티 주안동 주안서로 12, 지하1층 (주안동)" data-m="성지피부 주안동"><time>26.11.24</time><div><b>성지피부</b> <span class="tag t-beauty">피부관리</span><small>주안서로 12, 지하1층 (주안동)</small></div></li><li data-q="여울헤어 미용실 미용실·뷰티 주안동 미추홀대로719번길 4, 부성pine 1층 114호 (주안동)" data-m="여울헤어 주안동"><time>26.11.23</time><div><b>여울헤어</b> <span class="tag t-beauty">미용실</span><small>미추홀대로719번길 4, 부성PINE 1층 114호 (주안동)</small></div></li><li data-q="루미랑네일 네일 미용실·뷰티 주안동 주안로 108, 경향프라자 1층 107호 (주안동)" data-m="루미랑네일 주안동"><time>26.11.20</time><div><b>루미랑네일</b> <span class="tag t-beauty">네일</span><small>주안로 108, 경향프라자 1층 107호 (주안동)</small></div></li><li data-q="살롱드로즈 메이크업 미용실·뷰티 숭의동 인주대로 5, 근린생활시설동 2층 a-234호 (숭의동, 힐스테이트 숭의역)" data-m="살롱드로즈 숭의동"><time>26.11.19</time><div><b>살롱드로즈</b> <span class="tag t-beauty">메이크업</span><small>인주대로 5, 근린생활시설동 2층 A-234호 (숭의동, 힐스테이트 숭의역)</small></div></li><li data-q="아브리르 메이크업 미용실·뷰티 학익동 매소홀로 262, 시티필드 8층 8012호 (학익동)" data-m="아브리르 학익동"><time>26.11.17</time><div><b>아브리르</b> <span class="tag t-beauty">메이크업</span><small>매소홀로 262, 시티필드 8층 8012호 (학익동)</small></div></li><li data-q="아비네일 네일 미용실·뷰티 용현동 용정공원로83번길 49, 인하대역 헤리움 메트로 타워 2층 210호 (용현동)" data-m="아비네일 용현동"><time>26.11.9</time><div><b>아비네일</b> <span class="tag t-beauty">네일</span><small>용정공원로83번길 49, 인하대역 헤리움 메트로 타워 2층 210호 (용현동)</small></div></li><li data-q="네일 채우다 네일 미용실·뷰티 학익동 매소홀로 262, 시티필드 8층 8025호 (학익동)" data-m="네일 채우다 학익동" hidden><time>26.11.6</time><div><b>네일 채우다</b> <span class="tag t-beauty">네일</span><small>매소홀로 262, 시티필드 8층 8025호 (학익동)</small></div></li><li data-q="무드헤어 미용실 미용실·뷰티 도화동 숙골로8번길 15, 104 상가동 103호 (도화동, 도화역대성유니드아파트)" data-m="무드헤어 도화동" hidden><time>26.11.6</time><div><b>무드헤어</b> <span class="tag t-beauty">미용실</span><small>숙골로8번길 15, 104 상가동 103호 (도화동, 도화역대성유니드아파트)</small></div></li><li data-q="네일,유오프 네일 미용실·뷰티 용현동 낙섬중로 60, 1층 101호 (용현동)" data-m="네일,유오프 용현동" hidden><time>26.11.2</time><div><b>네일,유오프</b> <span class="tag t-beauty">네일</span><small>낙섬중로 60, 1층 101호 (용현동)</small></div></li><li data-q="담윤에스테틱 피부관리 미용실·뷰티 용현동 인주대로4번길 18, 204호 일부호 (용현동)" data-m="담윤에스테틱 용현동" hidden><time>26.11.2</time><div><b>담윤에스테틱</b> <span class="tag t-beauty">피부관리</span><small>인주대로4번길 18, 204호 일부호 (용현동)</small></div></li><li data-q="온케어(on care) 피부관리 미용실·뷰티 학익동 매소홀로 419, 제운빌딩 402호 (학익동)" data-m="온케어(ON Care) 학익동" hidden><time>26.10.29</time><div><b>온케어(ON Care)</b> <span class="tag t-beauty">피부관리</span><small>매소홀로 419, 제운빌딩 402호 (학익동)</small></div></li><li data-q="수피부 피부관리 미용실·뷰티 주안동 석바위로101번길 31-5, 101호 (주안동, 한울빛타운)" data-m="수피부 주안동" hidden><time>26.10.23</time><div><b>수피부</b> <span class="tag t-beauty">피부관리</span><small>석바위로101번길 31-5, 101호 (주안동, 한울빛타운)</small></div></li><li data-q="무트헤어 도화앨리웨이점 미용실 미용실·뷰티 도화동 숙골로87번길 5, 204동 2층 2-34-1, 2-34-2호 (도화동, 더샵 인천스카이타워 2단지)" data-m="무트헤어 도화앨리웨이점 도화동" hidden><time>26.10.20</time><div><b>무트헤어 도화앨리웨이점</b> <span class="tag t-beauty">미용실</span><small>숙골로87번길 5, 204동 2층 2-34-1, 2-34-2호 (도화동, 더샵 인천스카이타워 2단지)</small></div></li><li data-q="츄잇네일 종합미용 미용실·뷰티 주안동 주안로 108, 경향프라자 11층 1101호 (주안동)" data-m="츄잇네일 주안동" hidden><time>26.10.19</time><div><b>츄잇네일</b> <span class="tag t-beauty">종합미용</span><small>주안로 108, 경향프라자 11층 1101호 (주안동)</small></div></li><li data-q="헤어라이브 미용실 미용실·뷰티 주안동 인하로352번길 11-5, 1층 4호 (주안동)" data-m="헤어라이브 주안동" hidden><time>26.10.16</time><div><b>헤어라이브</b> <span class="tag t-beauty">미용실</span><small>인하로352번길 11-5, 1층 4호 (주안동)</small></div></li><li data-q="리프레쉬아이 종합미용 미용실·뷰티 학익동 매소홀로 482, 대림타운 1층 109 일부호 (학익동)" data-m="리프레쉬아이 학익동" hidden><time>26.10.12</time><div><b>리프레쉬아이</b> <span class="tag t-beauty">종합미용</span><small>매소홀로 482, 대림타운 1층 109 일부호 (학익동)</small></div></li><li data-q="순헤어 미용실 미용실·뷰티 주안동 석정로461번길 35-5, 1층 3호 (주안동)" data-m="순헤어 주안동" hidden><time>26.10.2</time><div><b>순헤어</b> <span class="tag t-beauty">미용실</span><small>석정로461번길 35-5, 1층 3호 (주안동)</small></div></li><li data-q="디엘헤어 미용실 미용실·뷰티 용현동 토금남로27번길 7, 효봉빌딩 1층 (용현동)" data-m="디엘헤어 용현동" hidden><time>26.10.1</time><div><b>디엘헤어</b> <span class="tag t-beauty">미용실</span><small>토금남로27번길 7, 효봉빌딩 1층 (용현동)</small></div></li><li data-q="솜결 somgyul 종합미용 미용실·뷰티 주안동 경인로 372, 201동 지1층 b1028호 (주안동, 포레나 미추홀)" data-m="솜결 somgyul 주안동" hidden><time>26.9.30</time><div><b>솜결 somgyul</b> <span class="tag t-beauty">종합미용</span><small>경인로 372, 201동 지1층 B1028호 (주안동, 포레나 미추홀)</small></div></li><li data-q="바이챈스 헤어 미추홀구청점 미용실 미용실·뷰티 숭의동 독정이로 82, 근린생활시설-3동 지3층 104호 (숭의동, 두산위브더제니스센트럴여의)" data-m="바이챈스 헤어 미추홀구청점 숭의동" hidden><time>26.9.15</time><div><b>바이챈스 헤어 미추홀구청점</b> <span class="tag t-beauty">미용실</span><small>독정이로 82, 근린생활시설-3동 지3층 104호 (숭의동, 두산위브더제니스센트럴여의)</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  <button type="button" class="more">더 보기</button>
+</div></div><div role="tabpanel" data-panel="c" hidden><p class="muted small">최근 90일, 폐업일 기준</p><p class="muted">해당 기간에 기록이 없습니다.</p></div><div role="tabpanel" data-panel="p" hidden><p class="muted small">백화점 행사·한시적 영업처럼 문 연 지 2개월 안에 닫은 곳입니다. 개업·폐업 숫자에는 넣지 않습니다.</p><p class="muted">해당 기간에 기록이 없습니다.</p></div></div></div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>동네별 미용실·뷰티</h2><div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody><tr><td><a href="%EC%A3%BC%EC%95%88%EB%8F%99.html">주안동</a></td><td class="o">9</td><td class="c">0</td><td>12</td><td>0</td></tr><tr><td><a href="%ED%95%99%EC%9D%B5%EB%8F%99.html">학익동</a></td><td class="o">6</td><td class="c">0</td><td>7</td><td>0</td></tr><tr><td><a href="%EC%9A%A9%ED%98%84%EB%8F%99.html">용현동</a></td><td class="o">4</td><td class="c">0</td><td>6</td><td>0</td></tr><tr><td><a href="%EB%8F%84%ED%99%94%EB%8F%99.html">도화동</a></td><td class="o">2</td><td class="c">0</td><td>3</td><td>0</td></tr><tr><td><a href="%EA%B4%80%EA%B5%90%EB%8F%99.html">관교동</a></td><td class="o">1</td><td class="c">0</td><td>2</td><td>0</td></tr><tr><td><a href="%EC%88%AD%EC%9D%98%EB%8F%99.html">숭의동</a></td><td class="o">2</td><td class="c">0</td><td>2</td><td>0</td></tr></tbody></table></div></div>
+  <div><h2>많이 생긴 브랜드</h2><p class="muted small">최근 1년, 이름에 지점이 붙은 가게 기준</p><p class="muted">아직 집계할 만큼 기록이 없습니다.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="ad" id="ad-2"></div><h2>미추홀구의 다른 업종</h2><p class="sibs"></p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>출처: 행정안전부 지방행정 인허가 데이터(공공데이터포털). 인허가·폐업 신고 기준이라 실제 개업·폐업 날짜와 다를 수 있습니다. 데이터 기준 2026년 12월 12일.</p>
+  <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js?v=cb2ae2a4"></script>
+<script src="../../assets/app.js?v=cb457541"></script>
+</body>
+</html>
