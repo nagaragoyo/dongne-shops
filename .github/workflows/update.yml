@@ -63,6 +63,7 @@ jobs:
           ls -la /tmp/data.tar.gz
       - name: 이번에 배포할지 정하기
         id: when
+        if: ${{ !cancelled() }}
         run: |
           last=$(cat data/deployed_at 2>/dev/null || echo 0)
           now=$(date +%s)
@@ -72,7 +73,7 @@ jobs:
             echo "deploy=0" >> "$GITHUB_OUTPUT"; echo "이번엔 수집만 (마지막 배포 $(( (now - last) / 3600 ))시간 전)"
           fi
       - name: 페이지 생성
-        if: steps.when.outputs.deploy == '1'
+        if: ${{ !cancelled() && steps.when.outputs.deploy == '1' }}
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
@@ -82,7 +83,7 @@ jobs:
           git checkout origin/main -- scripts assets .github
           python scripts/build_site.py
       - name: 커밋
-        if: steps.when.outputs.deploy == '1'
+        if: ${{ !cancelled() && steps.when.outputs.deploy == '1' }}
         run: |
           git config user.name "dongne-bot"
           git config user.email "dongne-bot@users.noreply.github.com"
