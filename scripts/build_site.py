@@ -769,6 +769,11 @@ def build_extras(rk, short, rs, by_gu, order, urls):
                 f'<a href="{k}.html">{E(IND[k])}</a>' for k in links[gp]) + '</p></div></section>'
             h = h.replace("</main>", chips + "\n</main>", 1)
             open(p, "w", encoding="utf-8").write(h)
+    if rk == "seoul":
+        for gp_, ind_ in (("seoul/마포구", "bakery"), ("seoul/마포구", "cafe"), ("seoul/강남구", "beauty")):
+            if gp_ in by_gu:
+                sise_page(rk, short, gp_, gp_.split("/")[1], ind_, [r for r in by_gu[gp_] if r["ind"] == ind_], rs,
+                          [*gp_.split("/"), f"_a-{ind_}.html"], 2, noindex=True)
     # 2) 프랜차이즈 순위
     rank = franchise_rank(rs, window(365), 50, 3)
     rank90 = franchise_rank(rs, window(90), 20, 2)
@@ -842,6 +847,187 @@ def build_extras(rk, short, rs, by_gu, order, urls):
     urls.append(page([*base, "reports", "index.html"], f"{short} 월간 개업·폐업 리포트 | {SITE}",
                      f"{short} 동네 가게의 월별 개업·폐업, 많이 생긴 업종과 브랜드를 매달 정리합니다.",
                      f"{short} 월간 리포트", body, d0 + 1, rk=rk))
+
+
+# ------------------------------------------------------------------ A안 '동네 시세표' (구×업종 페이지)
+SISE_CSS_V = __import__('hashlib').md5((open(os.path.join(ROOT, 'assets', 'sise.css'), 'rb').read() + open(os.path.join(ROOT, 'assets', 'sise.js'), 'rb').read())).hexdigest()[:8] if os.path.exists(os.path.join(ROOT, 'assets', 'sise.js')) else ''
+
+
+def months_back(n=12):
+    y, m = TODAY.year, TODAY.month
+    out = []
+    for _ in range(n):
+        out.append((y, m))
+        y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+    return out[::-1]
+
+
+def spark(rs, w=96, h=22):
+    """12개월 개업(실선)·폐업(점선) 작은 추이선"""
+    ms = months_back()
+    o = [sum(1 for r in rs if r["od"] and (r["od"].year, r["od"].month) == ym and not r.get("relic") and not r.get("popup")) for ym in ms]
+    c = [sum(1 for r in rs if r["cd"] and (r["cd"].year, r["cd"].month) == ym and not r.get("handover") and not r.get("popup")) for ym in ms]
+    mx = max(o + c + [1])
+    pts = lambda v: " ".join(f"{i * w / 11:.1f},{h - 1 - x / mx * (h - 2):.1f}" for i, x in enumerate(v))
+    return (f'<svg class="spark" viewBox="0 0 {w} {h}" width="{w}" height="{h}" aria-hidden="true">'
+            f'<polyline points="{pts(c)}" class="sp-c"/><polyline points="{pts(o)}" class="sp-o"/></svg>')
+
+
+def scale(v, avg, mx):
+    """0 ~ mx% 눈금 위에 이 줄의 값(●)과 서울 평균(|)"""
+    if v is None:
+        return ''
+
+    p = lambda x: min(100, x / mx * 100)
+    return (f'<span class="scale" aria-hidden="true"><i class="avg" style="left:{p(avg):.1f}%"></i>'
+            f'<b style="left:{p(v):.1f}%"></b></span>')
+
+
+def bar(n, mx, filled):
+    if not n:
+        return '<span class="bar none"></span>'
+    return f'<span class="bar{"" if filled else " hollow"}" style="width:{max(3, round(n / mx * 48))}px"></span>'
+
+
+def data_date(rs):
+    ds = [d for r in rs for d in (r["od"], r["cd"]) if d and d <= TODAY]
+    return max(ds) if ds else None
+
+
+def sise_page(rk, short, gp, nm, ind, sub, region_rs, path_parts, depth, noindex=False):
+    lab = IND[ind]
+    region_name = short
+    full = nm if rk == "seoul" else f"{short} {nm}"
+    ready = industry_ready(rk, ind)
+    n, m = opened_closed(sub)
+    ratio, ratio_txt = share_text(n, m)
+    rn, rm = opened_closed([r for r in region_rs if r["ind"] == ind])
+    ravg, ravg_txt = share_text(rn, rm)
+    s = stats(sub)
+    asof = data_date(region_rs)
+    lag = (TODAY - asof).days if asof else None
+    stale = lag is not None and lag > 3
+    # 결론 영역
+    if not ready:
+        verdict = f"{full} {lab}의 폐업 기록을 아직 모으고 있습니다."
+        big, big_note = "–", "다 모이면 최근 1년 안에 문 연 곳 중 닫은 비율을 여기에 보여 드립니다."
+        warn = False
+    elif ratio is None:
+        verdict = f"{full}에서 최근 1년 안에 문 연 {lab}는 {n:,}곳입니다."
+        big, big_note = f"{n:,}곳", "비율을 내기엔 기록이 적어 건수만 보여 드립니다."
+        warn = False
+    else:
+        warn = ravg is not None and ratio > ravg
+        cmp_ = "" if ravg is None else (f"{short} 평균 {ravg_txt}보다 높습니다." if warn else f"{short} 평균 {ravg_txt}보다 낮거나 같습니다.")
+        verdict = f"{full}에서 최근 1년 안에 문 연 {lab} {n:,}곳 가운데 {m:,}곳이 이미 문을 닫았습니다."
+        big, big_note = ratio_txt, cmp_
+    zero90 = not s["o90"] and not s["c90"]
+    # 동네별 시세표
+    by_d = defaultdict(list)
+    for r in sub:
+        by_d[r["dong"]].append(r)
+    rows_data = []
+    for d, rr in by_d.items():
+        ds = stats(rr)
+        dn, dm = opened_closed(rr)
+        dr, dtxt = share_text(dn, dm)
+        rows_data.append((d, rr, ds, dn, dm, dr if ready else None, (dtxt if dr is not None else f"표본 {dn:,}") if ready else "–"))
+    rows_data.sort(key=lambda x: (-len(x[2]["o90"]) - len(x[2]["c90"]), x[0]))
+    mx_cnt = max([len(x[2]["o90"]) for x in rows_data] + [len(x[2]["c90"]) for x in rows_data] + [1])
+    mx_ratio = max([x[5] for x in rows_data if x[5] is not None] + [ravg or 0, ratio or 0, 0.2]) * 1.15
+    rows = []
+    for d, rr, ds, dn, dm, dr, dtxt in rows_data:
+        hi = dr is not None and ravg is not None and dr > ravg
+        recent = sorted([("open", r["od"], r) for r in ds["o90"]] + [("close", r["cd"], r) for r in ds["c90"]], key=lambda x: x[1], reverse=True)[:8]
+        det = "".join(
+            f'<li class="{k}"><span class="d">{x.month}.{x.day}</span><span class="k">{"개업" if k == "open" else "폐업"}</span>'
+            f'<span class="n">{E(r["n"])}</span><span class="a">{E(r["addr"].split(" ", 2)[-1] if r.get("addr") else "")}</span></li>'
+            for k, x, r in recent) or '<li class="none">최근 90일에는 변화가 없습니다.</li>'
+        rows.append(f'''<tbody class="row" data-dong="{E(d)}">
+<tr class="main" tabindex="0" aria-expanded="false">
+  <th scope="row">{E(d)}</th>
+  <td class="num">{bar(len(ds["o90"]), mx_cnt, True)}<span>{len(ds["o90"]):,}</span></td>
+  <td class="num">{bar(len(ds["c90"]), mx_cnt, False)}<span>{len(ds["c90"]):,}</span></td>
+  <td class="sp">{spark(rr)}</td>
+  <td class="ratio{" hi" if hi else ""}{" muted" if dr is None else ""}">{E(dtxt)}</td>
+  <td class="sc">{scale(dr, ravg or 0, mx_ratio) if ravg is not None else ""}</td>
+</tr>
+<tr class="detail" hidden><td colspan="6"><ul class="recent">{det}</ul>
+  <p class="more"><a href="{E(d)}.html">{E(d)} 전체 업종 보기</a></p></td></tr>
+</tbody>''')
+    # 지도 점: 최근 90일
+    pts = [[round(r["lat"], 5), round(r["lng"], 5), 1, r["dong"]] for r in s["o90"] if r.get("lat")] + \
+          [[round(r["lat"], 5), round(r["lng"], 5), 0, r["dong"]] for r in s["c90"] if r.get("lat")]
+    others = "".join(f'<a href="{k}.html">{E(IND[k])}</a>' for k in IND if k != ind and os.path.exists(os.path.join(OUT, *gp.split("/"), f"{k}.html")))
+    up = "../" * depth
+    title = f"{full} {lab} 창업 전에 보는 개업·폐업 시세표 | {SITE}"
+    desc = f"{full} {lab}: 최근 1년 안에 문 연 곳 중 닫은 비율, 동네별 90일 개업·폐업, 12개월 추이를 매일 갱신합니다."
+    canon = f"{SITE_URL}/{'/'.join(urllib.parse.quote(p) for p in path_parts)}"
+    date_badge = (f'<span class="asof{" stale" if stale else ""}">{asof.month}월 {asof.day}일 기준'
+                  f'{"" if not lag else f" ({lag}일 전)"}</span>') if asof else ""
+    zero_msg = (f'<p class="zero">최근 90일 동안 {full} {lab}는 새로 열거나 닫은 곳이 없습니다. '
+                f'아래 표는 1년 기록 기준입니다.</p>') if zero90 else ""
+    html_ = f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{canon}">
+{'<meta name="robots" content="noindex,follow">' if noindex else ''}
+<meta property="og:title" content="{E(verdict)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:image" content="{SITE_URL}/assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}assets/sise.css?v={SISE_CSS_V}">
+</head>
+<body class="sise">
+<header class="mast"><div class="w">
+  <a class="brand" href="{up}index.html">동네 가게 소식</a>
+  <nav class="trail" aria-label="위치"><a href="{up}{"index.html" if rk == "seoul" else rk + "/index.html"}">{E(region_name)}</a><span aria-hidden="true">/</span><a href="index.html">{E(nm)}</a><span aria-hidden="true">/</span><span aria-current="page">{E(lab)}</span></nav>
+  {date_badge}
+</div></header>
+<main class="w">
+<section class="verdict{" warn" if warn else ""}">
+  <h1>{E(verdict)}</h1>
+  <div class="figure">
+    <div class="big">{E(big)}</div>
+    <div class="ctx">
+      <p class="lbl">{"최근 1년 개업 중 지금 닫힌 비율" if ratio is not None and ready else "최근 1년 개업"}</p>
+      {scale(ratio, ravg or 0, max(0.2, (ratio or 0), (ravg or 0)) * 1.4) if ratio is not None and ravg is not None and ready else ""}
+      <p class="note">{E(big_note)}</p>
+    </div>
+  </div>
+  <p class="aside">최근 90일 개업 {len(s["o90"]):,}곳, 폐업 {len(s["c90"]):,}곳. 1년 개업 {len(s["o365"]):,}곳, 폐업 {len(s["c365"]):,}곳.</p>
+  {"" if ready else '<p class="collect">폐업 기록을 모으는 중이라 비율은 잠시 숨겼습니다. 며칠 안에 채워집니다.</p>'}
+</section>
+<div class="ad" id="ad-1"><span>광고</span></div>
+<section class="board">
+  <h2>{E(nm)} 동네별 {E(lab)}</h2>
+  {zero_msg}
+  <table class="sise-table">
+    <thead><tr><th scope="col">동네</th><th scope="col">90일 개업</th><th scope="col">90일 폐업</th><th scope="col">12개월</th><th scope="col">1년 개업 중 닫음</th><th scope="col">{E(short)} 평균과 비교</th></tr></thead>
+    {"".join(rows)}
+  </table>
+  <p class="legend"><span class="bar sm"></span>개업 <span class="bar sm hollow"></span>폐업 <svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" class="sp-o"/></svg> 개업 추이 <svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" class="sp-c"/></svg> 폐업 추이 <span class="scale tiny"><i class="avg" style="left:50%"></i></span> {E(short)} 평균. 표본 {MIN_SAMPLE}곳 미만인 동네는 비율 대신 건수를 보여 줍니다.</p>
+</section>
+<section class="mapbox">
+  <h2>지도</h2>
+  <p class="maphint" id="maphint">최근 90일 개업은 채운 점, 폐업은 빈 점입니다. 표에서 동네를 누르면 그 동네만 보입니다.</p>
+  <div id="map" data-pts='{E(jsdata(pts))}'></div>
+</section>
+<section class="others"><h2>{E(nm)}의 다른 업종</h2><p>{others}</p></section>
+</main>
+<footer class="foot w"><p>구청 인허가 공공데이터(행정안전부)로 만들었습니다. 재등록과 2개월 안에 닫은 팝업 매장은 뺐습니다. 실제 영업 여부는 현장에서 확인하세요.</p>
+<p><a href="{up}about.html">소개</a> <a href="{up}privacy.html">개인정보처리방침</a></p></footer>
+<script src="{up}assets/sise.js?v={SISE_CSS_V}" defer></script>
+</body>
+</html>'''
+    p = os.path.join(OUT, *path_parts)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w", encoding="utf-8").write(html_)
 
 
 # ------------------------------------------------------------------ 생성

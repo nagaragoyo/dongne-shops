@@ -1,0 +1,95 @@
+/* A안 '동네 시세표' — 구×업종 페이지 */
+:root{--paper:#f2f4f1;--ink:#17202a;--sub:#59636d;--rule:#c8cfc8;--hover:#e4e9e2;--warn:#c2302a;--w:1040px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.sise{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+.w{max-width:var(--w);margin:0 auto;padding:0 20px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.01em}
+
+.mast{border-bottom:2px solid var(--ink)}
+.mast .w{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding-top:14px;padding-bottom:10px}
+.brand{font-weight:700;text-decoration:none;font-size:16px}
+.trail{display:flex;gap:8px;color:var(--sub);flex:1}
+.trail span[aria-current]{color:var(--ink);font-weight:500}
+.asof{font-size:13px;color:var(--sub)}
+.asof.stale{color:var(--warn);font-weight:500}
+
+.verdict{padding:36px 0 8px}
+.verdict h1{font-size:clamp(21px,3.2vw,28px);line-height:1.4;max-width:30ch}
+.figure{display:flex;align-items:flex-end;gap:28px;margin-top:22px;flex-wrap:wrap}
+.big{font-size:72px;line-height:.9;font-weight:700;letter-spacing:-.03em}
+.verdict.warn .big{color:var(--warn)}
+.ctx{min-width:240px;max-width:340px;padding-bottom:6px}
+.ctx .lbl{margin:0 0 8px;color:var(--sub);font-size:13px}
+.ctx .note{margin:10px 0 0;font-weight:500}
+.verdict.warn .ctx .note{color:var(--warn)}
+.aside{margin:22px 0 0;color:var(--sub)}
+.collect,.zero{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--ink);background:var(--hover)}
+
+/* 눈금: 0 ~ 최대값 위에 이 값(●)과 평균(|) */
+.scale{position:relative;display:block;height:14px;width:100%;min-width:90px}
+.scale::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--rule)}
+.scale .avg{position:absolute;top:0;width:2px;height:14px;background:var(--sub);margin-left:-1px}
+.scale b{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;background:var(--ink);margin-left:-5px}
+.verdict .scale{height:18px}.verdict .scale::before{top:8px}.verdict .scale .avg{height:18px}.verdict .scale b{top:3px;width:12px;height:12px;margin-left:-6px}
+.verdict.warn .scale b,.ratio.hi + .sc .scale b{background:var(--warn)}
+.scale.tiny{display:inline-block;width:22px;min-width:0;vertical-align:-2px}
+.scale.empty::before{background:repeating-linear-gradient(90deg,var(--rule) 0 3px,transparent 3px 6px)}
+
+.ad{min-height:90px;margin:16px 0;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.ad span{font-size:11px;color:var(--sub)}
+.board{padding:8px 0 28px}
+.board h2,.mapbox h2,.others h2{font-size:18px;padding:18px 0 10px}
+.sise-table{width:100%;border-collapse:collapse}
+.sise-table thead th{font-size:12px;font-weight:500;color:var(--sub);text-align:right;padding:0 8px 6px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.sise-table thead th:first-child{text-align:left}
+.sise-table tr.main{height:36px;cursor:pointer}
+.sise-table tr.main > *{border-bottom:1px solid var(--rule);padding:0 8px}
+.sise-table tr.main:hover,.row.open tr.main{background:var(--hover)}
+.sise-table th[scope=row]{text-align:left;font-weight:500;white-space:nowrap}
+.num{text-align:right;white-space:nowrap;width:15%}
+.num span:last-child{display:inline-block;min-width:2.4em}.bar.none{width:0;margin:0}
+.bar{display:inline-block;height:10px;background:var(--ink);vertical-align:-1px;margin-right:6px}
+.bar.hollow{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bar.sm{width:16px;margin:0 4px 0 0}
+.sp{width:110px;text-align:center}
+.spark{display:block;margin:auto}
+.sp-o{fill:none;stroke:var(--ink);stroke-width:1.6}
+.sp-c{fill:none;stroke:var(--sub);stroke-width:1.2;stroke-dasharray:2 2}
+.ratio{text-align:right;font-weight:700;white-space:nowrap;width:14%}
+.ratio.hi{color:var(--warn)}
+.ratio.muted{font-weight:400;color:var(--sub);font-size:13px}
+.sc{width:22%}
+.detail td{padding:6px 8px 14px;background:var(--hover);border-bottom:1px solid var(--rule)}
+.recent{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.recent li{display:grid;grid-template-columns:3.4em 2.6em minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:baseline}
+.recent .d{color:var(--sub)}
+.recent .k{font-size:12px}
+.recent .close .k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);margin-right:4px}
+.recent .open .k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:4px}
+.recent .n{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent .a{color:var(--sub);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent .none{color:var(--sub)}
+.more{margin:8px 0 0;font-size:13px}
+.legend{font-size:12px;color:var(--sub);margin:10px 0 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+
+.mapbox{border-top:1px solid var(--rule);padding-bottom:24px}
+.maphint{margin:0 0 10px;color:var(--sub)}
+#map{height:360px;background:var(--hover);border:1px solid var(--rule)}
+.others{border-top:1px solid var(--rule);padding-bottom:30px}
+.others p{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0}
+.foot{border-top:2px solid var(--ink);padding-top:14px;padding-bottom:40px;color:var(--sub);font-size:13px}
+.foot a{margin-right:14px}
+
+@media (max-width:680px){
+  .big{font-size:60px}
+  .w{padding:0 14px}
+  .sp,.sc,.sise-table thead th:nth-child(4),.sise-table thead th:nth-child(6){display:none}
+  .sise-table tr.main > *{padding:0 5px}
+  .num{width:auto}.bar{max-width:26px;margin-right:4px}
+  .ratio{width:auto}
+  .detail td{padding:6px 5px 12px}
+  .recent li{grid-template-columns:3.2em 2.6em minmax(0,1fr)}.recent .a{display:none}
+}
+@media (prefers-reduced-motion:no-preference){.row.open .detail td{animation:open .18s ease-out}@keyframes open{from{opacity:0}to{opacity:1}}}
