@@ -17,23 +17,62 @@ concurrency:
   group: update
   cancel-in-progress: false
 
+# 저장소 용량 관리
+# - 수집 데이터(data/)는 커밋하지 않고 릴리스 'data-latest'의 data.tar.gz로 매번 덮어쓴다 (기록이 쌓이지 않음)
+# - 페이지(public/)는 10시간에 한 번만 커밋한다 (커밋마다 저장소가 수 MB씩 커지므로)
+
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 55
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pyproj
+      - name: 데이터 받기
+        run: |
+          if gh release download data-latest -p data.tar.gz -D /tmp 2>/dev/null; then
+            rm -rf data && tar xzf /tmp/data.tar.gz && echo "릴리스에서 데이터 받음"
+          else
+            # 처음 한 번: 데이터를 커밋에서 빼기 직전 커밋의 data/를 가져와 시작
+            git fetch -q --depth 1 origin 518f7dc78b8cc8e3d9c8326a90d2bbd2033c0820 && git checkout FETCH_HEAD -- data && git rm -r -q --cached data
+            echo "릴리스 없음: 마지막으로 커밋된 data/로 시작"
+          fi
+          test -f data/state.json || { echo "data/state.json이 없어 중단"; exit 1; }
       - name: 데이터 수집
         if: ${{ !inputs.build_only }}
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           MAX_CALLS: "60"
         run: python -u scripts/fetch_shops.py
+      - name: 데이터 올리기
+        if: ${{ !inputs.build_only && !cancelled() }}
+        run: |
+          test -s data/state.json || { echo "데이터가 비어 있어 올리지 않음"; exit 1; }
+          tar czf /tmp/data.tar.gz data
+          if gh release view data-latest >/dev/null 2>&1; then
+            gh release upload data-latest /tmp/data.tar.gz --clobber
+          else
+            gh release create data-latest /tmp/data.tar.gz --title "수집 데이터 (자동 갱신)" \
+              --notes "자동 수집이 매번 덮어쓰는 최신 데이터입니다. 저장소 용량을 늘리지 않으려고 커밋 대신 여기에 둡니다." --latest=false
+          fi
+          ls -la /tmp/data.tar.gz
+      - name: 이번에 배포할지 정하기
+        id: when
+        run: |
+          last=$(cat data/deployed_at 2>/dev/null || echo 0)
+          now=$(date +%s)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $((now - last)) -ge 36000 ]; then
+            echo "deploy=1" >> "$GITHUB_OUTPUT"; echo "배포함"
+          else
+            echo "deploy=0" >> "$GITHUB_OUTPUT"; echo "이번엔 수집만 (마지막 배포 $(( (now - last) / 3600 ))시간 전)"
+          fi
       - name: 페이지 생성
+        if: steps.when.outputs.deploy == '1'
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
@@ -43,10 +82,14 @@ jobs:
           git checkout origin/main -- scripts assets .github
           python scripts/build_site.py
       - name: 커밋
+        if: steps.when.outputs.deploy == '1'
         run: |
           git config user.name "dongne-bot"
           git config user.email "dongne-bot@users.noreply.github.com"
-          git add -A
+          git add -A public
           if git diff --cached --quiet; then echo "변경 없음"; else
-            git commit -m "데이터 갱신 $(date -u +'%Y-%m-%d %H:%M UTC')" && git pull --rebase -X theirs && git push
+            git commit -m "페이지 갱신 $(date -u +'%Y-%m-%d %H:%M UTC')" && git pull --rebase -X theirs && git push
           fi
+          # 배포 시각을 데이터에 남김 (다음 실행이 10시간 간격을 지키도록)
+          date +%s > data/deployed_at
+          tar czf /tmp/data.tar.gz data && gh release upload data-latest /tmp/data.tar.gz --clobber
