@@ -2,8 +2,7 @@ name: 동네 가게 데이터 갱신
 
 on:
   schedule:
-    - cron: "10 21 * * *"   # 한국시간 06:10
-    - cron: "10 9 * * *"    # 한국시간 18:10 (처음 전체 받기를 빨리 끝내려고 하루 2번)
+    - cron: "10 */3 * * *"  # 3시간마다 (하루 8번). 한 번에 업종별 최대 60회 → 하루 480회 < API 한도 500회
   workflow_dispatch:
     inputs:
       build_only:
@@ -32,6 +31,7 @@ jobs:
         if: ${{ !inputs.build_only }}
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          MAX_CALLS: "60"
         run: python -u scripts/fetch_shops.py
       - name: 페이지 생성
         env:

@@ -191,8 +191,18 @@ ACTIVE_CODE = "01"   # 영업 중 상태코드 (가정, 아래 로그로 확인)
 CLOSED_CODE = "03"   # 폐업 상태코드 (가정, 아래 로그로 확인)
 
 
+def key_of(it, rec):
+    """관리번호. PC방(CDFF…)·헬스장(CDFH…)은 번호가 자치단체마다 따로 매겨져 서울 안에서 겹치므로 자치단체코드(없으면 구)를 붙임"""
+    m = it.get("MNG_NO") or ""
+    if m[:4] in ("CDFF", "CDFH"):
+        return f'{m}|{it.get("OPN_ATMY_GRP_CD") or rec["gu"]}'
+    return m
+
+
 def note_codes(st, phase, items):
     """받은 기록의 상태코드·상태명 분포를 state에 쌓아 둔다 (코드 가정 확인용)"""
+    if items and "fields" not in st:
+        st["fields"] = sorted(items[0].keys())   # API가 주는 항목 이름 (자치단체코드 유무 확인용)
     c = st.setdefault("codes", {}).setdefault(phase, {})
     for it in items:
         k = f'{it.get("SALS_STTS_CD")}|{it.get("SALS_STTS_NM") or ""}|{it.get("DTL_SALS_STTS_NM") or ""}'
@@ -242,15 +252,16 @@ def run_industry(key_name, path, store, st, key, prefix="서울특별시", max_c
             for it in items:
                 rec = record(it, prefix)
                 if rec and it.get("MNG_NO"):
-                    if rec["open"] >= SINCE or rec["st"] != "open" or it["MNG_NO"] in store:
-                        store[it["MNG_NO"]] = rec
+                    k = key_of(it, rec)
+                    if rec["open"] >= SINCE or rec["st"] != "open" or k in store:
+                        store[k] = rec
                         added += 1
                     if active_store is not None:
                         # 분모 목록도 상태 변화에 맞춰 고침 (닫으면 빼고, 영업 중이면 넣음)
                         if rec["st"] == "open":
-                            active_store[it["MNG_NO"]] = compact(rec)
+                            active_store[k] = compact(rec)
                         else:
-                            active_store.pop(it["MNG_NO"], None)
+                            active_store.pop(k, None)
             if not items or page * ROWS >= total:
                 # 데이터가 '이틀 전 기준'이라 3일 겹치게 다음 시작점을 잡음
                 st["last_sync"] = (dt.datetime.strptime(started, "%Y%m%d%H%M%S") - dt.timedelta(days=3)).strftime("%Y%m%d%H%M%S")
@@ -281,10 +292,11 @@ def run_industry(key_name, path, store, st, key, prefix="서울특별시", max_c
             for it in items:
                 rec = record(it, prefix)
                 if rec and it.get("MNG_NO"):
+                    k = key_of(it, rec)
                     if name == "active":
-                        active_store[it["MNG_NO"]] = compact(rec)
+                        active_store[k] = compact(rec)
                     else:
-                        store[it["MNG_NO"]] = rec
+                        store[k] = rec
                     added += 1
             if not items or page * ROWS >= total:
                 st.setdefault("phase_done", {})[name] = True
