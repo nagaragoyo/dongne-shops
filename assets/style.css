@@ -175,3 +175,4 @@ td.bar.c{background-image:linear-gradient(to left,rgba(232,124,104,.18) var(--w)
 .topics a:hover{border-color:var(--ink)}.topics span{font-size:13px;color:var(--mute)}
 .rank.brand li span{flex:1;text-align:left;margin-left:10px}
 .rank li>span{flex:1;font-weight:700}
+.figs b.small-fig{font-size:15px;font-family:inherit;line-height:1.4;padding-top:10px}

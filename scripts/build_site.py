@@ -666,17 +666,51 @@ def franchise_html(rank, depth_note=""):
     return f'<ol class="rank brand">{li}</ol>{depth_note}'
 
 
-def industry_page(rk, short, gp, nm, ind, sub, urls):
+MIN_SAMPLE = 30   # 비율을 보여 줄 최소 표본
+
+
+def industry_ready(rk, ind):
+    """그 업종의 개업·폐업 기록을 다 받았는지 (덜 받았으면 닫은 비율이 낮게 나옴)"""
+    st = state if rk == "seoul" else state.get(rk, {})
+    return bool(_done(st, ind))
+
+
+def opened_closed(rs):
+    """최근 12개월 안에 문 연 가게 수와 그중 지금 닫힌 곳 수 (분모가 생기기 전의 대체 지표)"""
+    since = window(365)
+    base = [r for r in rs if r["od"] and r["od"] >= since and not r.get("relic") and not r.get("popup")]
+    return len(base), sum(1 for r in base if r["cd"])
+
+
+def share_text(n, m):
+    """'31%' 또는 표본이 적을 때의 안내"""
+    if n < MIN_SAMPLE:
+        return None, f"기록 {n:,}건, 비율을 내기엔 적음"
+    return m / n, f"{m / n * 100:.0f}%"
+
+
+def industry_page(rk, short, gp, nm, ind, sub, urls, region_rs=None):
     s = stats(sub)
     lab = IND[ind]
     full = nm if rk == "seoul" else f"{short} {nm}"
     life = [(r["cd"] - r["od"]).days for r in s["c365"] if r["od"] and r["cd"] >= r["od"]]
-    early = sum(1 for d in life if d < 365) / len(life) if life and not BACKFILL.get(rk) else None   # 첫 수집 중엔 치우치므로 숨김
     sents = [f"최근 1년 동안 {full}에서 {lab} {len(s['o365']):,}곳이 새로 문을 열고 {len(s['c365']):,}곳이 문을 닫았습니다."]
+    # 분모(영업 중 전체)가 생기기 전에는 '폐업률·생존율' 대신 '최근 1년 안에 문 연 가게 중 닫은 비율'만 씀
+    ready = industry_ready(rk, ind)
+    n, m = opened_closed(sub)
+    ratio, ratio_txt = share_text(n, m)
+    if not ready:
+        ratio, ratio_txt = None, "폐업 기록 수집 중"
+    elif ratio is not None:
+        line = f"최근 1년 안에 문 연 {lab} {n:,}곳 가운데 {m:,}곳({ratio_txt})이 이미 문을 닫았습니다."
+        if region_rs:
+            rn, rm = opened_closed([r for r in region_rs if r["ind"] == ind])
+            rr, rt = share_text(rn, rm)
+            if rr is not None:
+                line += f" {short} 전체 같은 업종은 {rt}입니다."
+        sents.append(line)
     if life:
         sents.append(f"최근 1년 사이 문을 닫은 {lab}의 평균 영업 기간은 약 {years_months(sum(life) / len(life))}입니다.")
-        if early is not None:
-            sents.append(f"그중 1년을 채우지 못하고 닫은 곳은 {early * 100:.0f}%입니다.")
     by_d = defaultdict(list)
     for r in sub:
         by_d[r["dong"]].append(r)
@@ -693,7 +727,7 @@ def industry_page(rk, short, gp, nm, ind, sub, urls):
   <div class="figs">
   <div><span>최근 90일 개업</span><b class="o">{len(s["o30"]):,}</b></div>
   <div><span>최근 90일 폐업</span><b class="c">{len(s["c30"]):,}</b></div>
-  <div><span>1년 안에 닫은 비율</span><b>{"–" if early is None else f"{early * 100:.0f}%"}</b></div>
+  <div><span>최근 1년 개업 중 닫은 비율</span><b{' class="small-fig"' if ratio is None else ''}>{E(ratio_txt)}</b></div>
   </div>
   <div class="ad" id="ad-1"></div>
 </div></section>
@@ -726,7 +760,7 @@ def build_extras(rk, short, rs, by_gu, order, urls):
             if len(st["o365"]) + len(st["c365"]) >= 30:
                 links[gp].append(ind)
         for ind in links[gp]:
-            industry_page(rk, short, gp, nm, ind, [r for r in by_gu[gp] if r["ind"] == ind], urls)
+            industry_page(rk, short, gp, nm, ind, [r for r in by_gu[gp] if r["ind"] == ind], urls, rs)
         # 구 페이지에 업종 페이지 링크 붙이기
         if links[gp]:
             p = os.path.join(OUT, *gp.split("/"), "index.html")
