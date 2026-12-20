@@ -11,7 +11,7 @@
   2) close  : SINCE 이후 갱신된 서울 폐업 가게 전부
   3) active : 서울에서 지금 영업 중인 가게 전부 (폐업률·생존율 분모). data/shops/active/<업종>.json에 [구, 동, 세부업종, 인허가일]만 저장
   4) 증분   : 마지막 동기화 이후 갱신된 서울 가게만 (매일). active 단계 중에는 먼저 최대 40회
-  경기·인천은 일시 정지 (서울 active까지 끝나고 PAUSE_REGIONS=0일 때 재개)
+  경기·인천은 서울에서 active까지 끝난 업종부터 같은 단계로 받음 (업종·지역마다 최대 REGION_SECS초, PAUSE_REGIONS=1이면 멈춤)
   상태코드 가정: 영업 중 01, 폐업 03. 받은 기록의 코드·상태명 분포를 state.json의 codes와 로그 [상태코드 확인]에 남김
 """
 import datetime as dt
@@ -187,6 +187,7 @@ def save(path, obj):
     os.replace(tmp, path)
 
 
+REGION_SECS = int(os.environ.get("REGION_SECS", "150"))   # 업종 하나의 경기·인천 수집 시간 상한(초, 지역마다)
 CLOSE_SINCE = "20240101"   # 폐업 단계에서 받을 폐업일 하한 (1년 폐업 통계 + 2025년 이후 개업한 곳의 폐업을 덮음)
 ACTIVE_CODE = "01"   # 영업 중 상태코드 (가정, 아래 로그로 확인)
 CLOSED_CODE = "03"   # 폐업 상태코드 (가정, 아래 로그로 확인)
@@ -274,7 +275,7 @@ def run_industry(key_name, path, store, st, key, prefix="서울특별시", max_c
     for name, params in phases:
         if st.get("phase_done", {}).get(name):
             continue
-        if name == "close" and prefix == "서울특별시" and st.get("close_q") is None:
+        if name == "close" and st.get("close_q") is None:
             # '2025년 이후 갱신된 폐업'은 오래전 폐업까지 섞여 음식점은 17만 건이 넘음.
             # 폐업일 조건(2024년 이후)이 API에서 통하는지 한 번 시험해서, 통하면 그 조건으로 바꿈
             try:
@@ -365,24 +366,37 @@ def main():
             save(ap, active)
         # 경기·인천은 일시 정지: 서울 분모(영업 중 전체)까지 다 받은 업종만, 그리고 PAUSE_REGIONS=0일 때만 재개
         pd_ = st.get("phase_done", {})
-        seoul_done = pd_.get("open") and pd_.get("close") and pd_.get("active") and os.environ.get("PAUSE_REGIONS", "1") == "0"
-        if not seoul_done and k == list(INDUSTRIES)[0]:
-            print("  · 경기·인천 수집 일시 정지 중 (서울 영업 중 전체 수집 후 PAUSE_REGIONS=0으로 재개)", flush=True)
+        # 경기·인천: 서울에서 개업·폐업·영업 중 전체를 다 받은 업종부터 이어서 받음 (PAUSE_REGIONS=1이면 멈춤)
+        seoul_done = pd_.get("open") and pd_.get("close") and pd_.get("active") and os.environ.get("PAUSE_REGIONS", "0") != "1"
+        if not seoul_done:
+            print(f"  · {label}: 서울을 다 받은 뒤 경기·인천 수집", flush=True)
+        seoul_deadline = _DEADLINE[0]
         for rk, prefix in REGIONS[1:]:
             if not seoul_done or used >= MAX_CALLS or out_of_time():
                 break
+            # 지역마다 시간 상한: 서울에서 덜 받은 업종(음식점 등)이 쓸 시간을 남겨 둠
+            _DEADLINE[0] = min(seoul_deadline, time.time() + REGION_SECS)
             rp = os.path.join(DATA, "shops", rk, f"{k}.json")
-            rstore = load(rp, {})
+            rap = os.path.join(DATA, "shops", rk, "active", f"{k}.json")
             rst = state.setdefault(rk, {}).setdefault(k, {})
+            if k in ("pcbang", "fitness") and rst.get("key_v") != 2:
+                # 관리번호 충돌 수정(12/15) 전에 받은 기록은 지우고 다시 받음
+                state[rk][k] = rst = {"key_v": 2}
+                save(rp, {})
+                save(rap, {})
+            rstore, ractive = load(rp, {}), load(rap, {})
             try:
-                c, added = run_industry(k, path, rstore, rst, key, prefix, MAX_CALLS - used)
+                c, added = run_industry(k, path, rstore, rst, key, prefix, MAX_CALLS - used, active_store=ractive)
                 used += c
-                print(f"  ✓ {label}({prefix}): 호출 {c}회, 갱신 {added}건, 누적 {len(rstore)}곳", flush=True)
+                print(f"  ✓ {label}({prefix}): 호출 {c}회, 갱신 {added}건, 누적 {len(rstore)}곳, 영업 중(분모) {len(ractive)}곳", flush=True)
             except Exception as e:
                 msg = f"{label}({prefix}): {type(e).__name__}: {e}"
                 print(f"  ✗ {msg}", flush=True)
                 errors.append(msg)
             save(rp, rstore)
+            if ractive:
+                save(rap, ractive)
+        _DEADLINE[0] = seoul_deadline
     state["errors"] = errors
     state["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     state.pop("sample", None)
