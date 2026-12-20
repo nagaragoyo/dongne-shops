@@ -2,7 +2,7 @@ name: 동네 가게 데이터 갱신
 
 on:
   schedule:
-    - cron: "10 */3 * * *"  # 3시간마다 (하루 8번). 한 번에 업종별 최대 60회 → 하루 480회 < API 한도 500회
+    - cron: "10 */3 * * *"  # 3시간마다 예약 (GitHub가 늦추거나 건너뛰어 실제로는 하루 3~5번)
   workflow_dispatch:
     inputs:
       build_only:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -47,7 +47,8 @@ jobs:
         if: ${{ !inputs.build_only }}
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-          MAX_CALLS: "60"
+          MAX_CALLS: "110"   # 실제로는 하루 3~5번 돌아서 업종별 하루 500회 한도 안
+          TIME_BUDGET: "6300"  # 수집에 최대 105분 (공개 저장소라 Actions 시간 무료)
         run: python -u scripts/fetch_shops.py
       - name: 데이터 올리기
         if: ${{ !inputs.build_only && !cancelled() }}

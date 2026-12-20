@@ -187,6 +187,7 @@ def save(path, obj):
     os.replace(tmp, path)
 
 
+CLOSE_SINCE = "20240101"   # 폐업 단계에서 받을 폐업일 하한 (1년 폐업 통계 + 2025년 이후 개업한 곳의 폐업을 덮음)
 ACTIVE_CODE = "01"   # 영업 중 상태코드 (가정, 아래 로그로 확인)
 CLOSED_CODE = "03"   # 폐업 상태코드 (가정, 아래 로그로 확인)
 
@@ -273,6 +274,22 @@ def run_industry(key_name, path, store, st, key, prefix="서울특별시", max_c
     for name, params in phases:
         if st.get("phase_done", {}).get(name):
             continue
+        if name == "close" and prefix == "서울특별시" and st.get("close_q") is None:
+            # '2025년 이후 갱신된 폐업'은 오래전 폐업까지 섞여 음식점은 17만 건이 넘음.
+            # 폐업일 조건(2024년 이후)이 API에서 통하는지 한 번 시험해서, 통하면 그 조건으로 바꿈
+            try:
+                _, t_old = call(path, {**params, "pageNo": 1, "numOfRows": 1}, key)
+                _, t_new = call(path, {**seoul, "cond[SALS_STTS_CD::EQ]": CLOSED_CODE, "cond[CLSBIZ_YMD::GTE]": CLOSE_SINCE, "pageNo": 1, "numOfRows": 1}, key)
+                calls += 2
+                ok = 0 < t_new < t_old
+                st["close_q"] = "clsbiz" if ok else "updt"
+                print(f"    {key_name}/close: 폐업일 조건 시험 — 기존 {t_old}건, 폐업일 {CLOSE_SINCE} 이후 {t_new}건 → {'폐업일 조건 사용' if ok else '기존 조건 유지'}", flush=True)
+                if ok:
+                    st.setdefault("page", {})["close"] = 1   # 조건이 바뀌었으니 처음부터
+            except Exception as e:
+                print(f"    {key_name}/close: 폐업일 조건 시험 실패 {type(e).__name__}", flush=True)
+        if name == "close" and st.get("close_q") == "clsbiz":
+            params = {**seoul, "cond[SALS_STTS_CD::EQ]": CLOSED_CODE, "cond[CLSBIZ_YMD::GTE]": CLOSE_SINCE}
         if name == "active" and not updated[0]:
             # 분모를 받는 1~2주 동안에도 매일 개업·폐업은 갱신되도록 증분을 먼저
             calls += do_update(min(40, MAX_CALLS - calls))
@@ -319,13 +336,20 @@ def main():
     if state.get("sample"):
         state = {}
     errors = []
-    for k, (path, label) in INDUSTRIES.items():
+    def _all_done(k):
+        pd_ = state.get(k, {}).get("phase_done", {}) if isinstance(state.get(k), dict) else {}
+        return bool(pd_.get("open") and pd_.get("close") and pd_.get("active"))
+    order = sorted(INDUSTRIES, key=lambda k: (not _all_done(k),))   # 다 받은 업종 먼저
+    end_at = time.time() + TIME_BUDGET
+    for i, k in enumerate(order):
+        path, label = INDUSTRIES[k]
         sp = os.path.join(DATA, "shops", f"{k}.json")
         store = load(sp, {})
         if isinstance(store, dict) and store.get("__sample__"):
             store = {}
         st = state.setdefault(k, {})
-        _DEADLINE[0] = time.time() + TIME_BUDGET / len(INDUSTRIES)   # 업종별로 시간 나눠 쓰기
+        # 남은 시간을 남은 업종 수로 나눔: 앞 업종이 일찍 끝내면 그 시간이 뒤 업종으로 넘어감
+        _DEADLINE[0] = time.time() + max(30, (end_at - time.time()) / (len(order) - i))
         used = 0
         ap = os.path.join(DATA, "shops", "active", f"{k}.json")
         active = load(ap, {})
