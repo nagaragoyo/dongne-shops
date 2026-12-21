@@ -515,7 +515,6 @@
   <url><loc>https://dongne-shops.pages.dev/seoul/%EC%9D%80%ED%8F%89%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/seoul/%EC%9D%80%ED%8F%89%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/seoul/%EC%9D%80%ED%8F%89%EA%B5%AC/side.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://dongne-shops.pages.dev/seoul/%EC%9D%80%ED%8F%89%EA%B5%AC/butcher.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/seoul/%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC/restaurant.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/seoul/%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/seoul/%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC/bakery.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -675,6 +674,7 @@
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%98%81%EC%A2%85%EA%B5%AC/index.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%98%81%EC%A2%85%EA%B5%AC/%EC%9A%B4%EB%82%A8%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%98%81%EC%A2%85%EA%B5%AC/%EC%9A%B4%EC%84%9C%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EC%98%81%EC%A2%85%EA%B5%AC/%EC%9D%84%EC%99%95%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%98%81%EC%A2%85%EA%B5%AC/%EC%A4%91%EC%82%B0%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%98%B9%EC%A7%84%EA%B5%B0/index.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%98%B9%EC%A7%84%EA%B5%B0/%EB%B0%B1%EB%A0%B9%EB%A9%B4.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -685,6 +685,7 @@
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/%EB%82%B4%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/%EB%8F%84%EC%9B%90%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/%EB%A7%8C%EC%84%9D%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/%EB%B6%81%EC%84%B1%EB%8F%991%EA%B0%80.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/%EC%86%A1%EB%A6%BC%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/%EC%86%A1%ED%98%84%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/%EC%8B%A0%EC%83%9D%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -695,24 +696,37 @@
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/%ED%99%94%ED%8F%89%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A4%91%EA%B5%AC/index.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A4%91%EA%B5%AC/%ED%95%AD%EB%8F%997%EA%B0%80.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EA%B0%95%ED%99%94%EA%B5%B0/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EA%B2%80%EB%8B%A8%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EA%B2%80%EB%8B%A8%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EA%B2%80%EB%8B%A8%EA%B5%AC/butcher.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EA%B3%84%EC%96%91%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EA%B3%84%EC%96%91%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EB%82%A8%EB%8F%99%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EB%82%A8%EB%8F%99%EA%B5%AC/bakery.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EB%82%A8%EB%8F%99%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EB%82%A8%EB%8F%99%EA%B5%AC/butcher.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EB%82%A8%EB%8F%99%EA%B5%AC/pcbang.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC/butcher.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC/pcbang.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EB%B6%80%ED%8F%89%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EB%B6%80%ED%8F%89%EA%B5%AC/bakery.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EB%B6%80%ED%8F%89%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EB%B6%80%ED%8F%89%EA%B5%AC/butcher.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EB%B6%80%ED%8F%89%EA%B5%AC/pcbang.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EC%84%9C%ED%95%B4%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%84%9C%ED%95%B4%EA%B5%AC/bakery.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%84%9C%ED%95%B4%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%84%9C%ED%95%B4%EA%B5%AC/butcher.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%84%9C%ED%95%B4%EA%B5%AC/pcbang.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EC%97%B0%EC%88%98%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%97%B0%EC%88%98%EA%B5%AC/bakery.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%97%B0%EC%88%98%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EC%98%81%EC%A2%85%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/%EC%98%81%EC%A2%85%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/incheon/%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/cafe.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/franchise.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/reports/2026-06.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/incheon/reports/2026-07.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -953,7 +967,6 @@
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%88%98%EC%9B%90%EC%8B%9C-%ED%8C%94%EB%8B%AC%EA%B5%AC/%EB%A7%A4%EC%82%B0%EB%A1%9C2%EA%B0%80.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%88%98%EC%9B%90%EC%8B%9C-%ED%8C%94%EB%8B%AC%EA%B5%AC/%EB%A7%A4%EC%82%B0%EB%A1%9C3%EA%B0%80.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%88%98%EC%9B%90%EC%8B%9C-%ED%8C%94%EB%8B%AC%EA%B5%AC/%EB%B6%81%EC%88%98%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%88%98%EC%9B%90%EC%8B%9C-%ED%8C%94%EB%8B%AC%EA%B5%AC/%EC%8B%A0%ED%92%8D%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%88%98%EC%9B%90%EC%8B%9C-%ED%8C%94%EB%8B%AC%EA%B5%AC/%EC%9A%B0%EB%A7%8C%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%88%98%EC%9B%90%EC%8B%9C-%ED%8C%94%EB%8B%AC%EA%B5%AC/%EC%9D%B8%EA%B3%84%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%88%98%EC%9B%90%EC%8B%9C-%ED%8C%94%EB%8B%AC%EA%B5%AC/%EC%9E%A5%EC%95%88%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -981,7 +994,6 @@
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%95%88%EC%82%B0%EC%8B%9C-%EB%8B%A8%EC%9B%90%EA%B5%AC/%EA%B3%A0%EC%9E%94%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%95%88%EC%82%B0%EC%8B%9C-%EB%8B%A8%EC%9B%90%EA%B5%AC/%EB%8C%80%EB%B6%80%EB%B6%81%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%95%88%EC%82%B0%EC%8B%9C-%EB%8B%A8%EC%9B%90%EA%B5%AC/%EC%84%A0%EB%B6%80%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%95%88%EC%82%B0%EC%8B%9C-%EB%8B%A8%EC%9B%90%EA%B5%AC/%EC%84%B1%EA%B3%A1%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%95%88%EC%82%B0%EC%8B%9C-%EB%8B%A8%EC%9B%90%EA%B5%AC/%EC%8B%A0%EA%B8%B8%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%95%88%EC%82%B0%EC%8B%9C-%EB%8B%A8%EC%9B%90%EA%B5%AC/%EC%99%80%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%95%88%EC%82%B0%EC%8B%9C-%EB%8B%A8%EC%9B%90%EA%B5%AC/%EC%9B%90%EA%B3%A1%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -1174,7 +1186,6 @@
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/%EC%84%B8%EA%B5%90%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/%EC%8B%A0%EC%9E%A5%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/%EC%95%88%EC%A4%91%EC%9D%8D.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/%EC%98%A4%EC%84%B1%EB%A9%B4.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/%EC%9A%A9%EC%9D%B4%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/%EC%9D%B4%EC%B6%A9%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/%EC%9E%A5%EB%8B%B9%EB%8F%99.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -1280,6 +1291,7 @@
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%84%B1%EB%82%A8%EC%8B%9C-%EB%B6%84%EB%8B%B9%EA%B5%AC/bakery.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%84%B1%EB%82%A8%EC%8B%9C-%EB%B6%84%EB%8B%B9%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%84%B1%EB%82%A8%EC%8B%9C-%EB%B6%84%EB%8B%B9%EA%B5%AC/butcher.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%84%B1%EB%82%A8%EC%8B%9C-%EB%B6%84%EB%8B%B9%EA%B5%AC/fitness.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%84%B1%EB%82%A8%EC%8B%9C-%EC%88%98%EC%A0%95%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%84%B1%EB%82%A8%EC%8B%9C-%EC%88%98%EC%A0%95%EA%B5%AC/butcher.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%84%B1%EB%82%A8%EC%8B%9C-%EC%A4%91%EC%9B%90%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -1292,6 +1304,7 @@
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%88%98%EC%9B%90%EC%8B%9C-%EC%9E%A5%EC%95%88%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%88%98%EC%9B%90%EC%8B%9C-%ED%8C%94%EB%8B%AC%EA%B5%AC/bakery.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%88%98%EC%9B%90%EC%8B%9C-%ED%8C%94%EB%8B%AC%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%8B%9C%ED%9D%A5%EC%8B%9C/bakery.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%8B%9C%ED%9D%A5%EC%8B%9C/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%8B%9C%ED%9D%A5%EC%8B%9C/butcher.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%EC%95%88%EC%82%B0%EC%8B%9C-%EB%8B%A8%EC%9B%90%EA%B5%AC/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -1322,8 +1335,8 @@
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/bakery.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/butcher.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/fitness.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/petgroom.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%89%ED%83%9D%EC%8B%9C/pcbang.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%8F%AC%EC%B2%9C%EC%8B%9C/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%95%98%EB%82%A8%EC%8B%9C/bakery.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://dongne-shops.pages.dev/gyeonggi/%ED%95%98%EB%82%A8%EC%8B%9C/beauty.html</loc><lastmod>2026-12-21</lastmod></url>
