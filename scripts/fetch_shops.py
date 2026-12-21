@@ -77,7 +77,7 @@ def call(path, params, key):
     for attempt in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "dongne-shops-bot/1.0"})
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with urllib.request.urlopen(req, timeout=45) as r:
                 raw = r.read().decode("utf-8", errors="replace")
             data = json.loads(raw)
             break
