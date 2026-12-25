@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경기 화성시 만세구 카페·간편식 개업·폐업 현황 | 동네 가게 소식</title>
+<meta name="claude:search" content="서울 동네별로 새로 문 연 가게와 문 닫은 가게를 인허가 공공데이터로 보여주는 동네 소식 페이지입니다. 자동 작성된 요약 문장, 개업과 폐업 위치를 점으로 찍은 지도, 월별 개업·폐업 막대 그래프, 최근 개업·폐업 목록이 있습니다. 동네 소식지나 상권 정보 사이트와 비슷합니다.">
+<meta name="description" content="경기 화성시 만세구 카페·간편식의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="동네 가게 소식">
+<meta property="og:title" content="경기 화성시 만세구 카페·간편식 개업·폐업 현황">
+<meta property="og:description" content="경기 화성시 만세구 카페·간편식, 최근 1년 45곳 열고 1곳 닫아 · 경기 화성시 만세구 카페·간편식의 최근 개업·폐업 가게, 동네별 현황, 평균 영업 기간과 많이 생긴 브랜드를 매일 업데이트합니다.">
+<meta property="og:url" content="https://dongne-shops.pages.dev/gyeonggi/%ED%99%94%EC%84%B1%EC%8B%9C-%EB%A7%8C%EC%84%B8%EA%B5%AC/cafe.html">
+<meta property="og:image" content="https://dongne-shops.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dongne-shops.pages.dev/gyeonggi/%ED%99%94%EC%84%B1%EC%8B%9C-%EB%A7%8C%EC%84%B8%EA%B5%AC/cafe.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=01860bea">
+<!-- 애드센스 승인 후 여기에 애드센스 스크립트 한 줄을 붙여 넣으세요 -->
+</head>
+<script type="application/json" id="groups">{"g:food":["restaurant","cafe","bakery","side","butcher"],"g:life":["beauty","barber","laundry","optical","pharmacy"],"g:leisure":["fitness","pcbang"],"g:pet":["vet","petgroom"]}</script>
+<body class="" data-root="../../" data-gu="gyeonggi/화성시-만세구" data-dong="">
+<header class="top"><div class="wrap">
+  <a class="logo" href="../../index.html"><span>동네</span> 가게 소식</a>
+  <nav class="nav"><a href="../../index.html">서울</a><a href="../../incheon/index.html">인천</a><a href="../../gyeonggi/index.html">경기</a><a href="../../about.html">소개</a></nav>
+</div></header>
+<form class="finder" id="finder" role="search" aria-label="동네 찾기"><div class="wrap">
+  <div class="place-search mini"><input type="search" placeholder="동네 검색" aria-label="동네 검색" autocomplete="off"><ul class="sugg" role="listbox" hidden></ul></div>
+  <label for="f-gu" class="or">또는</label>
+  <select id="f-gu" aria-label="구 선택"><option value="">시·군·구 선택</option></select>
+  <select id="f-dong" aria-label="동 선택" disabled><option value="">동 선택</option></select>
+  <button type="submit">보기</button>
+</div></form>
+
+<div class="notice"><div class="wrap">경기 데이터를 처음 모으는 중입니다. 며칠 동안은 숫자가 실제보다 적거나 다르게 보일 수 있습니다.</div></div>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">화성시 만세구</a> › 카페·간편식</p>
+  <h1>경기 화성시 만세구 카페·간편식, 최근 1년 45곳 열고 1곳 닫아</h1>
+  <p class="lead">최근 1년 동안 경기 화성시 만세구에서 카페·간편식 45곳이 새로 문을 열고 1곳이 문을 닫았습니다.</p><ul class="points"><li>최근 1년 사이 문을 닫은 카페·간편식의 평균 영업 기간은 약 2개월입니다.</li></ul>
+  <div class="figs">
+  <div><span>최근 90일 개업</span><b class="o">29</b></div>
+  <div><span>최근 90일 폐업</span><b class="c">1</b></div>
+  <div><span>최근 1년 개업 중 닫은 비율</span><b class="small-fig">폐업 기록 수집 중</b></div>
+  </div>
+  <div class="ad" id="ad-1"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="viz">
+  <div><div class="mapbar">
+    <label><input type="checkbox" id="m-o" checked><span class="dot o"></span>최근 90일 개업</label>
+    <label><input type="checkbox" id="m-c" checked><span class="dot c"></span>최근 90일 폐업</label>
+    <select id="m-ind" aria-label="업종"><option value="">전체 업종</option><optgroup label="먹거리"><option value="g:food">먹거리 전체</option><option value="restaurant">음식점</option><option value="cafe">카페·간편식</option><option value="bakery">빵집</option><option value="side">반찬·떡·즉석식품</option><option value="butcher">정육점</option></optgroup><optgroup label="생활"><option value="g:life">생활 전체</option><option value="beauty">미용실·뷰티</option><option value="barber">이발소</option><option value="laundry">세탁소</option><option value="optical">안경점</option><option value="pharmacy">약국</option></optgroup><optgroup label="건강·여가"><option value="g:leisure">건강·여가 전체</option><option value="fitness">헬스장</option><option value="pcbang">PC방</option></optgroup><optgroup label="반려동물"><option value="g:pet">반려동물 전체</option><option value="vet">동물병원</option><option value="petgroom">반려동물 미용</option></optgroup></select>
+  </div>
+  <div id="map" class="map" role="img" aria-label="개업·폐업 위치 지도"></div></div>
+  <div><h2 class="h3">월별 개업·폐업<span id="chart-ind"></span></h2><div class="fig" id="chart"><svg role="img" aria-label="월별 개업 폐업 막대그래프"></svg></div>
+  <div class="legend"><span class="dot o"></span>개업 <span class="dot c"></span>폐업</div></div>
+</div>
+<script type="application/json" id="mapdata">{"pts":[[37.205256,126.819613,"o","데일릿소프트랩","카페","26.12.18","cafe","gyeonggi/화성시-만세구","남양읍"],[37.205486,126.777196,"o","세븐일레븐 화성마도타운점","편의점","26.12.17","cafe","gyeonggi/화성시-만세구","마도면"],[37.112909,126.881739,"o","백프로수제찐빵","일반조리판매","26.12.10","cafe","gyeonggi/화성시-만세구","팔탄면"],[37.08644,126.828847,"o","지에스25 화성장안사랑점","편의점","26.12.9","cafe","gyeonggi/화성시-만세구","장안면"],[37.180943,126.849609,"o","세븐일레븐 화성무송행복점","편의점","26.12.8","cafe","gyeonggi/화성시-만세구","남양읍"],[37.164542,126.90302,"o","토브(TOV)","카페","26.12.3","cafe","gyeonggi/화성시-만세구","팔탄면"],[37.095453,126.861123,"o","지에스25 화성파인빌점","편의점","26.11.26","cafe","gyeonggi/화성시-만세구","장안면"],[37.129763,126.861694,"o","씨유팔탄중앙점","편의점","26.11.26","cafe","gyeonggi/화성시-만세구","팔탄면"],[37.207352,126.831339,"o","수다쟁이 삐약이","카페","26.11.25","cafe","gyeonggi/화성시-만세구","남양읍"],[37.180954,126.828321,"o","솔향마루","카페","26.11.23","cafe","gyeonggi/화성시-만세구","남양읍"],[37.133885,126.679266,"o","노을역","기타 휴게음식점","26.11.20","cafe","gyeonggi/화성시-만세구","서신면"],[37.170204,126.84746,"o","세븐일레븐 화성남양온석리점","편의점","26.11.20","cafe","gyeonggi/화성시-만세구","남양읍"],[37.202594,126.831532,"o","꿉냥","카페","26.11.16","cafe","gyeonggi/화성시-만세구","남양읍"],[37.282662,126.819018,"o","간식집","일반조리판매","26.11.12","cafe","gyeonggi/화성시-만세구","새솔동"],[37.130528,126.958725,"o","카페,오후","카페","26.11.12","cafe","gyeonggi/화성시-만세구","향남읍"],[37.210601,126.822414,"o","세븐일레븐 화성프라디움점","편의점","26.11.5","cafe","gyeonggi/화성시-만세구","남양읍"],[37.282265,126.805719,"o","별보임","카페","26.11.2","cafe","gyeonggi/화성시-만세구","남양읍"],[37.115663,126.910578,"o","플레이앤럭(PLAY&LUCK)","기타 휴게음식점","26.10.22","cafe","gyeonggi/화성시-만세구","향남읍"],[37.084307,126.820418,"o","딸기카페","기타 휴게음식점","26.10.19","cafe","gyeonggi/화성시-만세구","우정읍"],[37.11342,126.883032,"o","세븐일레븐 화성매곡점","기타 휴게음식점","26.10.14","cafe","gyeonggi/화성시-만세구","팔탄면"],[37.131581,126.928894,"o","뚝딱볶이","기타 휴게음식점","26.10.14","cafe","gyeonggi/화성시-만세구","향남읍"],[37.195722,126.818053,"o","지에스25 남양서희2단지점","편의점","26.10.13","cafe","gyeonggi/화성시-만세구","남양읍"],[37.133456,126.929026,"o","오픈키친","푸드트럭","26.10.6","cafe","gyeonggi/화성시-만세구","향남읍"],[37.037697,126.757424,"o","카페베즐리5호점","기타 휴게음식점","26.10.6","cafe","gyeonggi/화성시-만세구","우정읍"],[37.082602,126.817717,"o","호호왕만두","일반조리판매","26.9.30","cafe","gyeonggi/화성시-만세구","우정읍"],[37.094103,126.86108,"o","씨유(CU) 장안수촌점","편의점","26.9.29","cafe","gyeonggi/화성시-만세구","장안면"],[37.204989,126.820959,"o","베리굿즈","일반조리판매","26.9.28","cafe","gyeonggi/화성시-만세구","남양읍"],[37.132094,126.922971,"c","쿨마트지점","일반조리판매","26.11.4","cafe","gyeonggi/화성시-만세구","향남읍"]],"center":null,"gu":[],"dong":[]}</script>
+<script type="application/json" id="series">{"m":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"o":[0,0,0,0,0,0,7,7,5,7,11,8],"c":[0,0,0,0,0,0,0,0,0,0,1,0]}</script></div></section>
+<section class="band"><div class="wrap"><h2>화성시 만세구 카페·간편식 가게 소식</h2><div class="shoptabs"><div class="tabbar" role="tablist"><button type="button" role="tab" class="o" data-tab="o" aria-selected="true">새로 연 가게 <em>29</em></button><button type="button" role="tab" class="c" data-tab="c" aria-selected="false">문 닫은 가게 <em>1</em></button><button type="button" role="tab" class="p" data-tab="p" aria-selected="false">팝업·단기 <em>1</em></button></div><div role="tabpanel" data-panel="o"><p class="muted small">최근 90일, 인허가일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 29곳</p>
+  <ol class="shops o"><li data-q="데일릿소프트랩 카페 카페·간편식 남양읍 남양읍 시청로32번길 5-14, 1층 전부호" data-m="데일릿소프트랩 남양읍"><time>26.12.18</time><div><b>데일릿소프트랩</b> <span class="tag t-cafe">카페</span><small>남양읍 시청로32번길 5-14, 1층 전부호</small></div></li><li data-q="세븐일레븐 화성마도타운점 편의점 카페·간편식 마도면 마도면 두곡서길 27, 1층" data-m="세븐일레븐 화성마도타운점 마도면"><time>26.12.17</time><div><b>세븐일레븐 화성마도타운점</b> <span class="tag t-cafe">편의점</span><small>마도면 두곡서길 27, 1층</small></div></li><li data-q="디저트39 화성향남점 카페 카페·간편식 향남읍 향남읍 향남로39번길 19-17, 에듀스케어 빌딩 1층 110, 111호" data-m="디저트39 화성향남점 향남읍"><time>26.12.11</time><div><b>디저트39 화성향남점</b> <span class="tag t-cafe">카페</span><small>향남읍 향남로39번길 19-17, 에듀스케어 빌딩 1층 110, 111호</small></div></li><li data-q="백프로수제찐빵 일반조리판매 카페·간편식 팔탄면 팔탄면 3.1만세로 768, 1층 일부호" data-m="백프로수제찐빵 팔탄면"><time>26.12.10</time><div><b>백프로수제찐빵</b> <span class="tag t-cafe">일반조리판매</span><small>팔탄면 3.1만세로 768, 1층 일부호</small></div></li><li data-q="지에스25 화성장안사랑점 편의점 카페·간편식 장안면 장안면 사랑길 190, 1층일부" data-m="지에스25 화성장안사랑점 장안면"><time>26.12.9</time><div><b>지에스25 화성장안사랑점</b> <span class="tag t-cafe">편의점</span><small>장안면 사랑길 190, 1층일부</small></div></li><li data-q="세븐일레븐 화성무송행복점 편의점 카페·간편식 남양읍 남양읍 무하로 50, 세븐일레븐 화성무송행복점" data-m="세븐일레븐 화성무송행복점 남양읍"><time>26.12.8</time><div><b>세븐일레븐 화성무송행복점</b> <span class="tag t-cafe">편의점</span><small>남양읍 무하로 50, 세븐일레븐 화성무송행복점</small></div></li><li data-q="던킨도너츠 송산그린시티점 카페 카페·간편식 새솔동 수노을중앙로 118, 센텀프라자1동 108호 (새솔동)" data-m="던킨도너츠 송산그린시티점 새솔동"><time>26.12.4</time><div><b>던킨도너츠 송산그린시티점</b> <span class="tag t-cafe">카페</span><small>수노을중앙로 118, 센텀프라자1동 108호 (새솔동)</small></div></li><li data-q="토브(tov) 카페 카페·간편식 팔탄면 팔탄면 마곡길 9, a동 1층 일부" data-m="토브(TOV) 팔탄면"><time>26.12.3</time><div><b>토브(TOV)</b> <span class="tag t-cafe">카페</span><small>팔탄면 마곡길 9, A동 1층 일부</small></div></li><li data-q="지에스25 화성파인빌점 편의점 카페·간편식 장안면 장안면 수정로 331, 1층 일부" data-m="지에스25 화성파인빌점 장안면"><time>26.11.26</time><div><b>지에스25 화성파인빌점</b> <span class="tag t-cafe">편의점</span><small>장안면 수정로 331, 1층 일부</small></div></li><li data-q="씨유팔탄중앙점 편의점 카페·간편식 팔탄면 팔탄면 온천로 56-4, 1동 1층 일부" data-m="씨유팔탄중앙점 팔탄면"><time>26.11.26</time><div><b>씨유팔탄중앙점</b> <span class="tag t-cafe">편의점</span><small>팔탄면 온천로 56-4, 1동 1층 일부</small></div></li><li data-q="수다쟁이 삐약이 카페 카페·간편식 남양읍 남양읍 역골중앙로 86-13, 1층 일부호" data-m="수다쟁이 삐약이 남양읍" hidden><time>26.11.25</time><div><b>수다쟁이 삐약이</b> <span class="tag t-cafe">카페</span><small>남양읍 역골중앙로 86-13, 1층 일부호</small></div></li><li data-q="솔향마루 카페 카페·간편식 남양읍 남양읍 고향의봄길 197-2, 호연빌딩 1동 2층" data-m="솔향마루 남양읍" hidden><time>26.11.23</time><div><b>솔향마루</b> <span class="tag t-cafe">카페</span><small>남양읍 고향의봄길 197-2, 호연빌딩 1동 2층</small></div></li><li data-q="노을역 기타 휴게음식점 카페·간편식 서신면 서신면 밸미길 242-39, a동 1층 일부호" data-m="노을역 서신면" hidden><time>26.11.20</time><div><b>노을역</b> <span class="tag t-cafe">기타 휴게음식점</span><small>서신면 밸미길 242-39, A동 1층 일부호</small></div></li><li data-q="세븐일레븐 화성남양온석리점 편의점 카페·간편식 남양읍 남양읍 현대기아로 220, 1층 일부" data-m="세븐일레븐 화성남양온석리점 남양읍" hidden><time>26.11.20</time><div><b>세븐일레븐 화성남양온석리점</b> <span class="tag t-cafe">편의점</span><small>남양읍 현대기아로 220, 1층 일부</small></div></li><li data-q="꿉냥 카페 카페·간편식 남양읍 남양읍 역골동로 32-9, 1층 일부호" data-m="꿉냥 남양읍" hidden><time>26.11.16</time><div><b>꿉냥</b> <span class="tag t-cafe">카페</span><small>남양읍 역골동로 32-9, 1층 일부호</small></div></li><li data-q="간식집 일반조리판매 카페·간편식 새솔동 수노을중앙로 162, 102호 (새솔동)" data-m="간식집 새솔동" hidden><time>26.11.12</time><div><b>간식집</b> <span class="tag t-cafe">일반조리판매</span><small>수노을중앙로 162, 102호 (새솔동)</small></div></li><li data-q="카페,오후 카페 카페·간편식 향남읍 향남읍 발안로474번길 2, 가동 1층 일부호" data-m="카페,오후 향남읍" hidden><time>26.11.12</time><div><b>카페,오후</b> <span class="tag t-cafe">카페</span><small>향남읍 발안로474번길 2, 가동 1층 일부호</small></div></li><li data-q="세븐일레븐 화성프라디움점 편의점 카페·간편식 남양읍 남양읍 남양천로 45, 상가동 106호 (시티 프라디움2차아파트)" data-m="세븐일레븐 화성프라디움점 남양읍" hidden><time>26.11.5</time><div><b>세븐일레븐 화성프라디움점</b> <span class="tag t-cafe">편의점</span><small>남양읍 남양천로 45, 상가동 106호 (시티 프라디움2차아파트)</small></div></li><li data-q="별보임 카페 카페·간편식 남양읍 남양읍 남양로 1720, 2층 전체" data-m="별보임 남양읍" hidden><time>26.11.2</time><div><b>별보임</b> <span class="tag t-cafe">카페</span><small>남양읍 남양로 1720, 2층 전체</small></div></li><li data-q="플레이앤럭(play&amp;luck) 기타 휴게음식점 카페·간편식 향남읍 향남읍 상신하길로298번길 7-7, 연세 메디칼 프라자 1동 1층 105호" data-m="플레이앤럭(PLAY&amp;LUCK) 향남읍" hidden><time>26.10.22</time><div><b>플레이앤럭(PLAY&amp;LUCK)</b> <span class="tag t-cafe">기타 휴게음식점</span><small>향남읍 상신하길로298번길 7-7, 연세 메디칼 프라자 1동 1층 105호</small></div></li><li data-q="딸기카페 기타 휴게음식점 카페·간편식 우정읍 우정읍 조암남로 50, 1층 일부호" data-m="딸기카페 우정읍" hidden><time>26.10.19</time><div><b>딸기카페</b> <span class="tag t-cafe">기타 휴게음식점</span><small>우정읍 조암남로 50, 1층 일부호</small></div></li><li data-q="세븐일레븐 화성매곡점 기타 휴게음식점 카페·간편식 팔탄면 팔탄면 3.1만세로 781, 1층 일부호" data-m="세븐일레븐 화성매곡점 팔탄면" hidden><time>26.10.14</time><div><b>세븐일레븐 화성매곡점</b> <span class="tag t-cafe">기타 휴게음식점</span><small>팔탄면 3.1만세로 781, 1층 일부호</small></div></li><li data-q="뚝딱볶이 기타 휴게음식점 카페·간편식 향남읍 향남읍 행정동로 86, 향남시범 복사꽃마을 한국아델리움 917동 106호" data-m="뚝딱볶이 향남읍" hidden><time>26.10.14</time><div><b>뚝딱볶이</b> <span class="tag t-cafe">기타 휴게음식점</span><small>향남읍 행정동로 86, 향남시범 복사꽃마을 한국아델리움 917동 106호</small></div></li><li data-q="지에스25 남양서희2단지점 편의점 카페·간편식 남양읍 남양읍 화성시청역로 7, 213동 1층 103호 일부호 (화성시청역 센트럴파크스타힐스 2단지)" data-m="지에스25 남양서희2단지점 남양읍" hidden><time>26.10.13</time><div><b>지에스25 남양서희2단지점</b> <span class="tag t-cafe">편의점</span><small>남양읍 화성시청역로 7, 213동 1층 103호 일부호 (화성시청역 센트럴파크스타힐스 2단지)</small></div></li><li data-q="오픈키친 푸드트럭 카페·간편식 향남읍 향남읍 행정동로 100, 도원체육공원 축구장" data-m="오픈키친 향남읍" hidden><time>26.10.6</time><div><b>오픈키친</b> <span class="tag t-cafe">푸드트럭</span><small>향남읍 행정동로 100, 도원체육공원 축구장</small></div></li><li data-q="카페베즐리5호점 기타 휴게음식점 카페·간편식 우정읍 우정읍 기아자동차로 95, b123동 evo w 통합식당 1층 일부" data-m="카페베즐리5호점 우정읍" hidden><time>26.10.6</time><div><b>카페베즐리5호점</b> <span class="tag t-cafe">기타 휴게음식점</span><small>우정읍 기아자동차로 95, B123동 Evo W 통합식당 1층 일부</small></div></li><li data-q="호호왕만두 일반조리판매 카페·간편식 우정읍 우정읍 조암남로 16, 1층 일부" data-m="호호왕만두 우정읍" hidden><time>26.9.30</time><div><b>호호왕만두</b> <span class="tag t-cafe">일반조리판매</span><small>우정읍 조암남로 16, 1층 일부</small></div></li><li data-q="씨유(cu) 장안수촌점 편의점 카페·간편식 장안면 장안면 수정로 321, 1층 일부(105호 일부)" data-m="씨유(CU) 장안수촌점 장안면" hidden><time>26.9.29</time><div><b>씨유(CU) 장안수촌점</b> <span class="tag t-cafe">편의점</span><small>장안면 수정로 321, 1층 일부(105호 일부)</small></div></li><li data-q="베리굿즈 일반조리판매 카페·간편식 남양읍 남양읍 시청로 52, 1층 일부호" data-m="베리굿즈 남양읍" hidden><time>26.9.28</time><div><b>베리굿즈</b> <span class="tag t-cafe">일반조리판매</span><small>남양읍 시청로 52, 1층 일부호</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  <button type="button" class="more">더 보기</button>
+</div></div><div role="tabpanel" data-panel="c" hidden><p class="muted small">최근 90일, 폐업일 기준</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 1곳</p>
+  <ol class="shops c"><li data-q="쿨마트지점 일반조리판매 카페·간편식 향남읍 향남읍 향남로 418-16, 리치타워 1층 일부호"><time>26.11.4</time><div><b>쿨마트지점</b> <span class="tag t-cafe">일반조리판매</span><span class="life">2개월 영업</span><small>향남읍 향남로 418-16, 리치타워 1층 일부호</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  
+</div></div><div role="tabpanel" data-panel="p" hidden><p class="muted small">백화점 행사·한시적 영업처럼 문 연 지 2개월 안에 닫은 곳입니다. 개업·폐업 숫자에는 넣지 않습니다.</p><div class="shoplist" data-show="10">
+  <input type="search" class="listq" placeholder="가게 이름·업종·동네로 찾기" aria-label="목록에서 찾기">
+  <p class="muted small listnote">최근 90일 1곳 · 문 연 지 2개월 안에 닫은 곳</p>
+  <ol class="shops p"><li data-q="물꼬 일반조리판매 카페·간편식 남양읍 남양읍 매바위로 558, 1층" data-m="물꼬 남양읍"><time>26.12.1</time><div><b>물꼬</b> <span class="tag t-cafe">일반조리판매</span><span class="life">0개월 영업</span><small>남양읍 매바위로 558, 1층</small></div></li></ol>
+  <p class="muted small nomatch" hidden>찾는 가게가 없습니다.</p>
+  
+</div></div></div></div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>동네별 카페·간편식</h2><div class="scroll"><table><thead><tr><th>동</th><th>90일 개업</th><th>90일 폐업</th><th>1년 개업</th><th>1년 폐업</th></tr></thead><tbody><tr><td><a href="%ED%96%A5%EB%82%A8%EC%9D%8D.html">향남읍</a></td><td class="o">5</td><td class="c">1</td><td>14</td><td>1</td></tr><tr><td><a href="%EB%82%A8%EC%96%91%EC%9D%8D.html">남양읍</a></td><td class="o">10</td><td class="c">0</td><td>10</td><td>0</td></tr><tr><td><a href="%ED%8C%94%ED%83%84%EB%A9%B4.html">팔탄면</a></td><td class="o">4</td><td class="c">0</td><td>5</td><td>0</td></tr><tr><td><a href="%EC%9E%A5%EC%95%88%EB%A9%B4.html">장안면</a></td><td class="o">3</td><td class="c">0</td><td>4</td><td>0</td></tr><tr><td><a href="%EC%83%88%EC%86%94%EB%8F%99.html">새솔동</a></td><td class="o">2</td><td class="c">0</td><td>4</td><td>0</td></tr><tr><td><a href="%EC%9A%B0%EC%A0%95%EC%9D%8D.html">우정읍</a></td><td class="o">3</td><td class="c">0</td><td>4</td><td>0</td></tr><tr><td><a href="%EB%A7%88%EB%8F%84%EB%A9%B4.html">마도면</a></td><td class="o">1</td><td class="c">0</td><td>2</td><td>0</td></tr><tr><td><a href="%EC%84%9C%EC%8B%A0%EB%A9%B4.html">서신면</a></td><td class="o">1</td><td class="c">0</td><td>1</td><td>0</td></tr><tr><td><a href="%EC%86%A1%EC%82%B0%EB%A9%B4.html">송산면</a></td><td class="o">0</td><td class="c">0</td><td>1</td><td>0</td></tr></tbody></table></div></div>
+  <div><h2>많이 생긴 브랜드</h2><p class="muted small">최근 1년, 이름에 지점이 붙은 가게 기준</p><ol class="rank brand"><li><span>세븐일레븐 <small>편의점</small></span><b>5</b><i style="width:100%"></i></li><li><span>GS25 <small>편의점</small></span><b>4</b><i style="width:80%"></i></li><li><span>CU <small>편의점</small></span><b>2</b><i style="width:40%"></i></li></ol></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="ad" id="ad-2"></div><h2>화성시 만세구의 다른 업종</h2><p class="sibs"></p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>출처: 행정안전부 지방행정 인허가 데이터(공공데이터포털). 인허가·폐업 신고 기준이라 실제 개업·폐업 날짜와 다를 수 있습니다. 데이터 기준 2026년 12월 25일.</p>
+  <p><a href="../../about.html">소개</a><a href="../../privacy.html">개인정보처리방침</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../../assets/places.js?v=165d94b4"></script>
+<script src="../../assets/app.js?v=cb457541"></script>
+</body>
+</html>
